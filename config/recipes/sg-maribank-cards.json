@@ -1,0 +1,28 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-maribank-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-maribank"
+  },
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.maribank.sg/product/mari-credit-card"
+  ],
+  "list": {
+    "item": "html",
+    "key": "url",
+    "fields": {
+      "name": "a[href='/product/mari-credit-card']",
+      "heading": "h1",
+      "url": {
+        "selector": "link[rel='canonical']",
+        "output": "@href"
+      }
+    }
+  },
+  "listing_kind": "issuer_product_page",
+  "note": "MariBank has no credit card listing page: it issues one credit card, the Mari Credit Card, and its product page https://www.maribank.sg/product/mari-credit-card is the card source. The site menu lists Mari Credit Card and Mari Debit Card under Cards; the debit card is out of scope. One item is the product page itself (item html). The page is server-rendered Next.js, so plain mode reads it. The h1 is the slogan 'Easy Cashback, Everywhere'; the product name is in the menu link and the 'Why Mari Credit Card' heading. The fee table is on https://www.maribank.sg/fees-rates/mari-credit-card ('Annual Card Fee Free')."
+}

@@ -268,7 +268,10 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.maribank.sg/promo",
+    "https://www.maribank.sg/product/mari-credit-card"
+   ],
    "status": "untested",
    "full_crawl_order": 3,
    "suggested_by": null,
