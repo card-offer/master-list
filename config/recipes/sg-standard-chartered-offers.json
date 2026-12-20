@@ -1,0 +1,31 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-standard-chartered-offers",
+  "owner": {"type": "issuer", "id": "sg-standard-chartered"},
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": ["https://www.sc.com/sg/data/tgl/offers.json"],
+  "list": {
+    "item": "offers.offer",
+    "key": "id",
+    "fields": {
+      "id": "id",
+      "merchant": "name",
+      "title": "otitle",
+      "description": "odesc",
+      "start": "sd",
+      "end": "ed",
+      "terms": "tnc",
+      "category": "cat",
+      "subcategory": "sbcat",
+      "visa": "visa",
+      "visa_cards": "visa_card_list",
+      "mastercard": "mas",
+      "mastercard_cards": "master_card_list"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "The Good Life Privileges page (https://www.sc.com/sg/promotions/the-good-life-privileges/) loads this public JSON file. Each offer has its terms in the tnc field, so no detail page is needed. The hand-in source_key is offer-<id> on the TGL page. Read in plain mode on 20 Dec 2026. The item text keeps the cache field, which flips between runs without a content change. Single-offer promotion pages (/sg/promotions/caltex/, /sg/shopandearn/) are separate and are read by hand."
+}

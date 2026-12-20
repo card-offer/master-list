@@ -784,7 +784,11 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.sc.com/sg/promotions/"
+    "https://www.sc.com/sg/promotions/",
+    "https://www.sc.com/sg/promotions/the-good-life-privileges/",
+    "https://www.sc.com/sg/data/tgl/offers.json",
+    "https://www.sc.com/sg/promotions/caltex/",
+    "https://www.sc.com/sg/shopandearn/"
    ],
    "status": "untested",
    "full_crawl_order": 15,
