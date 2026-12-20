@@ -95,22 +95,26 @@
       "website": "https://www.cardx.co.th"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "th-first-choice-0258e0de",
+        "th-first-choice-2d7033cd",
+        "th-first-choice-c46b3cb8"
+      ],
       "country": "TH",
       "crawl": {
         "card_sources": [
           "https://www.firstchoice.co.th/cards"
         ],
-        "note": "Official cards page lists consumer credit cards (for example Krungsri First Choice Visa Platinum and XU) and cash cards. Apply paths were not fetched.",
+        "note": "First full crawl on 24 Nov 2026 (KL), run 20261124-0825-th-first-choice. Thai only; /en redirects to the homepage. The catalogue at /cards and /all-cards lists 8 tiles; 3 consumer credit cards were handed in (เฟิร์สช้อยส์ วีซ่า แพลทินัม, เอ็กซ์ยู บัตรเครดิต ดิจิทัล, เฟิร์สช้อยส์ วีซ่า แพลทินัม บลูพลัส). The other 5 tiles are cash, loan or partner cards. Product pages include reCAPTCHA widgets on embedded apply forms; public product text was used and forms were not submitted. Official card headings use Thai วีซ่า only and do not state a Latin network name for the card itself, so networks are empty and network_not_stated is set on all three cards. The promotions listings (/promotion, /promotion/credit-card, /promotion/featured-promotions, /promotion/installment, /promotion/cash) all show the same 220 tiles. /promotion/apply-card was blocked by the fetcher /apply path filter (login_required); those tiles were already on the other listings. 182 offers were handed in; 12 were expired, 13 were not credit offers, and 13 were cash or partner only. robots.txt disallows /getmedia, /getattachment and PDFs, so terms were taken from the on-page promotionDetailConditionSection. listing_complete is true.",
         "offer_sources": [
           "https://www.firstchoice.co.th/promotion/credit-card"
         ],
-        "status": "not_covered"
+        "status": "ok"
       },
       "id": "th-first-choice",
       "legal_name": "บริษัท อยุธยา แคปปิตอล เซอร์วิสเซส",
       "name": "Krungsri First Choice",
-      "offer_count": 0,
+      "offer_count": 182,
       "official_domains": [
         "firstchoice.co.th"
       ],
@@ -161,35 +165,17 @@
       "website": "https://www.icbcthai.com"
     },
     {
-      "card_ids": [
-        "th-krungsri-card-aia-visa-platinum",
-        "th-krungsri-card-homepro-visa-platinum-credit-card",
-        "th-krungsri-card-krungsri-doctor-card",
-        "th-krungsri-card-krungsri-exclusive-signature-credit-card",
-        "th-krungsri-card-krungsri-jcb-platinum-credit-card",
-        "th-krungsri-card-krungsri-jcb-ultimate-credit-card",
-        "th-krungsri-card-krungsri-lady-titanium-credit-card",
-        "th-krungsri-card-krungsri-manchester-united-visa-platinum-former-krungsri-manchester-united-card",
-        "th-krungsri-card-krungsri-mastercard-platinum",
-        "th-krungsri-card-krungsri-now-platinum-credit-card",
-        "th-krungsri-card-krungsri-signature-credit-card",
-        "th-krungsri-card-krungsri-visa-platinum-credit-card",
-        "th-krungsri-card-siam-takashimaya-credit-card-finest",
-        "th-krungsri-card-siam-takashimaya-credit-card-finest-invitation-only",
-        "th-krungsri-card-siam-takashimaya-credit-card-jcb",
-        "th-krungsri-card-siam-takashimaya-credit-card-visa",
-        "th-krungsri-card-tcc-privilege-credit-card"
-      ],
+      "card_ids": [],
       "country": "TH",
       "crawl": {
         "card_sources": [
-          "https://www.krungsricard.com/en/product"
+          "https://www.krungsricard.com/th/product"
         ],
-        "note": "English site crawled on 24 Nov 2026. 17 consumer cards handed in from https://www.krungsricard.com/en/product. Two corporate cards on the listing were excluded. Krungsri Private Banking Credit Card is on the listing but the product page was not fetched: fetcher SKIP_URL matches e-banking inside private-banking. English promotions at /en/promotion are disallowed by robots.txt (listing_complete false). Thai pages were not crawled because an English version exists. PDFs are disallowed (Disallow: /*.pdf$).",
+        "note": "The official product page lists consumer Krungsri credit cards, including Visa, Mastercard and JCB products.",
         "offer_sources": [
-          "https://www.krungsricard.com/en/promotion"
+          "https://www.krungsricard.com/th/promotion"
         ],
-        "status": "partial"
+        "status": "not_covered"
       },
       "id": "th-krungsri-card",
       "legal_name": "KRUNGSRIAYUDHYA CARD CO., LTD.",
