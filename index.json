@@ -20,7 +20,7 @@
       "cards": 249,
       "currency": "MYR",
       "issuers": 19,
-      "offers": 2014,
+      "offers": 2300,
       "path": "/my/",
       "timezone": "Asia/Kuala_Lumpur"
     },
@@ -49,7 +49,7 @@
       "timezone": "Asia/Bangkok"
     }
   },
-  "generated_at": "2026-12-20T09:11:45+00:00",
+  "generated_at": "2026-12-20T09:35:56+00:00",
   "indexes": "Built in CI and published to GitHub Pages. Not stored on the main branch.",
   "layout": {
     "archive": "{cc}/archive/offers/{issuer}.json",
@@ -67,7 +67,7 @@
     "scope": "Compiled structured data only. Issuer terms belong to the issuers.",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "merchants": 5315,
+  "merchants": 5435,
   "name": "card-offer master list",
   "networks": 6,
   "schema_version": "0.3.0",
