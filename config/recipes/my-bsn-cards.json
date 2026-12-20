@@ -1,0 +1,29 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-bsn-cards",
+  "owner": {"type": "issuer", "id": "my-bsn"},
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "browser",
+  "settle_ms": 4000,
+  "start_urls": [
+    "https://www.bsn.com.my/PersonalBanking/Cards/cards",
+    "https://www.bsn.com.my/page/islamic-card-index"
+  ],
+  "list": {
+    "item": "div.widget-card-item-outer-container",
+    "key": "name",
+    "fields": {
+      "name": "h2",
+      "url": "a.widget-card-item-button@href",
+      "excerpt": "div.widget-card-item-description"
+    }
+  },
+  "detail": {
+    "fields": {"heading": "h1"},
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_card_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "Two Vue card widgets: the conventional Cards listing (7 tiles) and the Islamic Cards-i index (7 tiles, one of them BSN Visa Corporate Card-i, which is out of scope). The tiles are in the page only after JavaScript, so mode is browser. The Gold and Classic tiles (conventional and Al-Aiman) each lead to one page that describes a Visa card and a Mastercard card. Product links carry ?lang=en and a csrt query value; drop the query. The fetcher classes every bsn.com.my page as captcha because the pages embed the invisible reCAPTCHA of the site forms; the page text is the public listing."
+}
