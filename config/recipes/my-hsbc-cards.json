@@ -1,0 +1,41 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-hsbc-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "my-hsbc"
+  },
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.hsbc.com.my/credit-cards/products/"
+  ],
+  "list": {
+    "item": "div.M-CNT-ITEM-ART-DEV",
+    "key": "url",
+    "fields": {
+      "name": "h3.link-header a",
+      "url": "h3.link-header a@href",
+      "text": {
+        "selector": "div.item-content",
+        "output": "text"
+      }
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "terms": {
+        "selector": "a[href$='.pdf']",
+        "output": "@href",
+        "all": true,
+        "join": " "
+      }
+    },
+    "text_selector": "main, body"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "The HSBC Malaysia conventional credit card catalogue is https://www.hsbc.com.my/credit-cards/products/ ('Explore all cards' from /credit-cards/, which shows only 4 tiles). Its 9 tiles in div.M-CNT-ITEM-ART-DEV are in the plain HTML: 6 conventional cards and the 3 HSBC Amanah Credit Card-i, whose links go to www.hsbcamanah.com.my. The Amanah catalogue https://www.hsbcamanah.com.my/credit-cards/ is recipe my-hsbc-amanah-cards (3 tiles). Product pages hold fees; the tariff PDFs are linked from them."
+}
