@@ -324,20 +324,39 @@
       "website": "https://www.dahsing.com/"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "hk-dbs-black-american-express-card",
+        "hk-dbs-black-world-mastercard",
+        "hk-dbs-compass-visa",
+        "hk-dbs-eminent-visa-platinum-card",
+        "hk-dbs-eminent-visa-signature-card",
+        "hk-dbs-live-fresh-card"
+      ],
       "country": "HK",
       "crawl": {
         "card_sources": [
-          "https://www.dbs.com.hk/personal/credit-cards/default.page"
+          "https://www.dbs.com.hk/personal/credit-cards/default.page",
+          "https://www.dbs.com.hk/personal/credit-cards/credit-cards/default.page",
+          "https://www.dbs.com.hk/personal/credit-cards/credit-cards/black-mc",
+          "https://www.dbs.com.hk/personal/credit-cards/credit-cards/black-ae",
+          "https://www.dbs.com.hk/personal/credit-cards/credit-cards/compass-visa-platinum",
+          "https://www.dbs.com.hk/personal/credit-cards/credit-cards/eminent-card",
+          "https://www.dbs.com.hk/personal/credit-cards/credit-cards/livefresh",
+          "https://www.dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
         ],
-        "note": "The official language splitter https://www.dbs.com.hk/ links the Chinese personal page, which links English at /personal/default.page. The fetcher classified the English personal and credit-card pages as captcha because the HTML contains inheritProjectCaptchaSettings; the responses were 200 and the catalogue names DBS Credit Cards, including DBS Card+, DBS Eminent Card and DBS COMPASS Visa.",
-        "offer_sources": [],
-        "status": "not_covered"
+        "note": "First full crawl on 24 Nov 2026 (run 20261124-0824-hk-dbs). The credit-card catalogue and the comparator at /personal/credit-cards/credit-cards/default.page name five consumer products plus DBS VISA Business Card, which was excluded as corporate. DBS Card+ is a mobile app, not a card, and was not handed in. The comparator tile for DBS Eminent Card is a shared product page for DBS Eminent Visa Signature Card (minimum income HK$360,000) and DBS Eminent Visa Platinum Card (minimum income HK$150,000); both were handed in with flag shared_product_page. Offers that name only DBS Eminent Card did not match those two variant names. DBS Live Fresh Card has no network on the product page or the 1 June 2025 Key Facts Statement and is flagged network_not_stated. Annual membership fees were taken from that Key Facts Statement, not from the image-heavy fee PDF. The Key Facts Statement also names VISA Gold, VISA, MasterCard, Cable Power VISA, DBS Pay Less VISA and DBS ecPay VISA, which have no current product page and were not handed in. The fetcher classified the Next.js catalogue, comparator and campaign pages as captcha because the HTML contains inheritProjectCaptchaSettings; the responses were 200 with complete page text and those pages were read. Year-round treats are listed in the public XML https://www.dbs.com.hk/personal/YRO/YROOfferList.xml (22 items); all 22 English detail pages were fetched. 37 live offers were handed in (the YRO list plus dated campaign and welcome-offer pages). The FindLatestOffers promotions listing is a JavaScript filter UI whose tiles are not in the server HTML, so those tiles were not read; listing_complete is false. The CV-COMtoPlay campaign page returned a 12KB shell with no page content (not_found). The Eminent Swire campaign ended on 15 Nov 2026 and was left out. Preface AI mixed an already-ended period with a later slice and was not handed in. Linked hosts outside official_domains were not fetched: cards.dbs.com.hk, www.hk.dbs.com, go.dbs.com, www.visa.com.hk, priceless.com, specials.priceless.com, internet-banking.hk.dbs.com, dbsomni.onelink.me, dbslifestyle.vocohub.com, and the Mastercard API host ialb.master-live.hkgenericsvc.pwsg.sin.auto.prod.c0.dbs.com. Real Chrome was not used. One JSON recipe was committed (hk-dbs-yro.json) for the year-round XML. No CSS recipe was written for the card comparator or FindLatestOffers: both keep their tiles in __NEXT_DATA__ or client-side filters, with no static tile markup and no public JSON file for recipe.py to read.",
+        "offer_sources": [
+          "https://www.dbs.com.hk/personal/YRO/YROOfferList.xml",
+          "https://www.dbs.com.hk/personal/YRO/index.html",
+          "https://www.dbs.com.hk/personal/credit-cards/promotions/default.page",
+          "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/welcome-tnc-en26Q4.pdf"
+        ],
+        "status": "partial"
       },
       "id": "hk-dbs",
       "legal_name": "DBS BANK (HONG KONG) LIMITED",
       "name": "DBS Hong Kong",
-      "offer_count": 0,
+      "offer_count": 37,
       "official_domains": [
         "dbs.com.hk",
         "cards.dbs.com.hk"
@@ -396,47 +415,20 @@
       "website": "https://www.hangseng.com/"
     },
     {
-      "card_ids": [
-        "hk-hsbc-easy-credit-card-visa-platinum-credit-card",
-        "hk-hsbc-everymile-credit-card",
-        "hk-hsbc-premier-mastercard",
-        "hk-hsbc-pulse-unionpay-dual-currency-diamond-credit-card",
-        "hk-hsbc-red-credit-card",
-        "hk-hsbc-unionpay-dual-currency-credit-card",
-        "hk-hsbc-visa-gold-card",
-        "hk-hsbc-visa-gold-card-for-students",
-        "hk-hsbc-visa-signature-card"
-      ],
+      "card_ids": [],
       "country": "HK",
       "crawl": {
         "card_sources": [
-          "https://www.hsbc.com.hk/credit-cards/",
-          "https://www.hsbc.com.hk/credit-cards/compare/",
-          "https://www.hsbc.com.hk/credit-cards/products/everymile/",
-          "https://www.hsbc.com.hk/credit-cards/products/red/",
-          "https://www.hsbc.com.hk/credit-cards/products/visa-signature/",
-          "https://www.hsbc.com.hk/credit-cards/products/visa-platinum/",
-          "https://www.hsbc.com.hk/credit-cards/products/premier-mastercard/",
-          "https://www.hsbc.com.hk/credit-cards/products/unionpay-dual-currency-diamond/",
-          "https://www.hsbc.com.hk/credit-cards/products/student-visa-gold/",
-          "https://www.hsbc.com.hk/credit-cards/products/visa-gold/",
-          "https://www.hsbc.com.hk/credit-cards/products/unionpay-dual-currency-classic/"
+          "https://www.hsbc.com.hk/credit-cards/"
         ],
-        "note": "First full crawl on 24 Nov 2026. The English compare page and the Credit Cards menu list 9 consumer credit cards, all handed in from their product pages: HSBC EveryMile Credit Card, HSBC Red Credit Card, HSBC Visa Signature Card, HSBC easy Credit Card / Visa Platinum Credit Card (one rebranded product), HSBC Premier Mastercard, HSBC Pulse UnionPay Dual Currency Diamond Credit Card, HSBC Visa Gold Card for Students, HSBC Visa Gold Card, and HSBC UnionPay Dual Currency Credit Card. Debit cards and instalment or payment-service pages were excluded. EveryMile and Red product pages do not state the card network (a Visa concierge mention is not proof), so both have flag network_not_stated. robots.txt disallows all PDFs, including the Bank Tariff guide and Key Facts Statement, so annual fee amounts are null; waivers were taken from the HTML product pages. Merchant campaigns on Red Hot Offers and Year-round Offers sit on www.redhotoffers.hsbc.com.hk, a subdomain of hsbc.com.hk that is not in official_domains. fetcher.py may_fetch matches official hosts exactly after stripping www, so that host was not fetched. 18 live offers were handed in from on-domain welcome pages, the /offers/ hub, cash advance, All-You-Can-Split, bill payment, an FX RewardCash campaign, and current Spending Instalment Plan campaigns. Expired instalment phases before the run date were left out. Premier banking relationship offers were read and left out because they are account offers, not card offers. listing_complete is false. Two recipes: hk-hsbc-cards.json and hk-hsbc-offers.json.",
-        "offer_sources": [
-          "https://www.hsbc.com.hk/offers/",
-          "https://www.hsbc.com.hk/credit-cards/features/cash-advance/",
-          "https://www.hsbc.com.hk/credit-cards/use-your-card/spending-instalment/",
-          "https://www.hsbc.com.hk/credit-cards/use-your-card/spending-instalment/all-you-can-split/",
-          "https://www.hsbc.com.hk/transfer-payments/products/merchants/",
-          "https://www.hsbc.com.hk/investments/products/foreign-exchange/"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "not_covered"
       },
       "id": "hk-hsbc",
       "legal_name": "HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED (THE)",
       "name": "HSBC Hong Kong",
-      "offer_count": 18,
+      "offer_count": 0,
       "official_domains": [
         "hsbc.com.hk",
         "redhotoffers.hsbc.com.hk"
