@@ -1,0 +1,27 @@
+# Markets
+
+## Malaysia (MY)
+
+Status: Complete with 4 blocked items awaiting maintainer decision (20 Dec 2026).
+
+1. **Every issuer has a card run, an offer run, and `crawl.status` (`ok` or `partial` with accepted reason):**
+   - `ok`: `my-standard-chartered` (#165), `my-al-rajhi` (#167), `my-rhb` (#168), `my-ocbc` (#171), `my-uob` (#172), `my-muamalat` (#177), `my-bsn` (#178), `my-hsbc` (#179, #180), plus `my-bank-rakyat` (prior PRs on `main`).
+   - `partial` with accepted reason in `crawl.note`: `my-affin` (#166, HTTP 403 Cloudflare), `my-alliance` (#169, HTTP 403 maintenance page), `my-bank-islam` (#170, HTTP 403), `my-ambank` (#173, dining/wellness deals on unofficial `ambankspot.com`), `my-cimb` (#174, `/apply` refused and CIMB Deals redirects to unofficial `deals.cimb.com`), `my-public-bank` (#175, `www.pbebank.com` closed connection twice 10 minutes apart), `my-icbc` (#176, News and Notice lists load from unofficial `papi.icbc.com.cn`).
+   - Blocked (set aside per `crawler/NEXT_CRAWLS.md` section 10, awaiting maintainer decision): `my-maybank` part 2 (`www.maybank2u.com.my` timed out on plain, `ERR_ABORTED` on headless, 150s timeout on single real-Chrome attempt), `my-aeon-credit` (HTTP 403 Akamai on plain and headless; host not on real-Chrome list), `my-hong-leong` (Tencent EdgeOne JS captcha `gcaptcha.eo.gtimg.com`).
+2. **Every issuer and network listing has a recipe in `config/recipes/`:**
+   - Added in PRs #166 (`my-affin`), #167 (`my-al-rajhi`), #169 (`my-alliance`), #170 (`my-bank-islam`), #172 (`my-uob` 13 recipes), #173 (`my-ambank`), #174 (`my-cimb`), #175 (`my-public-bank`), #176 (`my-icbc` offers), #177 (`my-muamalat`), #178 (`my-bsn`), #179 (`my-hsbc` cards, hub, SmartPrivileges API). All other MY issuers already had recipes on `main`.
+3. **Last run of every listing has `listing_complete: true` or a reason in `run.blocked`:**
+   - Complete (`listing_complete: true`): #165, #167, #168, #171, #172, #177, #178, #180.
+   - Blocked with reason in `run.blocked`: #166, #169, #170, #173, #174, #175, #176, #179 (part 1, completed by #180; offer 2755 HTTP 500), plus blocked runs set aside (`my-maybank`, `my-aeon-credit`, `my-hong-leong`, C1 Mastercard Priceless MY).
+4. **Every card name in the market's missing-cards list is in the card file or reported with checked pages:**
+   - `my-standard-chartered` ("Priority Worldmiles Mastercard"): not found on live official `sc.com/my` pages; checked pages reported in #165.
+   - `my-aeon-credit` (AEON Member Plus Visa Card, AEON Platinum Visa Card, AEON Platinum Mastercard): blocked by HTTP 403 Akamai on plain and headless; host not on `config/real_chrome_hosts.json` (set aside per section 10).
+5. **Every crawler flag in the market's list was re-read once against the offer's own terms:**
+   - `my-ocbc` (7 `amount_unclear`): all 7 resolved in #171.
+   - `my-hong-leong` (21 `amount_unclear`, 4 merchant names): blocked by Tencent EdgeOne JS captcha (`gcaptcha.eo.gtimg.com`, set aside per section 10).
+6. **No offer in the market has `merchant_name_source: legacy_title_parse`, and no merchant name is an offer heading:**
+   - `my-rhb` (17 legacy merchant names): all 17 resolved in #168.
+   - `my-uob` (20 legacy merchant names): all 20 resolved in #172.
+7. **Network rows of the market in `crawler/FULL_CRAWL.md` (Track C) are done or reported with reason:**
+   - Visa, JCB, UnionPay, American Express, and Diners Club: already done on `main`.
+   - C1 Mastercard Priceless MY (`specials.priceless.com`): blocked; real-Chrome attempt with `--min-gap 30` hit 60s XHR timeout leaving "0 Offers" (set aside per section 10, awaiting maintainer decision).
