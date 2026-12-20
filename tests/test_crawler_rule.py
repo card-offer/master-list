@@ -7,8 +7,10 @@ import tempfile
 import unittest
 
 from pipeline.ingest import ingest
-from pipeline.lib.calendar import parse_instant
+from pipeline.lib.calendar import local_date, parse_instant
 from pipeline.lib.merchants import load_merchant_rules, name_key, name_problems
+from pipeline.lib.rules import load_rules
+from pipeline.lib.transform import placement
 from tests.test_model import ROOT
 from tools.check_observations import check, date_in, number_in
 from tools.validate import validate
@@ -500,11 +502,26 @@ class IngestTests(unittest.TestCase):
 
     def test_ingest_keeps_ids_links_merchant_and_validates(self):
         before = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
-        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=ingest_now(self.tree))
+        now = ingest_now(self.tree)
+        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=now)
         after = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
         self.assertEqual(report["exact"], 1)
         self.assertEqual(report["new"], 1)
-        self.assertTrue(set(before) <= set(after))
+        # The ingest clock is the newest checked_at in the tree. Offers whose end date is before
+        # that day leave the live file, which is what a later crawl check is supposed to do.
+        today = local_date(now, "Asia/Singapore")
+        retention = load_rules()["archive_retention_days"]
+        live_ids, archive_ids = set(), set()
+        for row in before.values():
+            place = placement(row["status"], row.get("end_date"), today, retention)
+            if place == "live":
+                live_ids.add(row["id"])
+            elif place == "archive":
+                archive_ids.add(row["id"])
+        self.assertTrue(live_ids <= set(after))
+        if archive_ids:
+            archived = {row["id"] for row in self.items("sg", "archive", "offers", "cimb.json")}
+            self.assertTrue(archive_ids <= archived)
         kept = after["sg-cimb-6037fd74b9"]
         self.assertEqual(kept["title"], "A new title for the same page")
         self.assertEqual(kept["first_seen"], before["sg-cimb-6037fd74b9"]["first_seen"])
