@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from pipeline.ingest import ingest
-from pipeline.lib.calendar import parse_instant
+from pipeline.lib.calendar import local_date, parse_instant
 from pipeline.lib.merchants import load_merchant_rules, name_key, name_problems
 from tests.test_model import ROOT
 from tools.check_observations import check, date_in, number_in
@@ -480,6 +480,12 @@ class MerchantNameTests(unittest.TestCase):
         self.assertEqual(keys, {"shopee"})
         self.assertEqual(name_key("Singapore Airlines", rules), "singapore airlines")
 
+    def test_duty_free_is_a_merchant_name(self):
+        rules = load_merchant_rules(ROOT)
+        self.assertEqual(name_problems("King Power Duty Free", rules), [])
+        self.assertEqual(name_problems("The Shilla Duty Free", rules), [])
+        self.assertTrue(name_problems("Free gift", rules))
+
     def test_published_single_merchants_pass_the_name_test(self):
         rules = load_merchant_rules(ROOT)
         with open(os.path.join(ROOT, "merchants", "registry.json"), encoding="utf-8") as fh:
@@ -500,11 +506,20 @@ class IngestTests(unittest.TestCase):
 
     def test_ingest_keeps_ids_links_merchant_and_validates(self):
         before = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
-        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=ingest_now(self.tree))
+        now = ingest_now(self.tree)
+        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=now)
         after = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
         self.assertEqual(report["exact"], 1)
         self.assertEqual(report["new"], 1)
-        self.assertTrue(set(before) <= set(after))
+        # The ingest clock follows the newest checked_at in the copied tree. Offers that
+        # already ended before that day leave the live file, which is the placement rule.
+        today = local_date(now, "Asia/Singapore").isoformat()
+        expired = {
+            offer_id for offer_id, row in before.items()
+            if row.get("status") not in {"evergreen", "needs_review"} and row.get("end_date") and row["end_date"] < today
+        }
+        self.assertTrue(set(before) - expired <= set(after))
+        self.assertTrue(expired.isdisjoint(after))
         kept = after["sg-cimb-6037fd74b9"]
         self.assertEqual(kept["title"], "A new title for the same page")
         self.assertEqual(kept["first_seen"], before["sg-cimb-6037fd74b9"]["first_seen"])
