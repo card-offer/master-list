@@ -67,43 +67,21 @@
       "website": "https://www.eastwestbanker.com"
     },
     {
-      "card_ids": [
-        "ph-hsbc-advance-visa",
-        "ph-hsbc-classic-credit-card",
-        "ph-hsbc-gold-mastercard",
-        "ph-hsbc-live-plus-credit-card",
-        "ph-hsbc-premier-mastercard",
-        "ph-hsbc-premier-travel-card",
-        "ph-hsbc-red-platinum-mastercard"
-      ],
+      "card_ids": [],
       "country": "PH",
       "crawl": {
         "card_sources": [
-          "https://www.hsbc.com.ph/credit-cards/products/",
-          "https://www.hsbc.com.ph/credit-cards/compare/",
-          "https://www.hsbc.com.ph/credit-cards/products/other-cards/",
-          "https://www.hsbc.com.ph/credit-cards/products/liveplus/",
-          "https://www.hsbc.com.ph/credit-cards/products/red-mastercard/",
-          "https://www.hsbc.com.ph/credit-cards/products/premier-travel/",
-          "https://www.hsbc.com.ph/credit-cards/products/premier/"
+          "https://www.hsbc.com.ph/credit-cards/products/"
         ],
+        "note": "Offer links also point at offers.hsbc.com.ph and www.homeandaway.hsbc.com, which are not in official_domains.",
         "offer_sources": [
-          "https://www.hsbc.com.ph/credit-cards/offers/latest/",
-          "https://www.hsbc.com.ph/credit-cards/offers/",
-          "https://www.hsbc.com.ph/credit-cards/offers/premier/",
-          "https://www.hsbc.com.ph/credit-cards/offers/red-hot-deals/",
-          "https://www.hsbc.com.ph/credit-cards/offers/visa/",
-          "https://www.hsbc.com.ph/credit-cards/offers/rewards-redemption/",
-          "https://www.hsbc.com.ph/credit-cards/features/caltex-rebate/",
-          "https://www.hsbc.com.ph/premier/rewards-and-offers/"
+          "https://www.hsbc.com.ph/credit-cards/offers/latest/"
         ],
-        "status": "partial",
-        "note": "First full crawl on 24 Nov 2026 in English (run.language en), currency PHP, plain HTTP via pipeline/fetcher.py. Real-Chrome mode was not used (hsbc.com.ph is not in config/real_chrome_hosts.json). The products listing and the compare tool list four open consumer credit cards, all handed in from their product pages: HSBC Live+ Credit Card, HSBC Red Platinum Mastercard, HSBC Premier Travel Card and HSBC Premier Mastercard. The Other credit cards page still shows three products that are currently not available to new customers, all handed in with status no_new_applications from that shared page: HSBC Advance Visa, HSBC Gold Mastercard and HSBC Classic Credit Card. The site menu still names HSBC Gold Visa Cash Back at /credit-cards/products/gold-visa/, which redirects to the products listing and is not in the sitemap or the compare selector, so it was not handed in. The offers hub also names HSBC Platinum Visa Rebate Credit Card as a related product, with no product page on this host. Live+ page text does not state the card network (Visa Digital Concierge is a network service, not proof), so networks is empty and the card has network_not_stated. The annual fee amount is only in a robots-disallowed PDF, so the card also has fee_unclear. Closed cards have no fee amounts on the HTML page (fees PDFs are disallowed) and share one product page. Offers handed in from official hsbc.com.ph pages: Live+ waived annual fees for life (end date not stated), free luggage for Live+ and for Red Platinum (both end 30 November 2026), PHP15,000 cashback for Premier Travel (end date not stated), Hedgren Yuno luggage for Premier Mastercard (21 September to 30 November 2026), and the year-round 3% Caltex fuel rebate. The latest-offers tile 'Get 5% cashback on your travel spending with Live+' ends 30 June 2026 and was left out as expired. The Caltex page also records a finished 2026 raffle (winners announced; not handed in). Most merchant deals sit on offers.hsbc.com.ph (All offers, Red Hot Deals, Mastercard and Visa category listings, instalment partner lists, waived-fees terms PDF, and the expired Live+ travel promo). homeandaway.hsbc.com is linked for international privileges. pipeline/fetcher.py may_fetch matches official hosts exactly after stripping www, not by suffix, so those hosts were not fetched. robots.txt disallows all PDFs, including fees, product terms, rewards catalogues and the official-host Live+ welcome-offer PDF. listing_complete is false because of those unread off-domain offer hosts and disallowed PDFs. Recipes: ph-hsbc-cards.json and ph-hsbc-offers.json."
+        "status": "not_covered"
       },
       "id": "ph-hsbc",
       "legal_name": "The Hongkong & Shanghai Banking Corporation",
       "name": "HSBC Philippines",
-      "offer_count": 6,
       "official_domains": [
         "hsbc.com.ph",
         "offers.hsbc.com.ph"
@@ -152,16 +130,20 @@
       "card_ids": [],
       "country": "PH",
       "crawl": {
-        "card_sources": [],
-        "note": "The official site has a RCBC Credit Cards link to https://rcbccredit.com/, which is not in official_domains. The listing was not read.",
-        "offer_sources": [
-          "https://www.rcbc.com/promos"
+        "card_sources": [
+          "https://www.rcbc.com/"
         ],
-        "status": "not_covered"
+        "note": "First full crawl 2026-11-24. The site is English (html lang=en, no language switcher). robots.txt on www.rcbc.com returns HTTP 200 and Disallow: /cgi-bin/, /tmp/, /admin/, and /search*. sitemap.xml lists 792 on-host URLs and was used as a second list. The Cards menu, the Credit Cards product tile, and Learn More all point at https://rcbccredit.com/, which is not in official_domains. Apply Now on the same tile points at https://applications.rcbccredit.com/, also not in official_domains. No credit card product pages were found on rcbc.com, so 0 cards were handed in. The official promotions listing https://www.rcbc.com/promos had 15 pages and 88 tiles (6 per page, 4 on the last page). 36 current credit-card offers were handed in (mostly Hexagon Club merchant discounts that also apply to Hexagon Club credit cards, plus Lazada, Shop and Share, Feta Mediterranean, and Red Planet). 8 credit-eligible offers were left out as expired as of 2026-11-24. Debit-only, deposit, loan, Pulz, remittance, and Hexagon Club notices that did not name a credit card were not handed in. Three listing tiles had an empty detail URL and could not be opened (Home for the Holidays 2024, RCBC Telemoney HK Remittance Promo, RCBC Pulz Free InstaPay Promo). listing_complete is false. Please consider adding rcbccredit.com if that host is accepted as official.",
+        "offer_sources": [
+          "https://www.rcbc.com/promos",
+          "https://www.rcbc.com/mastercard-debit-deals"
+        ],
+        "status": "partial"
       },
       "id": "ph-rcbc",
       "legal_name": "Rizal Commercial Banking Corporation",
       "name": "RCBC",
+      "offer_count": 36,
       "official_domains": [
         "rcbc.com",
         "rcbccredit.com"
