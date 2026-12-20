@@ -333,20 +333,31 @@
       "website": "https://www.dahsing.com/"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "hk-dbs-black-american-express-card",
+        "hk-dbs-black-world-mastercard",
+        "hk-dbs-compass-visa",
+        "hk-dbs-eminent-visa-platinum-card",
+        "hk-dbs-eminent-visa-signature-card",
+        "hk-dbs-live-fresh-card",
+        "hk-dbs-vantage-card"
+      ],
       "country": "HK",
       "crawl": {
         "card_sources": [
-          "https://www.dbs.com.hk/personal/credit-cards/default.page"
+          "https://www.dbs.com.hk/personal/credit-cards/credit-cards/default.page"
         ],
-        "note": "The official language splitter https://www.dbs.com.hk/ links the Chinese personal page, which links English at /personal/default.page. The fetcher classified the English personal and credit-card pages as captcha because the HTML contains inheritProjectCaptchaSettings; the responses were 200 and the catalogue names DBS Credit Cards, including DBS Card+, DBS Eminent Card and DBS COMPASS Visa.",
-        "offer_sources": [],
-        "status": "not_covered"
+        "note": "Run 20261220-1808-hk-dbs on 20 Dec 2026. Card comparator read completely (7 tiles; DBS VISA Business Card is corporate and out of scope). Promotions listing read completely in browser mode (34 tiles) and the year-round XML read completely (22 tiles). partial: cards.dbs.com.hk, accepted as official on 20 Dec 2026, has robots.txt User-agent: * Disallow: /, so it was not crawled (robots_disallow). run.listing_complete is false for the same reason.",
+        "offer_sources": [
+          "https://www.dbs.com.hk/personal/credit-cards/promotions/default.page",
+          "https://www.dbs.com.hk/personal/YRO/YROOfferList.xml"
+        ],
+        "status": "partial"
       },
       "id": "hk-dbs",
       "legal_name": "DBS BANK (HONG KONG) LIMITED",
       "name": "DBS Hong Kong",
-      "offer_count": 0,
+      "offer_count": 72,
       "official_domains": [
         "dbs.com.hk",
         "cards.dbs.com.hk"
