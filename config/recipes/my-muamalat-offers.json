@@ -1,0 +1,35 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-muamalat-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "my-muamalat"
+  },
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.muamalat.com.my/promotions/"
+  ],
+  "list": {
+    "item": "div.row-campaigns div.card.card-campaigns",
+    "key": "url",
+    "fields": {
+      "title": "h5.card-title a",
+      "url": "h5.card-title a@href",
+      "image": "img.card-img-top@src",
+      "summary": "div.card-body div.card-text",
+      "period": "div.card-footer div.card-text"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "terms_url": "article a[href$=\".pdf\"]@href"
+    },
+    "text_selector": "article"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "The All tab of the Bank Muamalat promotions, https://www.muamalat.com.my/promotions/, is plain WordPress HTML with no pager. One item is one div.card.card-campaigns tile in div.row-campaigns. The tile gives the title, the offer page URL, the summary and the Promotion Period line (some tiles have no period line). The key is the last part of the offer page URL. Each offer page links its own terms PDF from the article ('Download here'); the PDF is fetched separately as the terms document. The start URL is the All tab, not the Card tab https://www.muamalat.com.my/promotions/card/: on 20 Dec 2026 the All tab had 47 tiles and the Card tab 43, and the credit card offer KLOOK Year End Holiday was only on the All tab (the other three All-only tiles were vehicle financing and Instalment Payment Plan: Travel). The listing mixes credit card offers with debit-only merchant deals (A&W, O'briens, TEMU, Dunkin', Flower Chimp, Club21, Fred Perry, Giffy & Co on 20 Dec 2026), vehicle financing campaigns, and standing card facilities (Instalment Payment Plan pages, Balance Transfer Plan, InstaCash, Takaful Coverage, Travel Personal Accident Coverage, Credit Card Payment) that have no end date. Such tiles are extracted but left out of the hand-in."
+}
