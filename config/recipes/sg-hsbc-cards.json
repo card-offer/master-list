@@ -1,0 +1,37 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-hsbc-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-hsbc"
+  },
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.hsbc.com.sg/credit-cards/"
+  ],
+  "list": {
+    "item": "h2.link-header:has(a[href*='/credit-cards/products/']), h3.link-header:has(a[href*='/credit-cards/products/'])",
+    "key": "url",
+    "fields": {
+      "name": "a",
+      "url": "a@href"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "terms": {
+        "selector": "a[href$='.pdf']",
+        "output": "@href",
+        "all": true,
+        "join": " "
+      }
+    },
+    "text_selector": "main, body"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "Plain mode. The listing https://www.hsbc.com.sg/credit-cards/ shows 5 tiles: Premier Mastercard, Revolution, Live+, TravelOne, Advance. HSBC Visa Infinite and HSBC Visa Platinum have product pages in the menu and the sitemap but no tile; read their product pages separately (/credit-cards/products/visa-infinite/, /credit-cards/products/visa-platinum/). /credit-cards/products/ and /credit-cards/compare/ list the same 5 tiles. Terms PDFs are disallowed by robots.txt on www.hsbc.com.sg."
+}
