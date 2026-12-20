@@ -3222,7 +3222,10 @@
    "country": "MY",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.icbcmy.com/en/column/1438058489762431140.html",
+    "https://www.icbcmy.com/en/column/1438058492186738902.html"
+   ],
    "status": "untested",
    "full_crawl_order": "after-34",
    "suggested_by": null,

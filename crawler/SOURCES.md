@@ -245,7 +245,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 81 | PH | issuer | cards | PNB | `pnb.com.ph` | untested | https://www.pnb.com.ph/cards |
 | 81 | PH | issuer | offers | PNB | `pnb.com.ph` | untested | https://www.pnb.com.ph/promos |
 | after-34 | MY | issuer | cards | ICBC Malaysia | `icbcmy.com` | untested | https://www.icbcmy.com/en/column/1438058793715253368.html |
-| after-34 | MY | issuer | offers | ICBC Malaysia | `icbcmy.com` | untested |  |
+| after-34 | MY | issuer | offers | ICBC Malaysia | `icbcmy.com` | untested | https://www.icbcmy.com/en/column/1438058489762431140.html, https://www.icbcmy.com/en/column/1438058492186738902.html |
 | after-34 | MY | issuer | cards | ICBC Malaysia | `v.icbc.com.cn` | untested |  |
 | after-34 | MY | issuer | offers | ICBC Malaysia | `v.icbc.com.cn` | untested |  |
 | C1 | MY | network | offers | Mastercard | `mastercard.com` | untested |  |
