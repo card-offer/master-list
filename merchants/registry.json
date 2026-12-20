@@ -3256,7 +3256,7 @@
     {"aliases":[],"categories":["beauty"],"countries":["ID"],"id":"neumax-clinic","name":"Neumax Clinic","offer_ids":["id-ocbc-e5e2cb5edb"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":[],"countries":["PH"],"id":"neuskin-aesthetic-and-wellness-center","name":"Neuskin Aesthetic & Wellness Center","offer_ids":["ph-metrobank-161ed3f4b2"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["entertainment"],"countries":["ID"],"id":"new-kuta-golf","name":"New Kuta Golf","offer_ids":["id-network-jcb-31a05280da"],"official_domain":"newkutagolf.co.id","verified":true},
-    {"aliases":[],"categories":["dining"],"countries":["SG"],"id":"new-ubin-seafood","name":"New Ubin Seafood","offer_ids":["sg-ocbc-2930996319"],"official_domain":null,"verified":false},
+    {"aliases":["New Ubin Seafood"],"categories":["dining"],"countries":["SG"],"id":"new-ubin-seafood","name":"Ubin Seafood","offer_ids":["sg-ocbc-2930996319"],"official_domain":null,"verified":false},
     {"aliases":["sg-ng-ah-sio-bak-kut-teh"],"categories":["dining","other"],"countries":["SG"],"id":"ng-ah-sio-bak-kut-teh","name":"NG AH SIO Bak Kut Teh","offer_ids":["sg-ocbc-8a0e3ff630","sg-ocbc-abdd7c625e","sg-ocbc-da399d73d2","sg-ocbc-e5ab068457"],"official_domain":null,"verified":true},
     {"aliases":[],"categories":["shopping"],"countries":["SG"],"id":"ngee-ann-city-takashimaya-shopping-centre","name":"Ngee Ann City/Takashimaya Shopping Centre","offer_ids":["sg-maybank-f0b20d1e1c"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["groceries"],"countries":["ID"],"id":"ngesti-solis","name":"Ngesti Solis","offer_ids":["id-bca-fa24d0702c"],"official_domain":null,"verified":false},
