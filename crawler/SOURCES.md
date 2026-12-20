@@ -73,7 +73,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 12 | SG | issuer | cards | POSB | `dbs.com.sg` | untested |  |
 | 12 | SG | issuer | offers | POSB | `dbs.com.sg` | untested |  |
 | 12 | SG | issuer | cards | POSB | `posb.com.sg` | untested | https://www.posb.com.sg/personal/cards/cards-comparator.page |
-| 12 | SG | issuer | offers | POSB | `posb.com.sg` | untested |  |
+| 12 | SG | issuer | offers | POSB | `posb.com.sg` | untested | https://www.posb.com.sg/personal/cards/offers/default.page |
 | 13 | SG | issuer | cards | DBS Bank | `dbs.com.sg` | untested | https://www.dbs.com.sg/personal/cards/cards-comparator.page, https://www.dbs.com.sg/personal/cards/default.page |
 | 13 | SG | issuer | offers | DBS Bank | `dbs.com.sg` | untested | https://www.dbs.com.sg/personal/cards/promotions/default.page |
 | 14 | SG | issuer | cards | Maybank Singapore | `cardspromo.maybank2u.com.sg` | untested |  |
