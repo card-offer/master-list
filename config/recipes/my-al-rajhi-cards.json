@@ -1,0 +1,22 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-al-rajhi-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "my-al-rajhi"
+  },
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.alrajhibank.com.my/personal/cards/credit-cards/"
+  ],
+  "list": {
+    "item": ".toggle-slider-container:not(.card-calc-toggle) .sliding-button",
+    "fields": {
+      "tab": ":scope"
+    }
+  },
+  "listing_kind": "issuer_listing",
+  "note": "The credit card listing https://www.alrajhibank.com.my/personal/cards/credit-cards/ is one page with a Platinum / Signature toggle. Each toggle button is one card: Platinum is Visa Platinum Credit Card-i, Signature is Visa Signature Credit Card-i. The server HTML shows only the Platinum panel; the Signature panel loads on click, so the Signature facts (fee, waiver, overseas cashback, lounge) come from the official news page https://www.alrajhibank.com.my/news/alrajhi-bank-malaysia-expands-retail-banking-business-with-new-visa-credit-cards/ and the Product Disclosure Sheet linked on the listing (assets/files/Credit_Card_PDS_ENG_v1_7a87138caf.pdf). The page carries a reCAPTCHA widget on its contact form, so the fetcher labels it class captcha; the page text is complete and no challenge is shown."
+}
