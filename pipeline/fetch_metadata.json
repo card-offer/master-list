@@ -14966,5 +14966,7 @@
 {"url": "https://www.specialoffers.jcb/id/campaign/detail/Premiumoutlets/89626/", "status": 200, "final_url": "https://www.specialoffers.jcb/id/campaign/detail/Premiumoutlets/89626/", "fetched_at": "2026-11-25T20:12:29+08:00"},
 {"url": "https://www.specialoffers.jcb/id/campaign/detail/jcbbeautyexperience/86805/", "status": 200, "final_url": "https://www.specialoffers.jcb/id/campaign/detail/jcbbeautyexperience/86805/", "fetched_at": "2026-11-25T20:12:30+08:00"},
 {"url": "https://www.specialoffers.jcb/id/offers/d/southeast-and-south-asia/indonesia/", "status": 200, "final_url": "https://www.specialoffers.jcb/id/offers/d/southeast-and-south-asia/indonesia/", "fetched_at": "2026-11-25T20:16:10+08:00"},
-{"url": "https://www.specialoffers.jcb/id/campaign/d/southeast-and-south-asia/indonesia/", "status": 200, "final_url": "https://www.specialoffers.jcb/id/campaign/d/southeast-and-south-asia/indonesia/", "fetched_at": "2026-11-25T20:16:14+08:00"}
+{"url": "https://www.specialoffers.jcb/id/campaign/d/southeast-and-south-asia/indonesia/", "status": 200, "final_url": "https://www.specialoffers.jcb/id/campaign/d/southeast-and-south-asia/indonesia/", "fetched_at": "2026-11-25T20:16:14+08:00"},
+{"url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "status": 403, "final_url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "fetched_at": "2026-12-20T16:08:03+08:00"},
+{"url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "status": 403, "final_url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "fetched_at": "2026-12-20T16:08:19+08:00"}
 ]
