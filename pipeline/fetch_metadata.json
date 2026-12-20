@@ -11370,5 +11370,8 @@
 {"url": "https://www.danamon.co.id/en/promo/2026/11/17/jcb-kintsugi-workshop", "status": 200, "final_url": "https://www.danamon.co.id/en/promo/2026/11/17/jcb-kintsugi-workshop", "fetched_at": "2026-11-24T09:30:27+08:00"},
 {"url": "https://www.danamon.co.id/en/promo/2026/11/18/Promo-JCB-Treasure", "status": 200, "final_url": "https://www.danamon.co.id/en/promo/2026/11/18/Promo-JCB-Treasure", "fetched_at": "2026-11-24T09:30:30+08:00"},
 {"url": "https://www.danamon.co.id/en/promo/2026/11/19/jcb-treasure-airport-transfer", "status": 200, "final_url": "https://www.danamon.co.id/en/promo/2026/11/19/jcb-treasure-airport-transfer", "fetched_at": "2026-11-24T09:30:32+08:00"},
-{"url": "https://www.danamon.co.id/en/promo/2026/11/20/jcb-premium-outlet", "status": 200, "final_url": "https://www.danamon.co.id/en/promo/2026/11/20/jcb-premium-outlet", "fetched_at": "2026-11-24T09:30:35+08:00"}
+{"url": "https://www.danamon.co.id/en/promo/2026/11/20/jcb-premium-outlet", "status": 200, "final_url": "https://www.danamon.co.id/en/promo/2026/11/20/jcb-premium-outlet", "fetched_at": "2026-11-24T09:30:35+08:00"},
+{"url": "https://www.bankmandiri.co.id/c/portal/update_language?p_l_id=140121976&redirect=%2Fpromo-mandiri&languageId=en_US", "status": 200, "final_url": "https://www.bankmandiri.co.id/en/promo-mandiri", "fetched_at": "2026-11-24T09:40:41+08:00"},
+{"url": "https://www.bankmandiri.co.id/en", "status": 200, "final_url": "https://www.bankmandiri.co.id/en/home", "fetched_at": "2026-11-24T09:41:36+08:00"},
+{"url": "https://www.bankmandiri.co.id/en/pinjaman", "status": 200, "final_url": "https://www.bankmandiri.co.id/en/pinjaman", "fetched_at": "2026-11-24T09:43:22+08:00"}
 ]
