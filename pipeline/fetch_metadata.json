@@ -11170,5 +11170,7 @@
 {"url": "https://www.banksinarmas.com/id/personal/produk/kartukredit/howto/syarat-ketentuan-kartu-kredit-cc", "status": 200, "final_url": "https://www.banksinarmas.com/id/personal/produk/kartukredit/howto/syarat-ketentuan-kartu-kredit-cc", "fetched_at": "2026-11-24T09:15:20+08:00"},
 {"url": "https://www.banksinarmas.com/id/informasi/kebijakan-kartu-kredit", "status": 200, "final_url": "https://www.banksinarmas.com/id/informasi/kebijakan-kartu-kredit", "fetched_at": "2026-11-24T09:15:23+08:00"},
 {"url": "https://www.banksinarmas.com/id/promosi/hemat-fajar-chinese-restaurant", "status": 200, "final_url": "https://www.banksinarmas.com/id/promosi/hemat-fajar-chinese-restaurant", "fetched_at": "2026-11-24T09:19:35+08:00"},
-{"url": "https://www.banksinarmas.com/id/personal/produk/kartukredit/promo?kategori=Dining", "status": 200, "final_url": "https://www.banksinarmas.com/id/personal/produk/kartukredit/promo?kategori=Dining", "fetched_at": "2026-11-24T09:19:02+08:00"}
+{"url": "https://www.banksinarmas.com/id/personal/produk/kartukredit/promo?kategori=Dining", "status": 200, "final_url": "https://www.banksinarmas.com/id/personal/produk/kartukredit/promo?kategori=Dining", "fetched_at": "2026-11-24T09:19:02+08:00"},
+{"url": "https://www.aub.com.ph/", "status": 200, "final_url": "https://www.aub.com.ph/", "fetched_at": "2026-11-24T09:28:53+08:00"},
+{"url": "https://www.aub.com.ph/announce", "status": 200, "final_url": "https://www.aub.com.ph/announce", "fetched_at": "2026-11-24T09:31:11+08:00"}
 ]
