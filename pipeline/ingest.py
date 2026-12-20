@@ -189,6 +189,10 @@ def ingest(obs, root=None, now=None):
     archive_path = os.path.join(root, cc, "archive", "offers", f"{slug}.json")
     reg_path = os.path.join(root, "merchants", "registry.json")
     existing, archived = load_items(offers_path), load_items(archive_path)
+    # An archived (expired) offer that is back on the listing with the same page and key is the same
+    # offer, renewed. Match it so it keeps its published ID. Without this, the new record gets the
+    # same ID with extra hash characters, which tools/validate.py refuses.
+    existing = existing + archived
     for offer in existing:
         offer["_merchant_key"] = name_key(offer.get("merchant_name") or "", mrules)
     registry = Registry(load_items(reg_path), mrules)
@@ -341,7 +345,8 @@ def ingest(obs, root=None, now=None):
             offer["review_reason"] = f"not on the issuer listing since {offer['last_seen']}"
         not_seen.append(offer["id"])
         out.append(offer)
-    live, to_archive, dropped = [], list(archived), 0
+    revived = {offer["id"] for offer in out}
+    live, to_archive, dropped = [], [offer for offer in archived if offer["id"] not in revived], 0
     for offer in out:
         place = placement(offer["status"], offer.get("end_date"), today, rules["archive_retention_days"])
         if place == "live":

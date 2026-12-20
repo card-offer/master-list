@@ -93,7 +93,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 19 | MY | issuer | cards | Bank Rakyat | `bankrakyat.com.my` | untested | https://www.bankrakyat.com.my/ |
 | 19 | MY | issuer | offers | Bank Rakyat | `bankrakyat.com.my` | untested | https://www.bankrakyat.com.my/ |
 | 20 | MY | issuer | cards | OCBC Malaysia | `ocbc.com.my` | untested | https://www.ocbc.com.my/personal-banking/cards/credit-cards |
-| 20 | MY | issuer | offers | OCBC Malaysia | `ocbc.com.my` | untested |  |
+| 20 | MY | issuer | offers | OCBC Malaysia | `ocbc.com.my` | untested | https://www.ocbc.com.my/personal-banking/promotion, https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/data/promotions-v1.json, https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/data/promotions-v1-extra.json |
 | 21 | MY | issuer | cards | AEON Credit Service | `myaeoncredit.com.my` | untested | https://myaeoncredit.com.my/cards/credit-cards/ |
 | 21 | MY | issuer | offers | AEON Credit Service | `myaeoncredit.com.my` | untested | https://myaeoncredit.com.my/promotions/ |
 | 22 | MY | issuer | cards | Alliance Bank | `alliancebank.com.my` | untested | https://www.alliancebank.com.my/personal/cards/credit-cards |

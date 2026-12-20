@@ -933,7 +933,11 @@
    "country": "MY",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.ocbc.com.my/personal-banking/promotion",
+    "https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/data/promotions-v1.json",
+    "https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/data/promotions-v1-extra.json"
+   ],
    "status": "untested",
    "full_crawl_order": 20,
    "suggested_by": null,
