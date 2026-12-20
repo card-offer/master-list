@@ -2104,7 +2104,16 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.bochk.com/en/creditcard/promotions/offers.html",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/?category=dining",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/shopping/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/beauty/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/lifestyle/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/online/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/pet/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/?category=dining"
+   ],
    "status": "untested",
    "full_crawl_order": 51,
    "suggested_by": null,
