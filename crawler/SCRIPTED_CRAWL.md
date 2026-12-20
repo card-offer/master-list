@@ -96,3 +96,18 @@ The selectors in this example show the form only. They were not taken from the D
 2. For a new or changed item, read the detail page text from `raw/pages/`, not the HTML.
 3. Do not read the items in `same`. The script checked them.
 4. Report the counts of `run`, `diff` and `carry` in the run report: items, same, new, changed, gone, carried and recheck.
+
+## 6. A listing with more than 300 offers
+
+The script reads every tile. The model reads at most 300 offers in one run. A long listing is finished in part runs:
+
+1. Part 1: `run`, then read the first 300 items in listing order. Hand them in with `listing_complete` false. Report how many remain.
+2. Part 2 and later: `run`, `diff`, then `carry` with every earlier part file of the same listing:
+
+```bash
+python pipeline/recipe.py carry raw/extract/<id>/<run_id>.json raw/observations/<cc>/<issuer>/<part1>.json raw/observations/<cc>/<issuer>/<part2>.json
+```
+
+   `carry` copies each unchanged offer from any part. The todo file lists the items that no part handed in yet, together with the new and changed items. Read at most 300 of them.
+3. When the carried offers and the offers you read cover every tile of the listing, set `listing_complete` to true in that run. Only that run can withdraw offers that left the listing.
+4. After that, the weekly cycle needs one run: `carry` with the last complete hand-in, and the model reads only new and changed items.

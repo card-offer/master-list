@@ -187,6 +187,32 @@ class RunDiffCarryTests(unittest.TestCase):
         self.assertTrue(draft["run"]["listing_complete"])
 
 
+    def test_carry_merges_part_hand_ins_and_sends_unhanded_items_to_the_model(self):
+        self.run_once(site(), 0)
+        second, _ = self.run_once(site(), 5)
+        obs_dir = os.path.join(self.root, "raw", "observations", "sg", "dbs")
+        os.makedirs(obs_dir)
+        run = {"run_id": "20261113-1000-sg-dbs", "crawler": "grok", "country": "SG", "issuer_id": "sg-dbs",
+               "started_at": "2026-11-13T10:00:00+08:00", "finished_at": "2026-11-13T11:00:00+08:00",
+               "listing_urls": ["https://www.dbs.com.sg/deals"], "listing_complete": False, "robots_checked": True,
+               "blocked": []}
+        fetches = [{"url": "https://www.dbs.com.sg/deals", "final_url": "https://www.dbs.com.sg/deals", "status": 200,
+                    "fetched_at": "2026-11-13T10:00:00+08:00", "kind": "issuer_promotion_listing"}]
+        part1 = {"contract": "observation/1", "run": run, "fetches": fetches, "cards": [], "offers": [
+            {"source_url": "https://www.dbs.com.sg/deals/kopi-10", "source_key": "kopi-10",
+             "merchant": {"name": "Kopi House", "name_quote": "Kopi House"}, "terms": {}}]}
+        part2 = {"contract": "observation/1", "run": dict(run, run_id="20261114-1000-sg-dbs"), "fetches": fetches,
+                 "cards": [], "offers": [
+            {"source_url": "https://www.dbs.com.sg/deals/spa-20", "source_key": "spa-20-t",
+             "merchant": {"name": "Calm Spa", "name_quote": "Calm Spa"}, "terms": {}}]}
+        p1, p2 = os.path.join(obs_dir, "part1.json"), os.path.join(obs_dir, "part2.json")
+        R.write_json(p1, part1)
+        R.write_json(p2, part2)
+        _draft_path, todo = R.cmd_carry(second, [p1, p2], root=self.root)
+        self.assertEqual(todo["carried"], 2)
+        self.assertEqual(todo["for_the_model"], ["books-5"])  # unchanged, but no part handed it in
+
+
 class SchemaTests(unittest.TestCase):
     def test_test_recipe_and_committed_recipes_match_the_schema(self):
         import glob

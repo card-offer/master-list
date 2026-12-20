@@ -160,7 +160,7 @@ Stop after each step that says "stop", and continue only when the maintainer say
 ## 10. When to stop and ask
 
 1. A site blocks you, needs a sign-in, or shows a captcha: record it in `run.blocked`, set the run aside, and continue with the next one.
-2. A run has more than 300 offers: do the first 300, keep `listing_complete` false, and report the number that remains.
+2. A run has more than 300 offers to read: The model reads at most 300 offers in one run. The limit counts only the offers that you read and write yourself. Offers that `pipeline/recipe.py carry` copies do not count. See `crawler/SCRIPTED_CRAWL.md` section 6. Keep `listing_complete` false until a run covers every tile, and report the number that remains.
 3. The gate refuses a fact that you think is correct: keep the fact out of the file and report the page and the sentence.
 4. Three runs in sequence fail for the same reason: stop and report.
 5. A page is in a language or a date format that you cannot read with confidence: stop and report.

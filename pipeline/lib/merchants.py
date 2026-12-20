@@ -215,3 +215,15 @@ def match_card(name, cards, issuer_name, rules):
     core = card_core(name, issuer_name, rules)
     hits = [card["id"] for card in cards if core and card_core(card["name"], issuer_name, rules) == core]
     return hits[0] if len(hits) == 1 else None
+
+
+def match_cards(name, cards, issuer_name, rules):
+    """Card ids for a card name. One card when match_card finds it. Else a family name such as
+    'DBS Eminent Card' gives every card whose core starts with the family core ('eminent visa signature')."""
+    one = match_card(name, cards, issuer_name, rules)
+    if one:
+        return [one]
+    core = card_core(name, issuer_name, rules)
+    if not core:
+        return []
+    return [card["id"] for card in cards if card_core(card["name"], issuer_name, rules).startswith(core + " ")]

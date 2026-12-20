@@ -63,7 +63,7 @@ CHROME_USER_AGENT = (
 )
 SKIP_URL = re.compile(
     r"(?i)(?:log-?in|sign-?in|sign-?on|log-?on|sign-?up|signup|register|registration|/auth\b|oauth|/sso\b"
-    r"|e-?banking|internet-?banking|online-?banking|apply-?now|/apply\b|application-?form|/otp\b|password)"
+    r"|(?<![a-z])e-?banking|internet-?banking|online-?banking|apply-?now|/apply\b|application-?form|/otp\b|password)"
 )
 SESSION_ID = re.compile(r"(?i);jsessionid=[^?#/;]*|([?&])(?:jsessionid|phpsessid|sessionid|sid|aspsessionid\w*)=[^&#]*&?")
 BLOCK_MARKERS = (

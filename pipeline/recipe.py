@@ -5,7 +5,7 @@ model reads only the offers that are new or changed.
     python pipeline/recipe.py check config/recipes/<id>.json [saved_page.html]
     python pipeline/recipe.py run config/recipes/<id>.json
     python pipeline/recipe.py diff raw/extract/<id>/<run_id>.json
-    python pipeline/recipe.py carry raw/extract/<id>/<run_id>.json <previous observation file>
+    python pipeline/recipe.py carry raw/extract/<id>/<run_id>.json <previous observation file> [more part files]
 
 check  Validate a recipe. With a saved page, print what the recipe extracts from it. No fetch.
 run    Fetch the start pages, the next pages and the detail pages with pipeline/fetcher.py (robots,
@@ -446,11 +446,25 @@ def carry(run, work, previous_obs, read_text):
     return kept, recheck
 
 
+def merge_hand_ins(paths):
+    """One previous hand-in from several part runs. A later file wins for the same source_key."""
+    files = [load_json(path) for path in paths]
+    merged = dict(files[-1])
+    offers = {}
+    for data in files:
+        for offer in data.get("offers", []):
+            offers[(offer.get("source_url"), offer.get("source_key"))] = offer
+    merged["offers"] = list(offers.values())
+    return merged
+
+
 def cmd_carry(run_path, previous_obs_path, root=ROOT, crawler="recipe"):
     run = load_json(run_path)
     work_path = run_path[:-5] + ".work.json"
     work = load_json(work_path) if os.path.exists(work_path) else cmd_diff(run_path, root)[1]
-    previous = load_json(previous_obs_path)
+    paths = [previous_obs_path] if isinstance(previous_obs_path, str) else list(previous_obs_path)
+    previous = merge_hand_ins(paths)
+    previous_obs_path = paths[-1]
 
     def read_text(url):
         path = run["page_texts"].get(url)
@@ -479,7 +493,8 @@ def cmd_carry(run_path, previous_obs_path, root=ROOT, crawler="recipe"):
     out = os.path.join(folder, f"{run['run_id']}.draft.json")
     write_json(out, draft)
     todo = {"draft": out, "carried": len(kept), "recheck": recheck,
-            "for_the_model": [k for k in work["buckets"]["new"] + work["buckets"]["changed"]],
+            "for_the_model": [k for k in work["buckets"]["new"] + work["buckets"]["changed"]]
+            + [k for k in work["buckets"]["same"] if k not in {o.get("source_key") for o in previous.get("offers", [])}],
             "gone": work["buckets"]["gone"]}
     write_json(run_path[:-5] + ".todo.json", todo)
     return out, todo
@@ -529,7 +544,7 @@ def main(argv):
     if len(argv) < 4:
         print("carry needs the previous observation file")
         return 2
-    path, todo = cmd_carry(argv[2], argv[3])
+    path, todo = cmd_carry(argv[2], argv[3:] if len(argv) > 4 else argv[3])
     print(f"{path}: carried {todo['carried']}, recheck {len(todo['recheck'])}, for the model {len(todo['for_the_model'])}, gone {len(todo['gone'])}")
     return 0
 
