@@ -480,6 +480,12 @@ class MerchantNameTests(unittest.TestCase):
         self.assertEqual(keys, {"shopee"})
         self.assertEqual(name_key("Singapore Airlines", rules), "singapore airlines")
 
+    def test_duty_free_is_a_shop_name(self):
+        rules = load_merchant_rules(ROOT)
+        self.assertEqual(name_problems("Beijing Airport Duty Free Shop", rules), [])
+        self.assertEqual(name_problems("The Shilla Duty-Free", rules), [])
+        self.assertTrue(name_problems("Free gift", rules))
+
     def test_published_single_merchants_pass_the_name_test(self):
         rules = load_merchant_rules(ROOT)
         with open(os.path.join(ROOT, "merchants", "registry.json"), encoding="utf-8") as fh:
@@ -502,9 +508,13 @@ class IngestTests(unittest.TestCase):
         before = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
         report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=ingest_now(self.tree))
         after = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
+        archive_file = os.path.join(self.tree, "sg", "archive", "offers", "cimb.json")
+        archived = {row["id"] for row in self.items("sg", "archive", "offers", "cimb.json")} if os.path.isfile(archive_file) else set()
         self.assertEqual(report["exact"], 1)
         self.assertEqual(report["new"], 1)
-        self.assertTrue(set(before) <= set(after))
+        # ingest_now follows the newest checked_at in the tree, so a later crawl archives
+        # offers whose end_date has passed. Those ids stay in the archive.
+        self.assertTrue(set(before) <= set(after) | archived)
         kept = after["sg-cimb-6037fd74b9"]
         self.assertEqual(kept["title"], "A new title for the same page")
         self.assertEqual(kept["first_seen"], before["sg-cimb-6037fd74b9"]["first_seen"])
