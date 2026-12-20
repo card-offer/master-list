@@ -1,0 +1,30 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-citi-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-citi"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.citibank.com.sg/static/all-promo"
+  ],
+  "list": {
+    "item": ".cmp-tabs__tabpanel[data-cmp-data-layer*='\"dc:title\":\"Cards\"'] div.responsivegrid.px-5.lg\\:px-10, [id^=swipercontainer] .swiper-slide",
+    "key": "title",
+    "fields": {
+      "title": ".cmp-title__text",
+      "text": {
+        "selector": ".cmp-text",
+        "all": true,
+        "join": " | "
+      },
+      "url": "a.cmp-button@href",
+      "image_alt": "img@alt"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "The promotions listing https://www.citibank.com.sg/static/all-promo has four tabs; only the Cards tab holds credit card promotions (Wealth Management, International and Lending are not card offers). Card tiles are div.responsivegrid.px-5.lg:px-10 inside that tab panel, plus the banner slides in the swiper at the top of the page. The Cards tab also has a + See more products button; the hidden tiles are already in the plain HTML. Several tiles link to citiworldprivileges.com and www1.citibank.com.sg, which are not in official_domains, so the recipe has no detail step and those hosts are not fetched. Other card offers sit on card product pages, welcome offer PDFs, the referral page, PayAll, privileges pages and /static/all-promo/promotions-sg60; see sg-citi-offer-pages and sg-citi-sg60-offers."
+}

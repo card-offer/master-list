@@ -1,0 +1,39 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-citi-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-citi"
+  },
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.citibank.com.sg/credit-cards/"
+  ],
+  "list": {
+    "item": "#explore div.responsivegrid.flex.flex-col.rounded-2xl.border.shadow-md",
+    "key": "name",
+    "fields": {
+      "name": "div.grow h2.cmp-title__text",
+      "url": "a[aria-label$='Learn More']@href",
+      "category": "h2.cmp-title__text",
+      "features": {
+        "selector": "ul li",
+        "all": true,
+        "join": " | "
+      },
+      "welcome": "p.text-sm"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "title": "title"
+    },
+    "text_selector": "main, body"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "The credit card listing is https://www.citibank.com.sg/credit-cards/. The eight card tiles sit in the #explore section, one div.responsivegrid.flex.flex-col.rounded-2xl.border.shadow-md per card. The featured PremierMiles banner above the section and the compare carousel repeat cards and are left out by the #explore scope. The Learn More link of some tiles is on www1.citibank.com.sg, which is not in official_domains; the same path on www.citibank.com.sg is the product page. Do not fetch Apply Now links under /acquisition/."
+}
