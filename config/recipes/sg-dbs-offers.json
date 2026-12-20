@@ -1,0 +1,46 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-dbs-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-dbs"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "browser",
+  "start_urls": [
+    "https://www.dbs.com.sg/personal/cards/offers/default.page",
+    "https://www.dbs.com.sg/personal/cards/offers/1-for-1",
+    "https://www.dbs.com.sg/personal/cards/offers/buy-now-pay-later",
+    "https://www.dbs.com.sg/personal/cards/offers/travel",
+    "https://www.dbs.com.sg/personal/cards/offers/shop",
+    "https://www.dbs.com.sg/personal/cards/offers/dine",
+    "https://www.dbs.com.sg/personal/cards/offers/daily-essentials",
+    "https://www.dbs.com.sg/personal/cards/offers/overseas-deals",
+    "https://www.dbs.com.sg/personal/cards/offers/play",
+    "https://www.dbs.com.sg/personal/cards/offers/online-deals",
+    "https://www.dbs.com.sg/personal/cards/offers/service",
+    "https://www.dbs.com.sg/personal/cards/offers/home-and-living",
+    "https://www.dbs.com.sg/personal/cards/offers/jb-malaysia-deals",
+    "https://www.dbs.com.sg/personal/cards/offers/festive"
+  ],
+  "settle_ms": 6000,
+  "actions": {
+    "expand_selector": "a:has-text('Load More')",
+    "max_clicks": 40
+  },
+  "list": {
+    "item": "div[data-key]",
+    "fields": {
+      "merchant": "h3",
+      "url": "h3 a@href",
+      "benefit": "h3 + div",
+      "valid_till": {
+        "selector": "span",
+        "regex": "(Valid till .+)$"
+      }
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "DBS Lifestyle Privileges (Card Privileges) offer listing. The tiles are not in the plain HTML: the page loads them with same-origin POST calls to /sggenericcontent/v1/contentapi/... on www.dbs.com.sg, and each category page shows 10 tiles until 'Load More' is clicked. Browser mode renders each category page and clicks 'Load More' (a:has-text('Load More')) until it is gone. One tile is div[data-key]; the key is the last part of the offer page URL. /personal/cards/offers/default.page shows the 1-For-1 category. The category pages enrichment, social-good and transport showed no tiles on 20 Dec 2026. /personal/cards/promotions/default.page (Current promotions, sign-up and card promotions) is disallowed by robots.txt and is not read. DBS also runs POSB offers on the same listing; POSB offers belong to sg-posb."
+}

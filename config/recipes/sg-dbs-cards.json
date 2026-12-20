@@ -1,0 +1,36 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-dbs-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-dbs"
+  },
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.dbs.com.sg/personal/cards/cards-comparator.page"
+  ],
+  "list": {
+    "item": "a[data-testid^='product-card-link-'][href*='dbs.com.sg/personal/cards/credit-cards/']",
+    "key": "name",
+    "fields": {
+      "name": {
+        "selector": ":scope",
+        "output": "@data-testid",
+        "regex": "^product-card-link-(.+)$"
+      },
+      "url": ":scope@href"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "title",
+      "h1": "h1"
+    },
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "DBS/POSB cards comparator. Each product tile has a 'Learn more' link a[data-testid='product-card-link-<TileId>']; the tile id is the key. The page is server-rendered, so plain mode reads it. The item selector keeps only tiles whose link is a DBS credit card page on dbs.com.sg: the debit card tiles and the POSB Everyday Card tile (posb.com.sg, issuer sg-posb, not in the official_domains of sg-dbs) are left out. The Altitude, yuu, Woman's and Takashimaya pages each describe two cards, so 13 tiles point to 8 product pages."
+}
