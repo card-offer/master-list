@@ -165,9 +165,9 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 49 | HK | issuer | cards | DBS Hong Kong | `dbs.com.hk` | untested | https://www.dbs.com.hk/personal/credit-cards/default.page |
 | 49 | HK | issuer | offers | DBS Hong Kong | `dbs.com.hk` | untested |  |
 | 50 | HK | issuer | cards | HSBC Hong Kong | `hsbc.com.hk` | untested | https://www.hsbc.com.hk/credit-cards/ |
-| 50 | HK | issuer | offers | HSBC Hong Kong | `hsbc.com.hk` | untested |  |
+| 50 | HK | issuer | offers | HSBC Hong Kong | `hsbc.com.hk` | untested | https://www.hsbc.com.hk/offers/ |
 | 50 | HK | issuer | cards | HSBC Hong Kong | `redhotoffers.hsbc.com.hk` | untested |  |
-| 50 | HK | issuer | offers | HSBC Hong Kong | `redhotoffers.hsbc.com.hk` | untested |  |
+| 50 | HK | issuer | offers | HSBC Hong Kong | `redhotoffers.hsbc.com.hk` | untested | https://www.redhotoffers.hsbc.com.hk/en/offer/, https://www.redhotoffers.hsbc.com.hk/api/offer-listing?offerCategory=latest-offers&page=1, https://www.redhotoffers.hsbc.com.hk/api/filterResult?page=1&countPerPage=100 |
 | 51 | HK | issuer | cards | Bank of China (Hong Kong) | `bochk.com` | untested | https://www.bochk.com/en/creditcard.html, https://www.bochk.com/dam/boccreditcard/cardproductlisting/eng/index.html |
 | 51 | HK | issuer | offers | Bank of China (Hong Kong) | `bochk.com` | untested |  |
 | 51 | HK | issuer | cards | Bank of China (Hong Kong) | `boci.com.hk` | untested |  |

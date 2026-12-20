@@ -1,0 +1,28 @@
+{
+  "recipe": "recipe/1",
+  "id": "hk-hsbc-redhotoffers",
+  "owner": {"type": "issuer", "id": "hk-hsbc"},
+  "country": "HK",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": ["https://www.redhotoffers.hsbc.com.hk/api/offer-listing?offerCategory=latest-offers&page=1"],
+  "list": {
+    "item": "offerItems",
+    "key": "url",
+    "fields": {
+      "title": "title",
+      "url": "url",
+      "benefit": "description",
+      "categories": "offerCategory",
+      "card_types": "cardType"
+    }
+  },
+  "detail": {
+    "fields": {"heading": "h1", "terms": "main"},
+    "text_selector": "main, body"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "Red Hot Offers campaign tiles. The page https://www.redhotoffers.hsbc.com.hk/en/offer/ loads its campaign tiles from the public JSON /api/offer-listing (global.js, 20 Dec 2026). offerCategory=latest-offers returns every campaign tile (22 on 20 Dec 2026); the page parameter is ignored and all tiles come in one answer. The category tabs dining, shopping, Travel & Lifestyle, Health Care and Online are subsets of it. The Merchant Interest-free Instalments tab links to https://www.hsbc.com.hk/en-hk/credit-cards/use-your-card/spending-instalment/. Each tile links to its own page /en/offer/<slug>/, which links a deal T&C PDF under /media/. robots.txt on redhotoffers.hsbc.com.hk is Allow: /. The host redhotoffers.hsbc.com.hk was accepted by the maintainer on 20 Dec 2026."
+}

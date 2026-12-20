@@ -1,0 +1,29 @@
+{
+  "recipe": "recipe/1",
+  "id": "hk-hsbc-redhotoffers-yro",
+  "owner": {"type": "issuer", "id": "hk-hsbc"},
+  "country": "HK",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": ["https://www.redhotoffers.hsbc.com.hk/api/filterResult?page=1&countPerPage=100"],
+  "pagination": {"url_template": "https://www.redhotoffers.hsbc.com.hk/api/filterResult?page={n}&countPerPage=100", "start": 1, "max_pages": 60},
+  "list": {
+    "item": "offerCardList",
+    "key": "ref",
+    "fields": {
+      "merchant": "title",
+      "url": "url",
+      "benefit": "shortDescription",
+      "category": "offerCategory",
+      "sub_category": "offerSubCategory",
+      "card_type": "offerCardType",
+      "districts": "merchantOutletDistrictList",
+      "start": "startDate",
+      "end": "endDate",
+      "ref": "refNumber"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "Year-round merchant offers on Red Hot Offers. The listing https://www.redhotoffers.hsbc.com.hk/en/offer/ loads them from the public JSON /api/filterResult (global.js, 20 Dec 2026), 6 per page by default, with a Show More control. The same endpoint accepts countPerPage, so 100 per page is used to keep the page count low (2677 items, 27 pages on 20 Dec 2026). Each item has refNumber, title (merchant), shortDescription, startDate, endDate, category and districts. The item url points at /en/reward-plus-app?offerId=<refNumber>, a Reward+ app download page that shows no offer text, so no detail pages are fetched. Some items start after the run date."
+}
