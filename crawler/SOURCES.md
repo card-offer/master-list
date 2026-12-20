@@ -53,7 +53,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 5 | SG | issuer | cards | ICBC Singapore | `icbc.com.sg` | untested | https://www.icbc.com.sg/en/column/1438058489829539941.html |
 | 5 | SG | issuer | offers | ICBC Singapore | `icbc.com.sg` | untested | https://www.icbc.com.sg/en/column/799319390964264961.html, https://www.icbc.com.sg/en/column/799319530601488385.html, https://www.icbc.com.sg/en/column/799319589879054337.html, https://www.icbc.com.sg/en/column/799319643138326529.html, https://www.icbc.com.sg/en/column/678757812016021504.html, https://www.icbc.com.sg/en/column/1438058791228030995.html |
 | 6 | SG | issuer | cards | Bank of China Singapore | `bankofchina.com` | untested | https://www.bankofchina.com/sg/bcservice/bc1/ |
-| 6 | SG | issuer | offers | Bank of China Singapore | `bankofchina.com` | untested |  |
+| 6 | SG | issuer | offers | Bank of China Singapore | `bankofchina.com` | untested | https://www.bankofchina.com/sg/bcservice/bc4/, https://www.bankofchina.com/sg/bcservice/bc3/, https://www.bankofchina.com/sg/bocinfo/bi2/ |
 | 7 | SG | issuer | cards | American Express Singapore | `americanexpress.com` | untested | https://www.americanexpress.com/sg/credit-cards/all-cards/, https://www.americanexpress.com/en-sg/credit-cards/ |
 | 7 | SG | issuer | offers | American Express Singapore | `americanexpress.com` | untested | https://www.americanexpress.com/en-sg/benefits/promotions/index.html, https://www.americanexpress.com/sg/benefits/promotions/chillax/, https://www.americanexpress.com/en-sg/campaigns/the-platinum-card/ |
 | 8 | SG | issuer | cards | Citibank Singapore | `citibank.com.sg` | untested | https://www.citibank.com.sg/credit-cards/ |

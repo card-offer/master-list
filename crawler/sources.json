@@ -359,7 +359,11 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.bankofchina.com/sg/bcservice/bc4/",
+    "https://www.bankofchina.com/sg/bcservice/bc3/",
+    "https://www.bankofchina.com/sg/bocinfo/bi2/"
+   ],
    "status": "untested",
    "full_crawl_order": 6,
    "suggested_by": null,
