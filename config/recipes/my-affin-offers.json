@@ -1,0 +1,34 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-affin-offers",
+  "owner": {"type": "issuer", "id": "my-affin"},
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://www.affinalways.com/json/discover_promotion/Beauty_&_Wellness.json",
+    "https://www.affinalways.com/json/discover_promotion/Campaigns_&_Instalment_Plans.json",
+    "https://www.affinalways.com/json/discover_promotion/Food_&_Dining.json",
+    "https://www.affinalways.com/json/discover_promotion/Lifestyle.json",
+    "https://www.affinalways.com/json/discover_promotion/Shopping.json"
+  ],
+  "list": {
+    "item": "[0].data",
+    "key": "id",
+    "fields": {
+      "id": "id",
+      "title": "title_in_english",
+      "content": "content_in_english",
+      "footer": "footer_in_english",
+      "custom_url": "url",
+      "group_id": "group_id",
+      "product_filter_id": "product_filter_id",
+      "category_id": "category_id",
+      "updated_at": "updated_at",
+      "deleted_at": "deleted_at"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "The promotions page https://www.affinalways.com/en/promotions loads its category list from /json/discover_promotion/index.json and the tiles of each category from the five JSON files above (the other three index entries, great_promotion, grouping and product_filter, are filters, not tiles). Each item of [0].data is one tile and holds the full offer text (content) and the validity line (footer), so no detail page is needed: the detail pages /promotions/<title> are JavaScript shells. The offer page URL is https://www.affinalways.com/promotions/<title>?v=<base64 of cat=<category_id>&rec=<id>>. The key is the tile id. Card offers have product_filter_id 1 (Cards); other values are deposit, loan or SME promotions and are left out, except a tile whose text names AFFIN credit cards. group_id 1 is Personal and 9 is AFFIN-Bank Central Asia; group_id 3 (Business) and 8 (AFFIN DIVENTIUM) are left out unless the tile is a card offer. Terms PDFs are linked in content. Checked on 20 Dec 2026 against the JSON saved by the 13 Nov 2026 run (83 tiles), because affinalways.com answered HTTP 403 (Cloudflare block page) to plain and headless requests on 20 Dec 2026."
+}
