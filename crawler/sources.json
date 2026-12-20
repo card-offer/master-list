@@ -815,6 +815,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.ocbc.com/personal-banking/cards/card-promotion",
     "https://www.ocbc.com/personal-banking/cards/card-promotion.page"
    ],
    "status": "untested",

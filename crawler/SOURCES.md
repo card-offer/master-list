@@ -85,7 +85,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 15 | SG | issuer | cards | Standard Chartered Singapore | `sc.com` | untested | https://www.sc.com/sg/credit-cards/ |
 | 15 | SG | issuer | offers | Standard Chartered Singapore | `sc.com` | untested | https://www.sc.com/sg/promotions/ |
 | 16 | SG | issuer | cards | OCBC | `ocbc.com` | untested | https://www.ocbc.com/personal-banking/cards/credit-card, https://www.ocbc.com/personal-banking/cards |
-| 16 | SG | issuer | offers | OCBC | `ocbc.com` | untested | https://www.ocbc.com/personal-banking/cards/card-promotion.page |
+| 16 | SG | issuer | offers | OCBC | `ocbc.com` | untested | https://www.ocbc.com/personal-banking/cards/card-promotion, https://www.ocbc.com/personal-banking/cards/card-promotion.page |
 | 17 | MY | issuer | cards | Al Rajhi Bank Malaysia | `alrajhibank.com.my` | untested | https://www.alrajhibank.com.my/news/alrajhi-bank-malaysia-expands-retail-banking-business-with-new-visa-credit-cards/ |
 | 17 | MY | issuer | offers | Al Rajhi Bank Malaysia | `alrajhibank.com.my` | untested | https://www.alrajhibank.com.my/ |
 | 18 | MY | issuer | cards | BSN | `bsn.com.my` | untested | https://www.bsn.com.my/PersonalBanking/Cards/cards, https://www.bsn.com.my/page/site-map |
