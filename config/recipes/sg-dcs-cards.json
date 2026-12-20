@@ -1,0 +1,30 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-dcs-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-dcs"
+  },
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://cards.dcscc.com/api/cms/dcs/public/v1/get-card-list"
+  ],
+  "list": {
+    "item": "data",
+    "key": "documentId",
+    "fields": {
+      "documentId": "documentId",
+      "name": "name",
+      "product_code": "product_code",
+      "brief_desc": "brief_desc",
+      "is_500_limit": "is_500_limit",
+      "hide_in_list": "hide_in_list",
+      "url": "detail.external_config.url"
+    }
+  },
+  "listing_kind": "issuer_listing",
+  "note": "The Apply Cards listing https://cards.dcscc.com/products is a Next.js page whose card tiles load from this public JSON on the same host (found in the page chunk pages/products, which calls /api/cms/dcs/public/v1/get-card-list). On 20 Dec 2026 it held 18 cards: the 14 published cards, Gain City DCS Mastercard and three DCS DeCard cards. The three S$500 Limit cards have hide_in_list true but are listed on their co-brand product pages. No detail step: the three DCS DeCard cards link to www.thedecard.com, which is not in official_domains, so product pages are read by hand and only on official hosts. The product page URLs carry empty staff_id, location and ref_id parameters."
+}
