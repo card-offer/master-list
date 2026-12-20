@@ -161,6 +161,23 @@ class GateTests(unittest.TestCase):
         self.assertEqual(match_cards("DBS Eminent Visa Platinum Card", cards, "DBS Bank (Hong Kong)", rules), ["plat"])
         self.assertEqual(match_cards("DBS Visa Card", cards, "DBS Bank (Hong Kong)", rules), [])
 
+    def test_card_name_matches_without_network_words_or_local_card_words(self):
+        from pipeline.lib.merchants import match_cards
+        rules = load_merchant_rules(ROOT)
+        metro = [{"id": "cash", "name": "Metrobank Cashback Card", "networks": ["visa"]},
+                 {"id": "hype", "name": "Metrobank Hype Card", "networks": ["mastercard"]}]
+        self.assertEqual(match_cards("Cashback Visa", metro, "Metrobank", rules), ["cash"])
+        self.assertEqual(match_cards("Hype Mastercard (formerly Vantage Mastercard)", metro, "Metrobank", rules), ["hype"])
+        self.assertEqual(match_cards("Femme Visa", metro, "Metrobank", rules), [])
+        citi = [{"id": "mc", "name": "Citi Rewards Card", "networks": ["mastercard"]},
+                {"id": "up", "name": "Citi Rewards UnionPay Card", "networks": ["unionpay"]}]
+        self.assertEqual(match_cards("Citi Rewards Mastercard", citi, "Citibank (Hong Kong)", rules), ["mc"])
+        sinarmas = [{"id": "indigo", "name": "Kartu Kredit Visa INDIGO", "networks": ["visa"]}]
+        self.assertEqual(match_cards("INDIGO berlogo VISA", sinarmas, "Bank Sinarmas", rules), ["indigo"])
+        thai = [{"id": "fc", "name": "\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e2a\u0e0a\u0e49\u0e2d\u0e22\u0e2a\u0e4c \u0e27\u0e35\u0e0b\u0e48\u0e32 \u0e41\u0e1e\u0e25\u0e17\u0e34\u0e19\u0e31\u0e21", "networks": ["visa"]}]
+        offer_name = "\u0e1a\u0e31\u0e15\u0e23\u0e40\u0e04\u0e23\u0e14\u0e34\u0e15\u0e01\u0e23\u0e38\u0e07\u0e28\u0e23\u0e35" + thai[0]["name"]
+        self.assertEqual(match_cards(offer_name, thai, "Krungsri First Choice", rules), ["fc"])
+
     def test_card_name_that_names_no_card_is_refused(self):
         row = offer(eligibility__scope="card", eligibility__card_names=["CIMB Credit Cards"])
         self.assert_error("names no card", row)
