@@ -78,7 +78,7 @@
           "https://www.bochk.com/en/creditcard.html",
           "https://www.bochk.com/dam/boccreditcard/cardproductlisting/eng/index.html"
         ],
-        "note": "Part 2 on 20 Dec 2026. 26 cards handed in, unchanged from 24 Nov 2026. The year-round offer listing has 569 public items: 551 handed in (271 carried from 24 Nov 2026 and 280 new). 15 Macau items are not read yet and need a stacked part 3. Left out: boc-458 ENJOY TIME and boc-494 Hiya!Cha Fan, whose official names fail the published merchant name test, and boc-285 Expedia, whose stated offer period ended 31 Dec 2025. The Latest Promotions listing was read in full. Ended promotions still on it (joey2027 and twins2026 priority bookings) stay published as evergreen until a complete listing run can withdraw them. The Amazing Travel Rewards and BOC Pay pages are hubs, not single offers. Travel destination microsites were not crawled.",
+        "note": "Part 3 on 20 Dec 2026. 26 cards handed in, unchanged. The year-round offer listing (569 public items) is read in full: 566 handed in (271 carried from 24 Nov 2026, 280 new in part 2, 15 Macau new in part 3). Left out: boc-458 ENJOY TIME and boc-494 Hiya!Cha Fan, whose official names fail the published merchant name test, and boc-285 Expedia, whose stated offer period ended 31 Dec 2025. The Latest Promotions listing was read in full. Still unread: the five Amazing Travel Rewards destination microsites (Europe GO, Korea GO, Macao GO, Northbound GO, Taipei GO), fetched on 20 Dec 2026 and showing 55 merchant offer tiles, mostly UnionPay International offers. Because of them run.listing_complete stays false, so the ended joey2027 and twins2026 priority bookings, still on the Latest Promotions listing, stay published as evergreen. The Amazing Travel Rewards and BOC Pay pages are hubs, not single offers.",
         "offer_sources": [
           "https://www.bochk.com/en/creditcard/promotions/offers.html",
           "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/?category=dining",
@@ -87,14 +87,16 @@
           "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/lifestyle/",
           "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/online/",
           "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/pet/",
-          "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/?category=dining"
+          "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/?category=dining",
+          "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/hotel/",
+          "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/shopping/"
         ],
         "status": "partial"
       },
       "id": "hk-bochk",
       "legal_name": "BANK OF CHINA (HONG KONG) LIMITED",
       "name": "Bank of China (Hong Kong)",
-      "offer_count": 583,
+      "offer_count": 598,
       "official_domains": [
         "bochk.com",
         "boci.com.hk"

@@ -2112,7 +2112,9 @@
     "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/lifestyle/",
     "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/online/",
     "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/pet/",
-    "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/?category=dining"
+    "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/?category=dining",
+    "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/hotel/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/shopping/"
    ],
    "status": "untested",
    "full_crawl_order": 51,
