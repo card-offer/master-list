@@ -109,7 +109,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 27 | MY | issuer | cards | CIMB Bank | `cimb.com.my` | untested | https://www.cimb.com.my/en/personal/day-to-day-banking/cards/credit-card.html |
 | 27 | MY | issuer | offers | CIMB Bank | `cimb.com.my` | untested | https://www.cimb.com.my/en/personal/promotions/latest-promotions.html |
 | 28 | MY | issuer | cards | Public Bank | `pbebank.com` | untested | https://www.pbebank.com/en/cards/our-cards/, https://www.pbebank.com/en/cards/credit-cards/ |
-| 28 | MY | issuer | offers | Public Bank | `pbebank.com` | untested | https://www.pbebank.com/en/promotions/credit-cards-promotions/, https://www.pbebank.com/en/promotions/credit-debit-cards-promotions/, https://www.pbebank.com/en/promotions/ |
+| 28 | MY | issuer | offers | Public Bank | `pbebank.com` | untested | https://www.pbebank.com/en/promotions/latest-promotions/, https://www.pbebank.com/en/promotions/credit-cards-promotions/, https://www.pbebank.com/en/promotions/credit-debit-cards-promotions/, https://www.pbebank.com/en/promotions/ |
 | 29 | MY | issuer | cards | UOB Malaysia | `uob.com.my` | untested | https://www.uob.com.my/personal/cards/all-cards.page, https://www.uob.com.my/personal/cards/index.page |
 | 29 | MY | issuer | offers | UOB Malaysia | `uob.com.my` | untested | https://www.uob.com.my/personal/promotions/index.page |
 | 30 | MY | issuer | cards | HSBC Malaysia | `hsbc.com.my` | untested | https://www.hsbc.com.my/credit-cards/ |
