@@ -5,40 +5,22 @@
   "schema_version": "0.3.0",
   "items": [
     {
-      "card_ids": [
-        "th-aeon-b-quik-visa-card",
-        "th-aeon-classic-card",
-        "th-aeon-club-thailand-card",
-        "th-aeon-gold-card",
-        "th-aeon-j-premier-platinum-card",
-        "th-aeon-m-gen-visa-card",
-        "th-aeon-nextgen-digital-credit-card",
-        "th-aeon-petster-credit-card",
-        "th-aeon-primo-digital-credit-card",
-        "th-aeon-rabbit-platinum-card",
-        "th-aeon-royal-orchid-plus-platinum-card",
-        "th-aeon-royal-orchid-plus-world-mastercard",
-        "th-aeon-unionpay-platinum-card",
-        "th-aeon-visa-platinum-card",
-        "th-aeon-wellness-platinum-card",
-        "th-aeon-world-mastercard"
-      ],
+      "card_ids": [],
       "country": "TH",
       "crawl": {
         "card_sources": [
-          "https://www.aeon.co.th/aeon/cards/?language_id=1"
+          "https://www.aeon.co.th/aeon/cards/"
         ],
-        "note": "First cards-and-offers crawl on 24 Nov 2026, English site only (?language_id=1). The cards listing has 17 tiles; 16 consumer credit cards were handed in and the AEON Corporate Visa Card was left out. English product URLs for Big C World Mastercard, Big C Platinum Visa and big-c-exclusive-card redirect to the catalogue, so those cards were not handed in. The credit-card promotions tab has 147 tiles; one expired tile (petster-card, ended 30 Sep 2026) was left out, and two supermarket cashback offers from the World Mastercard and Visa Platinum product pages were added, for 148 offers. The promotions site also has installment, insurance, hire-purchase and personal-loan tabs, which are other products. Discount Shops under /aeon/privileges/aeon-discount-shops/ load through official GET ajax and need a province plus all-districts filter; the unfiltered search returns 0, and only a Bangkok restaurant sample was read, so listing_complete is false. The fetcher classes public pages login_required because a header password field is present; the catalogue is still readable. sitemap.xml is 404; robots.txt lists /sitemaps/sitemap_index.xml. Off-domain JCB specialoffers.jcb links on the J-Premier page were not fetched. The trip-2026 listing spells July as กรกฏาคม (a typo for กรกฎาคม), so start_date was left null.",
+        "note": "The official cards page lists consumer credit cards (for example AEON Gold, Visa Platinum, World Mastercard, J Premier Platinum). The fetcher classed the pages login_required because a password field is present; the public catalogue was still readable.",
         "offer_sources": [
-          "https://www.aeon.co.th/aeon/promotions/?language_id=1",
-          "https://www.aeon.co.th/aeon/promotions/credit-card?language_id=1"
+          "https://www.aeon.co.th/aeon/promotions/"
         ],
-        "status": "partial"
+        "status": "not_covered"
       },
       "id": "th-aeon",
       "legal_name": "AEON THANA SINSAP (THAILAND) PUBLIC COMPANY LIMITED",
       "name": "AEON Thana Sinsap",
-      "offer_count": 148,
+      "offer_count": 0,
       "official_domains": [
         "aeon.co.th"
       ],
@@ -265,21 +247,45 @@
       "website": "https://www.ttbbank.com"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "th-uob-grab-credit-card",
+        "th-uob-krisflyer-world-credit-card",
+        "th-uob-krisflyer-world-elite-credit-card",
+        "th-uob-ladys-platinum-credit-card",
+        "th-uob-ladys-solitaire-credit-card",
+        "th-uob-lazada-credit-card",
+        "th-uob-makro-credit-card",
+        "th-uob-mercedes-credit-card",
+        "th-uob-one-credit-card",
+        "th-uob-preferred-credit-card",
+        "th-uob-premier-credit-card",
+        "th-uob-privi-miles-credit-card",
+        "th-uob-royal-orchid-plus-credit-card",
+        "th-uob-royal-orchid-plus-preferred-credit-card",
+        "th-uob-simple-credit-card",
+        "th-uob-tmrw-credit-card",
+        "th-uob-world-credit-card",
+        "th-uob-yolo-platinum-credit-card",
+        "th-uob-zenith-credit-card"
+      ],
       "country": "TH",
       "crawl": {
         "card_sources": [
-          "https://www.uob.co.th/personal/credit-cards.page",
-          "https://www.uob.co.th/personal/credit-cards/compare.page"
+          "https://www.uob.co.th/personal-en/credit-cards.page",
+          "https://www.uob.co.th/personal-en/credit-cards/compare.page",
+          "https://www.uob.co.th/personal-en/credit-cards/cash-back/uob-tmrw-credit-card.page"
         ],
-        "note": "Ordinary browser mode reached the official homepage, which links a consumer credit card listing and a compare page. No separate promotions listing URL was found on the homepage.",
-        "offer_sources": [],
-        "status": "not_covered"
+        "note": "First full crawl on 24 Nov 2026, English site only (personal-en). 19 consumer cards from the official English catalogue, compare JSON (adds YOLO Platinum) and the TMRW product page (still shown through 31 Dec 2026). Lady's Platinum and Solitaire share one product page. Official listing JSON had 215 promotions; 104 had ended before 24 Nov 2026 and were left out; 109 unique active offers were handed in (2 listing URLs were duplicates). Two offer HTML pages returned 404 (The Sukhothai Bangkok, The Olympic Club) and were read from official offer JSON instead. robots.txt disallows PDFs, so T&C PDFs were not fetched. UOB Reserve and UOB Infinite appear in some offer card lists but have no English product page and were not added; those offers are needs_review. PayLater was not added (not a credit card in the English catalogue).",
+        "offer_sources": [
+          "https://www.uob.co.th/personal-en/credit-cards/promotions.page",
+          "https://www.uob.co.th/personal-en/credit-cards/welcome-offers.page"
+        ],
+        "status": "ok"
       },
       "id": "th-uob",
       "legal_name": "บริษัท ธนาคารยูโอบี จำกัด (มหาชน)",
       "name": "UOB Thailand",
-      "offer_count": 0,
+      "offer_count": 109,
       "official_domains": [
         "uob.co.th"
       ],
