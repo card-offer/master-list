@@ -588,8 +588,21 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.uob.com.sg/personal/promotions/index.page",
-    "https://www.uob.com.sg/personal/promotions/cards/jbdeals/index.page"
+    "https://www.uob.com.sg/personal/promotions/cards/deals/index.page",
+    "https://www.uob.com.sg/personal/promotions/cards/jbdeals/index.page",
+    "https://www.uob.com.sg/personal/cards/rewards/ladys-card/featured-promotions.page",
+    "https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page",
+    "https://www.uob.com.sg/personal/cards/cashback/absolute-cashback-card.page",
+    "https://www.uob.com.sg/personal/cards/cashback/evol-card/index.page",
+    "https://www.uob.com.sg/personal/cards/cashback/unionpay-card.page",
+    "https://www.uob.com.sg/personal/cards/travel/krisflyer-card.page",
+    "https://www.uob.com.sg/personal/cards/travel/prvi-miles-card.page",
+    "https://www.uob.com.sg/personal/cards/privilege/visa-infinite-metal-card.page",
+    "https://www.uob.com.sg/personal/cards/privilege/ladys-solitaire-metal-card.page",
+    "https://www.uob.com.sg/personal/cards/cashback/one-card.page",
+    "https://www.uob.com.sg/personal/cards/cashback/lazada-uob-card.page",
+    "https://www.uob.com.sg/personal/cards/cashback/singtel-card.page",
+    "https://www.uob.com.sg/personal/promotions/index.page"
    ],
    "status": "untested",
    "full_crawl_order": 11,
