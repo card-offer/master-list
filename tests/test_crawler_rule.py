@@ -152,6 +152,15 @@ class GateTests(unittest.TestCase):
         row["merchant"]["name_quote"] = "Fairmont Singapore 80 Bras Basah Road, Level 8 Singapore 189560"
         self.assertEqual(self.errors(row), [])
 
+    def test_card_family_name_matches_every_card_of_the_family(self):
+        from pipeline.lib.merchants import match_cards
+        rules = load_merchant_rules(ROOT)
+        cards = [{"id": "sig", "name": "DBS Eminent Visa Signature Card"}, {"id": "plat", "name": "DBS Eminent Visa Platinum Card"},
+                 {"id": "black", "name": "DBS Black World Mastercard"}]
+        self.assertEqual(match_cards("DBS Eminent Card", cards, "DBS Bank (Hong Kong)", rules), ["sig", "plat"])
+        self.assertEqual(match_cards("DBS Eminent Visa Platinum Card", cards, "DBS Bank (Hong Kong)", rules), ["plat"])
+        self.assertEqual(match_cards("DBS Visa Card", cards, "DBS Bank (Hong Kong)", rules), [])
+
     def test_card_name_that_names_no_card_is_refused(self):
         row = offer(eligibility__scope="card", eligibility__card_names=["CIMB Credit Cards"])
         self.assert_error("names no card", row)

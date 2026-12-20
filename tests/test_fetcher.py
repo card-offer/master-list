@@ -921,5 +921,16 @@ class MergeConditionTests(unittest.TestCase):
         self.assertIn("page_text", out)
 
 
+
+
+class SkipUrlTests(unittest.TestCase):
+    def test_private_banking_card_page_is_not_a_login_page(self):
+        from pipeline.fetcher import SKIP_URL
+        self.assertIsNone(SKIP_URL.search("https://www.ktc.co.th/en/credit-card/invitation-card/ktc-krungthai-private-banking-visa-infinite"))
+        self.assertIsNone(SKIP_URL.search("https://www.example.com/cards/priority-banking-visa-infinite"))
+        for url in ("https://www.example.com/e-banking", "https://www.example.com/ebanking/home",
+                    "https://www.example.com/internet-banking", "https://www.example.com/login"):
+            self.assertIsNotNone(SKIP_URL.search(url), url)
+
 if __name__ == "__main__":
     unittest.main()

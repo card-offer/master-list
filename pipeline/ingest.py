@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pipeline.lib.calendar import add_months, local_date, parse_instant, stamp
 from pipeline.lib.layout import write_collection, write_json
-from pipeline.lib.merchants import Registry, card_core, clean_name, load_merchant_rules, match_card, name_key
+from pipeline.lib.merchants import Registry, card_core, clean_name, load_merchant_rules, match_card, match_cards, name_key
 from pipeline.lib.rules import load_rules, repo_root
 from pipeline.lib.transform import cap_view, new_card_id, new_offer_id, placement
 from tools.check_observations import check
@@ -252,9 +252,10 @@ def ingest(obs, root=None, now=None):
         rule, dates, terms = item["eligibility"], item["dates"], item["terms"]
         card_ids, reasons = [], []
         for name in rule["card_names"]:
-            card_id = card_by_key.get(name_key(name, mrules)) or match_card(name, cards, issuer_name, mrules)
-            if card_id:
-                card_ids.append(card_id)
+            card_id = card_by_key.get(name_key(name, mrules))
+            found = [card_id] if card_id else match_cards(name, cards, issuer_name, mrules)
+            if found:
+                card_ids.extend(cid for cid in found if cid not in card_ids)
             else:
                 report["unmatched_card_names"].append({"offer": offer_id, "card_name": name})
                 reasons.append(f"card name not in the card list: {name}")

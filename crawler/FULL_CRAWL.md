@@ -97,7 +97,7 @@ Do this for each issuer in the order of the table, after phase 1 is merged. Phas
 
 1. A site blocks you, needs a sign-in, or shows a captcha: record it in `run.blocked`, set the issuer aside, and continue with the next issuer.
 2. An official URL sends you to a host that is not in `official_domains`: record it as `off_domain_redirect` and report the host. Do not crawl it.
-3. An issuer has more than 300 offers: do the cards and the first 300 offers, keep `listing_complete` false, and report the number that remains.
+3. An issuer has more than 300 offers to read: The model reads at most 300 offers in one run. The limit counts only the offers that you read and write yourself. Offers that `pipeline/recipe.py carry` copies do not count. See `crawler/SCRIPTED_CRAWL.md` section 6. Keep `listing_complete` false until a run covers every tile, and report the number that remains.
 4. The gate refuses a fact that you think is correct: keep the fact out of the file and report the page and the sentence.
 5. Three issuers in sequence fail for the same reason: stop and report.
 

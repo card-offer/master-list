@@ -1850,6 +1850,32 @@
    "issuer_id": "hk-citi"
   },
   {
+   "id": "hk-citi-www1.citibank.com.hk-cards",
+   "site": "Citibank (Hong Kong)",
+   "host": "www1.citibank.com.hk",
+   "country": "HK",
+   "type": "issuer",
+   "purpose": "cards",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 45,
+   "suggested_by": null,
+   "issuer_id": "hk-citi"
+  },
+  {
+   "id": "hk-citi-www1.citibank.com.hk-offers",
+   "site": "Citibank (Hong Kong)",
+   "host": "www1.citibank.com.hk",
+   "country": "HK",
+   "type": "issuer",
+   "purpose": "offers",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 45,
+   "suggested_by": null,
+   "issuer_id": "hk-citi"
+  },
+  {
    "id": "hk-cncbi-cncbinternational.com-cards",
    "site": "China CITIC Bank International",
    "host": "cncbinternational.com",
@@ -1934,6 +1960,32 @@
    "issuer_id": "hk-hang-seng"
   },
   {
+   "id": "hk-dbs-cards.dbs.com.hk-cards",
+   "site": "DBS Hong Kong",
+   "host": "cards.dbs.com.hk",
+   "country": "HK",
+   "type": "issuer",
+   "purpose": "cards",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 49,
+   "suggested_by": null,
+   "issuer_id": "hk-dbs"
+  },
+  {
+   "id": "hk-dbs-cards.dbs.com.hk-offers",
+   "site": "DBS Hong Kong",
+   "host": "cards.dbs.com.hk",
+   "country": "HK",
+   "type": "issuer",
+   "purpose": "offers",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 49,
+   "suggested_by": null,
+   "issuer_id": "hk-dbs"
+  },
+  {
    "id": "hk-dbs-dbs.com.hk-cards",
    "site": "DBS Hong Kong",
    "host": "dbs.com.hk",
@@ -1980,6 +2032,32 @@
    "id": "hk-hsbc-hsbc.com.hk-offers",
    "site": "HSBC Hong Kong",
    "host": "hsbc.com.hk",
+   "country": "HK",
+   "type": "issuer",
+   "purpose": "offers",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 50,
+   "suggested_by": null,
+   "issuer_id": "hk-hsbc"
+  },
+  {
+   "id": "hk-hsbc-redhotoffers.hsbc.com.hk-cards",
+   "site": "HSBC Hong Kong",
+   "host": "redhotoffers.hsbc.com.hk",
+   "country": "HK",
+   "type": "issuer",
+   "purpose": "cards",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 50,
+   "suggested_by": null,
+   "issuer_id": "hk-hsbc"
+  },
+  {
+   "id": "hk-hsbc-redhotoffers.hsbc.com.hk-offers",
+   "site": "HSBC Hong Kong",
+   "host": "redhotoffers.hsbc.com.hk",
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
@@ -2427,6 +2505,32 @@
    "issuer_id": "id-icbc"
   },
   {
+   "id": "id-icbc-indonesia.icbc.com.cn-cards",
+   "site": "ICBC Indonesia",
+   "host": "indonesia.icbc.com.cn",
+   "country": "ID",
+   "type": "issuer",
+   "purpose": "cards",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 64,
+   "suggested_by": null,
+   "issuer_id": "id-icbc"
+  },
+  {
+   "id": "id-icbc-indonesia.icbc.com.cn-offers",
+   "site": "ICBC Indonesia",
+   "host": "indonesia.icbc.com.cn",
+   "country": "ID",
+   "type": "issuer",
+   "purpose": "offers",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 64,
+   "suggested_by": null,
+   "issuer_id": "id-icbc"
+  },
+  {
    "id": "id-hsbc-hsbc.co.id-cards",
    "site": "HSBC Indonesia",
    "host": "hsbc.co.id",
@@ -2635,6 +2739,32 @@
    "issuer_id": "id-mandiri"
   },
   {
+   "id": "id-mandiri-mandirikartukredit.com-cards",
+   "site": "Bank Mandiri",
+   "host": "mandirikartukredit.com",
+   "country": "ID",
+   "type": "issuer",
+   "purpose": "cards",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 71,
+   "suggested_by": null,
+   "issuer_id": "id-mandiri"
+  },
+  {
+   "id": "id-mandiri-mandirikartukredit.com-offers",
+   "site": "Bank Mandiri",
+   "host": "mandirikartukredit.com",
+   "country": "ID",
+   "type": "issuer",
+   "purpose": "offers",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 71,
+   "suggested_by": null,
+   "issuer_id": "id-mandiri"
+  },
+  {
    "id": "id-bca-bca.co.id-cards",
    "site": "BCA",
    "host": "bca.co.id",
@@ -2719,6 +2849,32 @@
    "issuer_id": "ph-aub"
   },
   {
+   "id": "ph-aub-online.aub.ph-cards",
+   "site": "Asia United Bank",
+   "host": "online.aub.ph",
+   "country": "PH",
+   "type": "issuer",
+   "purpose": "cards",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 73,
+   "suggested_by": null,
+   "issuer_id": "ph-aub"
+  },
+  {
+   "id": "ph-aub-online.aub.ph-offers",
+   "site": "Asia United Bank",
+   "host": "online.aub.ph",
+   "country": "PH",
+   "type": "issuer",
+   "purpose": "offers",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 73,
+   "suggested_by": null,
+   "issuer_id": "ph-aub"
+  },
+  {
    "id": "ph-rcbc-rcbc.com-cards",
    "site": "RCBC",
    "host": "rcbc.com",
@@ -2741,6 +2897,32 @@
    "entry_urls": [
     "https://www.rcbc.com/promos"
    ],
+   "status": "untested",
+   "full_crawl_order": 74,
+   "suggested_by": null,
+   "issuer_id": "ph-rcbc"
+  },
+  {
+   "id": "ph-rcbc-rcbccredit.com-cards",
+   "site": "RCBC",
+   "host": "rcbccredit.com",
+   "country": "PH",
+   "type": "issuer",
+   "purpose": "cards",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 74,
+   "suggested_by": null,
+   "issuer_id": "ph-rcbc"
+  },
+  {
+   "id": "ph-rcbc-rcbccredit.com-offers",
+   "site": "RCBC",
+   "host": "rcbccredit.com",
+   "country": "PH",
+   "type": "issuer",
+   "purpose": "offers",
+   "entry_urls": [],
    "status": "untested",
    "full_crawl_order": 74,
    "suggested_by": null,
@@ -2797,6 +2979,32 @@
    "entry_urls": [
     "https://www.hsbc.com.ph/credit-cards/offers/latest/"
    ],
+   "status": "untested",
+   "full_crawl_order": 76,
+   "suggested_by": null,
+   "issuer_id": "ph-hsbc"
+  },
+  {
+   "id": "ph-hsbc-offers.hsbc.com.ph-cards",
+   "site": "HSBC Philippines",
+   "host": "offers.hsbc.com.ph",
+   "country": "PH",
+   "type": "issuer",
+   "purpose": "cards",
+   "entry_urls": [],
+   "status": "untested",
+   "full_crawl_order": 76,
+   "suggested_by": null,
+   "issuer_id": "ph-hsbc"
+  },
+  {
+   "id": "ph-hsbc-offers.hsbc.com.ph-offers",
+   "site": "HSBC Philippines",
+   "host": "offers.hsbc.com.ph",
+   "country": "PH",
+   "type": "issuer",
+   "purpose": "offers",
+   "entry_urls": [],
    "status": "untested",
    "full_crawl_order": 76,
    "suggested_by": null,

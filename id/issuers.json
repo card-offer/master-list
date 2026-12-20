@@ -108,7 +108,8 @@
       "name": "ICBC Indonesia",
       "offer_count": 0,
       "official_domains": [
-        "icbc.co.id"
+        "icbc.co.id",
+        "indonesia.icbc.com.cn"
       ],
       "website": "https://www.icbc.co.id"
     },
@@ -128,7 +129,8 @@
       "name": "Bank Mandiri",
       "offer_count": 0,
       "official_domains": [
-        "bankmandiri.co.id"
+        "bankmandiri.co.id",
+        "mandirikartukredit.com"
       ],
       "website": "https://www.bankmandiri.co.id"
     },
