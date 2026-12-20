@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from pipeline.ingest import ingest
-from pipeline.lib.calendar import parse_instant
+from pipeline.lib.calendar import local_date, parse_instant
 from pipeline.lib.merchants import load_merchant_rules, name_key, name_problems
 from tests.test_model import ROOT
 from tools.check_observations import check, date_in, number_in
@@ -500,11 +500,23 @@ class IngestTests(unittest.TestCase):
 
     def test_ingest_keeps_ids_links_merchant_and_validates(self):
         before = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
-        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=ingest_now(self.tree))
+        now = ingest_now(self.tree)
+        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=now)
         after = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
         self.assertEqual(report["exact"], 1)
         self.assertEqual(report["new"], 1)
-        self.assertTrue(set(before) <= set(after))
+        # The clock is one hour after the newest checked_at in the tree. Offers whose
+        # end date is already past that day are archived; every other id stays live.
+        today = local_date(now, "Asia/Singapore").isoformat()
+        still_live = {
+            key for key, row in before.items()
+            if row.get("status") in {"evergreen", "needs_review"} or not row.get("end_date") or row["end_date"] >= today
+        }
+        self.assertTrue(still_live <= set(after))
+        moved = set(before) - still_live
+        if moved:
+            archive_ids = {row["id"] for row in self.items("sg", "archive", "offers", "cimb.json")}
+            self.assertTrue(moved <= archive_ids)
         kept = after["sg-cimb-6037fd74b9"]
         self.assertEqual(kept["title"], "A new title for the same page")
         self.assertEqual(kept["first_seen"], before["sg-cimb-6037fd74b9"]["first_seen"])
