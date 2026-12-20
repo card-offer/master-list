@@ -20,7 +20,7 @@
       "cards": 249,
       "currency": "MYR",
       "issuers": 19,
-      "offers": 1774,
+      "offers": 1775,
       "path": "/my/",
       "timezone": "Asia/Kuala_Lumpur"
     },
@@ -49,7 +49,7 @@
       "timezone": "Asia/Bangkok"
     }
   },
-  "generated_at": "2026-12-20T06:39:11+00:00",
+  "generated_at": "2026-12-20T08:14:44+00:00",
   "indexes": "Built in CI and published to GitHub Pages. Not stored on the main branch.",
   "layout": {
     "archive": "{cc}/archive/offers/{issuer}.json",

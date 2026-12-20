@@ -1,0 +1,39 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-ambank-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "my-ambank"
+  },
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.ambank.com.my/cards/credit-cards"
+  ],
+  "list": {
+    "item": "div.product-listing-card",
+    "key": "url",
+    "fields": {
+      "name": "h3.font-title-2",
+      "product_key": ":scope@data-product-key",
+      "tagline": "div.product-listing-card__body div.font-body-1",
+      "url": "div.product-listing-card__actions a.btn-tertiary@href",
+      "image_alt": "img.product-listing-card__media@alt"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "title": "title",
+      "terms_links": {
+        "selector": "a[href*='.pdf']",
+        "output": "@href",
+        "all": true
+      }
+    }
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "The AmBank credit card listing https://www.ambank.com.my/cards/credit-cards is one server-rendered page with five tabs (Visa, AmSPB, Mastercard, M-Series, UnionPay). All 23 tiles are in the HTML; the tabs only switch which grid is shown. Each tile is one div.product-listing-card; the tile name is h3.font-title-2 and the card page is the Find Out More link (a.btn-tertiary), not the Apply Now link. Several tiles cover two products: a tile named AmBank/AmBank Islamic <card> gives the conventional card and the Islamic card (card-i), and the BonusLink Visa Card and Enrich Visa Credit Cards tiles each give two tiers. 23 tiles give the 35 published cards. Fees are in the fees section of each card page and in the fees and charges PDF and Product Disclosure Sheet linked from the site. robots.txt on www.ambank.com.my answers HTTP 404 (no rules)."
+}
