@@ -24,7 +24,7 @@ Contributors can propose a site with the "Suggest a site to crawl" issue form. T
 
 ## The list
 
-There are 256 rows in `crawler/sources.json`. Counts by country: HK 46, ID 34, MY 59, PH 23, SG 61, TH 33. Counts by type: issuer 196, network 52, regulator 8.
+There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, MY 59, PH 29, SG 61, TH 33. Counts by type: issuer 212, network 52, regulator 8.
 
 | Order | Country | Type | Purpose | Site | Host | Status | Entry URLs |
 |---|---|---|---|---|---|---|---|
@@ -152,16 +152,22 @@ There are 256 rows in `crawler/sources.json`. Counts by country: HK 46, ID 34, M
 | 44 | HK | issuer | offers | Bank of East Asia | `hkbea.com` | untested | https://www.hkbea.com/html/en/bea-credit-card-hot-promotions.html, https://www.hkbea.com/html/en/bea-credit-card-dining-offer-yro.html, https://www.hkbea.com/html/en/bea-credit-card-shopping-offer-yro.html |
 | 45 | HK | issuer | cards | Citibank (Hong Kong) | `citibank.com.hk` | untested | https://www.citibank.com.hk/, https://www.citibank.com.hk/english/credit-cards/ |
 | 45 | HK | issuer | offers | Citibank (Hong Kong) | `citibank.com.hk` | untested |  |
+| 45 | HK | issuer | cards | Citibank (Hong Kong) | `www1.citibank.com.hk` | untested |  |
+| 45 | HK | issuer | offers | Citibank (Hong Kong) | `www1.citibank.com.hk` | untested |  |
 | 46 | HK | issuer | cards | China CITIC Bank International | `cncbinternational.com` | untested | https://www.cncbinternational.com/home/en/index.jsp |
 | 46 | HK | issuer | offers | China CITIC Bank International | `cncbinternational.com` | untested |  |
 | 47 | HK | issuer | cards | Standard Chartered Hong Kong | `sc.com` | untested | https://www.sc.com/hk/credit-cards/ |
 | 47 | HK | issuer | offers | Standard Chartered Hong Kong | `sc.com` | untested |  |
 | 48 | HK | issuer | cards | Hang Seng Bank | `hangseng.com` | untested | https://www.hangseng.com/en-hk/personal/cards/overview/ |
 | 48 | HK | issuer | offers | Hang Seng Bank | `hangseng.com` | untested |  |
+| 49 | HK | issuer | cards | DBS Hong Kong | `cards.dbs.com.hk` | untested |  |
+| 49 | HK | issuer | offers | DBS Hong Kong | `cards.dbs.com.hk` | untested |  |
 | 49 | HK | issuer | cards | DBS Hong Kong | `dbs.com.hk` | untested | https://www.dbs.com.hk/personal/credit-cards/default.page |
 | 49 | HK | issuer | offers | DBS Hong Kong | `dbs.com.hk` | untested |  |
 | 50 | HK | issuer | cards | HSBC Hong Kong | `hsbc.com.hk` | untested | https://www.hsbc.com.hk/credit-cards/ |
 | 50 | HK | issuer | offers | HSBC Hong Kong | `hsbc.com.hk` | untested |  |
+| 50 | HK | issuer | cards | HSBC Hong Kong | `redhotoffers.hsbc.com.hk` | untested |  |
+| 50 | HK | issuer | offers | HSBC Hong Kong | `redhotoffers.hsbc.com.hk` | untested |  |
 | 51 | HK | issuer | cards | Bank of China (Hong Kong) | `bochk.com` | untested | https://www.bochk.com/en/creditcard.html, https://www.bochk.com/dam/boccreditcard/cardproductlisting/eng/index.html |
 | 51 | HK | issuer | offers | Bank of China (Hong Kong) | `bochk.com` | untested |  |
 | 51 | HK | issuer | cards | Bank of China (Hong Kong) | `boci.com.hk` | untested |  |
@@ -192,6 +198,8 @@ There are 256 rows in `crawler/sources.json`. Counts by country: HK 46, ID 34, M
 | 63 | ID | issuer | offers | Bank Mayapada | `bankmayapada.com` | untested |  |
 | 64 | ID | issuer | cards | ICBC Indonesia | `icbc.co.id` | untested |  |
 | 64 | ID | issuer | offers | ICBC Indonesia | `icbc.co.id` | untested |  |
+| 64 | ID | issuer | cards | ICBC Indonesia | `indonesia.icbc.com.cn` | untested |  |
+| 64 | ID | issuer | offers | ICBC Indonesia | `indonesia.icbc.com.cn` | untested |  |
 | 65 | ID | issuer | cards | HSBC Indonesia | `hsbc.co.id` | untested | https://www.hsbc.co.id/en-id/credit-cards/ |
 | 65 | ID | issuer | offers | HSBC Indonesia | `hsbc.co.id` | untested | https://www.hsbc.co.id/en-id/credit-cards/offers/ |
 | 66 | ID | issuer | cards | Bank Sinarmas | `banksinarmas.com` | untested | https://www.banksinarmas.com/id/personal/produk/kartukredit |
@@ -206,18 +214,26 @@ There are 256 rows in `crawler/sources.json`. Counts by country: HK 46, ID 34, M
 | 70 | ID | issuer | offers | Bank Mega | `bankmega.com` | untested | https://bankmega.com/id/promo/ |
 | 71 | ID | issuer | cards | Bank Mandiri | `bankmandiri.co.id` | untested |  |
 | 71 | ID | issuer | offers | Bank Mandiri | `bankmandiri.co.id` | untested | https://bankmandiri.co.id/promo-mandiri |
+| 71 | ID | issuer | cards | Bank Mandiri | `mandirikartukredit.com` | untested |  |
+| 71 | ID | issuer | offers | Bank Mandiri | `mandirikartukredit.com` | untested |  |
 | 72 | ID | issuer | cards | BCA | `bca.co.id` | untested | https://www.bca.co.id/id/individu/produk/kartu-kredit |
 | 72 | ID | issuer | offers | BCA | `bca.co.id` | untested | https://www.bca.co.id/id/promo-bca/2021/04/01/14/42/kartu-kredit-bca |
 | 72 | ID | issuer | cards | BCA | `promo.bca.co.id` | untested |  |
 | 72 | ID | issuer | offers | BCA | `promo.bca.co.id` | untested | https://promo.bca.co.id/id/all?productType=kartu-kredit |
 | 73 | PH | issuer | cards | Asia United Bank | `aub.com.ph` | untested |  |
 | 73 | PH | issuer | offers | Asia United Bank | `aub.com.ph` | untested |  |
+| 73 | PH | issuer | cards | Asia United Bank | `online.aub.ph` | untested |  |
+| 73 | PH | issuer | offers | Asia United Bank | `online.aub.ph` | untested |  |
 | 74 | PH | issuer | cards | RCBC | `rcbc.com` | untested |  |
 | 74 | PH | issuer | offers | RCBC | `rcbc.com` | untested | https://www.rcbc.com/promos |
+| 74 | PH | issuer | cards | RCBC | `rcbccredit.com` | untested |  |
+| 74 | PH | issuer | offers | RCBC | `rcbccredit.com` | untested |  |
 | 75 | PH | issuer | cards | Metrobank | `metrobank.com.ph` | untested |  |
 | 75 | PH | issuer | offers | Metrobank | `metrobank.com.ph` | untested |  |
 | 76 | PH | issuer | cards | HSBC Philippines | `hsbc.com.ph` | untested | https://www.hsbc.com.ph/credit-cards/products/ |
 | 76 | PH | issuer | offers | HSBC Philippines | `hsbc.com.ph` | untested | https://www.hsbc.com.ph/credit-cards/offers/latest/ |
+| 76 | PH | issuer | cards | HSBC Philippines | `offers.hsbc.com.ph` | untested |  |
+| 76 | PH | issuer | offers | HSBC Philippines | `offers.hsbc.com.ph` | untested |  |
 | 77 | PH | issuer | cards | EastWest Bank | `eastwestbanker.com` | untested | https://www.eastwestbanker.com/cards/creditcards |
 | 77 | PH | issuer | offers | EastWest Bank | `eastwestbanker.com` | untested | https://www.eastwestbanker.com/promos |
 | 78 | PH | issuer | cards | Bank of the Philippine Islands | `bpi.com.ph` | untested | https://www.bpi.com.ph/personal/cards, https://www.bpi.com.ph/personal/cards/credit-cards |

@@ -11,7 +11,8 @@
       "country": "PH",
       "website": "https://www.aub.com.ph",
       "official_domains": [
-        "aub.com.ph"
+        "aub.com.ph",
+        "online.aub.ph"
       ],
       "card_ids": [],
       "crawl": {
@@ -72,7 +73,8 @@
       "country": "PH",
       "website": "https://www.hsbc.com.ph",
       "official_domains": [
-        "hsbc.com.ph"
+        "hsbc.com.ph",
+        "offers.hsbc.com.ph"
       ],
       "card_ids": [],
       "crawl": {
@@ -131,7 +133,8 @@
       "country": "PH",
       "website": "https://www.rcbc.com",
       "official_domains": [
-        "rcbc.com"
+        "rcbc.com",
+        "rcbccredit.com"
       ],
       "card_ids": [],
       "crawl": {

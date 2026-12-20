@@ -204,7 +204,8 @@
       "name": "Citibank (Hong Kong)",
       "offer_count": 0,
       "official_domains": [
-        "citibank.com.hk"
+        "citibank.com.hk",
+        "www1.citibank.com.hk"
       ],
       "website": "https://www.citibank.com.hk/"
     },
@@ -338,7 +339,8 @@
       "name": "DBS Hong Kong",
       "offer_count": 0,
       "official_domains": [
-        "dbs.com.hk"
+        "dbs.com.hk",
+        "cards.dbs.com.hk"
       ],
       "website": "https://www.dbs.com.hk/"
     },
@@ -409,7 +411,8 @@
       "name": "HSBC Hong Kong",
       "offer_count": 0,
       "official_domains": [
-        "hsbc.com.hk"
+        "hsbc.com.hk",
+        "redhotoffers.hsbc.com.hk"
       ],
       "website": "https://www.hsbc.com.hk/"
     },

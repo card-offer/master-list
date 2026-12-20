@@ -55,7 +55,7 @@ These runs handed in the first 300 offers and kept `listing_complete` false. Aft
 1. `th-krungsri-card` (after PR 124): the English promotions listing is disallowed by `robots.txt`. The Thai listing `https://www.krungsricard.com/th/promotion` is allowed. Read it under section 4 of `crawler/COMPLETE_INSTRUCTION.md`.
 2. `th-ttb` (after PR 123): there is no English promotions listing. Read the Thai listing on `ttbbank.com`.
 3. `th-ktc` (after PR 134): the card page of KTC Krungthai Private Banking Visa Infinite was skipped as a login page. That was a fetcher error: "private-banking" matched the e-banking pattern. The pattern is fixed. Read that card page in the next run.
-4. `id-mandiri` (after PR 139): plain requests and `robots.txt` timed out. Try the headless browser with `--disable-http2`. The credit card catalogue is on `mandirikartukredit.com`, which is not official yet (section 8).
+4. `id-mandiri` (after PR 139): plain requests and `robots.txt` timed out. Try the headless browser with `--disable-http2`. The credit card catalogue is on `mandirikartukredit.com`, accepted on 20 Dec 2026 (section 8).
 
 ## 5. Cards that are missing from a card list
 
@@ -106,18 +106,16 @@ These offers still have `merchant_name_source: legacy_title_parse`. In the next 
 | `sg-icbc` | 2 (PR 160) |
 | `my-standard-chartered` | 1 |
 
-## 8. Waiting for the maintainer
+## 8. Hosts and sites decided by the maintainer
 
-Do not crawl these until this file says the host is accepted. They are reported here so that the reports stop repeating them.
-
-1. Card or offer hosts outside `official_domains`, seen on official pages:
+1. Accepted on 20 Dec 2026: the maintainer added these card and offer hosts to `official_domains`. Do one run for each issuer after its PR is merged, and read the new host. For `ph-rcbc` this gives the cards, so the 34 offers can match.
 
 | Issuer | Host | What is on it |
 |---|---|---|
-| `ph-rcbc` | `rcbccredit.com` | the credit card catalogue. PR 144 has 0 cards, so 34 of 36 offers cannot match a card. |
-| `ph-aub` | `online.aub.ph` | the credit card pages. `aub.com.ph/creditcards` redirects there. |
+| `ph-rcbc` | `rcbccredit.com` | the credit card catalogue |
+| `ph-aub` | `online.aub.ph` | the credit card pages |
 | `ph-hsbc` | `offers.hsbc.com.ph` | the offer listing |
-| `hk-hsbc` | `www.redhotoffers.hsbc.com.hk` | the offer listing |
+| `hk-hsbc` | `redhotoffers.hsbc.com.hk` | the offer listing |
 | `hk-dbs` | `cards.dbs.com.hk` | card pages |
 | `hk-citi` | `www1.citibank.com.hk` | card and offer pages |
 | `id-mandiri` | `mandirikartukredit.com` | the credit card catalogue |
