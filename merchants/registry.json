@@ -1,6 +1,6 @@
 {
   "count": 5196,
-  "generated_at": "2026-12-20T06:39:11+00:00",
+  "generated_at": "2026-12-20T10:07:00+00:00",
   "schema_version": "0.3.0",
   "items": [
     {"aliases":["10|SCOTTS"],"categories":["cafe","dining"],"countries":["SG"],"id":"10-scotts","name":"10 Scotts","offer_ids":["sg-maybank-8f9c8c1877","sg-network-jcb-5cddade2b0"],"official_domain":"singapore.grand.hyattrestaurants.com","verified":true},
@@ -1760,7 +1760,7 @@
     {"aliases":["กูร์เมต์พาร์ค มาเนคิ"],"categories":["dining"],"countries":["TH"],"id":"gourmetpark-maneki","name":"Gourmetpark Maneki","offer_ids":["th-aeon-7b53d94943"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["beauty"],"countries":["TH"],"id":"gowabi","name":"GoWabi","offer_ids":["th-aeon-0bfd81ec40","th-amex-171ef1829a"],"official_domain":"primapty.com","verified":true},
     {"aliases":[],"categories":["health"],"countries":["MY"],"id":"goyo","name":"GOYO","offer_ids":["my-maybank-1b8940020d"],"official_domain":null,"verified":false},
-    {"aliases":["GRAB MALAYSIA"],"categories":["dining","ewallet","shopping","travel"],"countries":["ID","MY","SG","TH"],"id":"grab","name":"Grab","offer_ids":["id-bca-eb4a7bebe1","id-danamon-7c153e2e01","my-hsbc-d3e55e47c5","my-muamalat-fd84956393","my-rhb-2a0474b749","sg-dbs-8ef090bd37","sg-gxs-7649af1817","sg-gxs-8aa1df15bc","th-ktc-0cadfbe0cb","th-ktc-238abac05f","th-ktc-d75766acaf"],"official_domain":null,"verified":true},
+    {"aliases":["GRAB MALAYSIA"],"categories":["dining","ewallet","shopping","sign_up","travel"],"countries":["ID","MY","SG","TH"],"id":"grab","name":"Grab","offer_ids":["id-bca-eb4a7bebe1","id-danamon-7c153e2e01","my-hsbc-d3e55e47c5","my-muamalat-fd84956393","my-rhb-2a0474b749","sg-dbs-8ef090bd37","sg-gxs-2ae922d1af","sg-gxs-7649af1817","sg-gxs-8aa1df15bc","th-ktc-0cadfbe0cb","th-ktc-238abac05f","th-ktc-d75766acaf"],"official_domain":null,"verified":true},
     {"aliases":[],"categories":["dining","travel"],"countries":["MY","SG"],"id":"grab-dine-out","name":"Grab Dine Out","offer_ids":["my-alliance-58702f2a7c","my-alliance-a6ad8e5e2d","sg-posb-dcdcaeafbc"],"official_domain":null,"verified":true},
     {"aliases":[],"categories":["travel"],"countries":["MY"],"id":"grab-food","name":"Grab Food","offer_ids":["my-alliance-58702f2a7c"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["automotive"],"countries":["SG"],"id":"grab-rides","name":"Grab Rides","offer_ids":["sg-hsbc-b4f278779a"],"official_domain":null,"verified":false},

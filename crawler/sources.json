@@ -200,6 +200,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
+    "https://www.gxs.com.sg/creditcard",
     "https://www.gxs.com.sg/flexicard"
    ],
    "status": "untested",
@@ -214,7 +215,12 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.gxs.com.sg/promotions",
+    "https://www.gxs.com.sg/flexicard",
+    "https://www.gxs.com.sg/creditcard",
+    "https://www.gxs.com.sg/flexicard-jb-weekend"
+   ],
    "status": "untested",
    "full_crawl_order": 2,
    "suggested_by": null,

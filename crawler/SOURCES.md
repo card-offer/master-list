@@ -42,8 +42,8 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 1 | SG | issuer | offers | CIMB Singapore | `deals.cimb.com` | untested |  |
 | 2 | SG | issuer | cards | GXS Bank | `cdn.prod.website-files.com` | untested |  |
 | 2 | SG | issuer | offers | GXS Bank | `cdn.prod.website-files.com` | untested |  |
-| 2 | SG | issuer | cards | GXS Bank | `gxs.com.sg` | untested | https://www.gxs.com.sg/flexicard |
-| 2 | SG | issuer | offers | GXS Bank | `gxs.com.sg` | untested |  |
+| 2 | SG | issuer | cards | GXS Bank | `gxs.com.sg` | untested | https://www.gxs.com.sg/creditcard, https://www.gxs.com.sg/flexicard |
+| 2 | SG | issuer | offers | GXS Bank | `gxs.com.sg` | untested | https://www.gxs.com.sg/promotions, https://www.gxs.com.sg/flexicard, https://www.gxs.com.sg/creditcard, https://www.gxs.com.sg/flexicard-jb-weekend |
 | 3 | SG | issuer | cards | MariBank | `banking-aka-storage.maribank.com.sg` | untested |  |
 | 3 | SG | issuer | offers | MariBank | `banking-aka-storage.maribank.com.sg` | untested |  |
 | 3 | SG | issuer | cards | MariBank | `maribank.sg` | untested | https://www.maribank.sg/product/mari-credit-card |
