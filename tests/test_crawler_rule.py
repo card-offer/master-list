@@ -7,8 +7,10 @@ import tempfile
 import unittest
 
 from pipeline.ingest import ingest
-from pipeline.lib.calendar import parse_instant
+from pipeline.lib.calendar import local_date, parse_instant
 from pipeline.lib.merchants import load_merchant_rules, name_key, name_problems
+from pipeline.lib.rules import load_rules
+from pipeline.lib.transform import placement
 from tests.test_model import ROOT
 from tools.check_observations import check, date_in, number_in
 from tools.validate import validate
@@ -500,11 +502,21 @@ class IngestTests(unittest.TestCase):
 
     def test_ingest_keeps_ids_links_merchant_and_validates(self):
         before = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
-        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=ingest_now(self.tree))
+        now = ingest_now(self.tree)
+        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=now)
         after = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
         self.assertEqual(report["exact"], 1)
         self.assertEqual(report["new"], 1)
-        self.assertTrue(set(before) <= set(after))
+        with open(os.path.join(self.tree, "countries.json"), encoding="utf-8") as fh:
+            timezone = next(row["timezone"] for row in json.load(fh)["items"] if row["code"] == "SG")
+        today = local_date(now, timezone)
+        retention = load_rules()["archive_retention_days"]
+        still_live = {offer_id for offer_id, row in before.items() if placement(row["status"], row.get("end_date"), today, retention) == "live"}
+        self.assertTrue(still_live <= set(after))
+        left_live = set(before) - set(after)
+        if left_live:
+            archived = {row["id"] for row in self.items("sg", "archive", "offers", "cimb.json")}
+            self.assertTrue(left_live <= archived)
         kept = after["sg-cimb-6037fd74b9"]
         self.assertEqual(kept["title"], "A new title for the same page")
         self.assertEqual(kept["first_seen"], before["sg-cimb-6037fd74b9"]["first_seen"])
