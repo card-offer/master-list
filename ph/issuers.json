@@ -8,20 +8,14 @@
       "card_ids": [],
       "country": "PH",
       "crawl": {
-        "card_sources": [
-          "https://www.aub.com.ph/",
-          "https://www.aub.com.ph/creditcards/"
-        ],
-        "note": "First full crawl 2026-11-24. The site is English (no language switcher). robots.txt on www.aub.com.ph returns HTTP 200 with an empty body, so there are no Disallow rules. sitemap.xml also returns an empty HTTP 200 body. The homepage Credit Cards menu and slider point at https://online.aub.ph/creditcards, which is not in official_domains. The official path https://www.aub.com.ph/creditcards/ returns HTTP 302 to that same host and was not read. The no-slash path https://www.aub.com.ph/creditcards returned HTTP 503 in one session. No card product pages remain on aub.com.ph, so 0 cards were handed in. NEWS and Updates at /announce lists five bank notices (branch hours and earnings or capital news); none is a credit-card offer, so 0 offers were handed in. Prepaid products (HelloMoney, Hello Pag-IBIG, RediMoney/Card Inquiry) were not handed in. listing_complete is false. Please consider adding online.aub.ph if that host is accepted as official.",
-        "offer_sources": [
-          "https://www.aub.com.ph/announce"
-        ],
-        "status": "partial"
+        "card_sources": [],
+        "note": "The homepage names Credit Cards and links to https://www.aub.com.ph/creditcards/, which redirected to https://online.aub.ph/creditcards (host not in official_domains). The listing was not read.",
+        "offer_sources": [],
+        "status": "not_covered"
       },
       "id": "ph-aub",
       "legal_name": "Asia United Bank Corporation",
       "name": "Asia United Bank",
-      "offer_count": 0,
       "official_domains": [
         "aub.com.ph",
         "online.aub.ph"
@@ -73,21 +67,43 @@
       "website": "https://www.eastwestbanker.com"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "ph-hsbc-advance-visa",
+        "ph-hsbc-classic-credit-card",
+        "ph-hsbc-gold-mastercard",
+        "ph-hsbc-live-plus-credit-card",
+        "ph-hsbc-premier-mastercard",
+        "ph-hsbc-premier-travel-card",
+        "ph-hsbc-red-platinum-mastercard"
+      ],
       "country": "PH",
       "crawl": {
         "card_sources": [
-          "https://www.hsbc.com.ph/credit-cards/products/"
+          "https://www.hsbc.com.ph/credit-cards/products/",
+          "https://www.hsbc.com.ph/credit-cards/compare/",
+          "https://www.hsbc.com.ph/credit-cards/products/other-cards/",
+          "https://www.hsbc.com.ph/credit-cards/products/liveplus/",
+          "https://www.hsbc.com.ph/credit-cards/products/red-mastercard/",
+          "https://www.hsbc.com.ph/credit-cards/products/premier-travel/",
+          "https://www.hsbc.com.ph/credit-cards/products/premier/"
         ],
-        "note": "Offer links also point at offers.hsbc.com.ph and www.homeandaway.hsbc.com, which are not in official_domains.",
         "offer_sources": [
-          "https://www.hsbc.com.ph/credit-cards/offers/latest/"
+          "https://www.hsbc.com.ph/credit-cards/offers/latest/",
+          "https://www.hsbc.com.ph/credit-cards/offers/",
+          "https://www.hsbc.com.ph/credit-cards/offers/premier/",
+          "https://www.hsbc.com.ph/credit-cards/offers/red-hot-deals/",
+          "https://www.hsbc.com.ph/credit-cards/offers/visa/",
+          "https://www.hsbc.com.ph/credit-cards/offers/rewards-redemption/",
+          "https://www.hsbc.com.ph/credit-cards/features/caltex-rebate/",
+          "https://www.hsbc.com.ph/premier/rewards-and-offers/"
         ],
-        "status": "not_covered"
+        "status": "partial",
+        "note": "First full crawl on 24 Nov 2026 in English (run.language en), currency PHP, plain HTTP via pipeline/fetcher.py. Real-Chrome mode was not used (hsbc.com.ph is not in config/real_chrome_hosts.json). The products listing and the compare tool list four open consumer credit cards, all handed in from their product pages: HSBC Live+ Credit Card, HSBC Red Platinum Mastercard, HSBC Premier Travel Card and HSBC Premier Mastercard. The Other credit cards page still shows three products that are currently not available to new customers, all handed in with status no_new_applications from that shared page: HSBC Advance Visa, HSBC Gold Mastercard and HSBC Classic Credit Card. The site menu still names HSBC Gold Visa Cash Back at /credit-cards/products/gold-visa/, which redirects to the products listing and is not in the sitemap or the compare selector, so it was not handed in. The offers hub also names HSBC Platinum Visa Rebate Credit Card as a related product, with no product page on this host. Live+ page text does not state the card network (Visa Digital Concierge is a network service, not proof), so networks is empty and the card has network_not_stated. The annual fee amount is only in a robots-disallowed PDF, so the card also has fee_unclear. Closed cards have no fee amounts on the HTML page (fees PDFs are disallowed) and share one product page. Offers handed in from official hsbc.com.ph pages: Live+ waived annual fees for life (end date not stated), free luggage for Live+ and for Red Platinum (both end 30 November 2026), PHP15,000 cashback for Premier Travel (end date not stated), Hedgren Yuno luggage for Premier Mastercard (21 September to 30 November 2026), and the year-round 3% Caltex fuel rebate. The latest-offers tile 'Get 5% cashback on your travel spending with Live+' ends 30 June 2026 and was left out as expired. The Caltex page also records a finished 2026 raffle (winners announced; not handed in). Most merchant deals sit on offers.hsbc.com.ph (All offers, Red Hot Deals, Mastercard and Visa category listings, instalment partner lists, waived-fees terms PDF, and the expired Live+ travel promo). homeandaway.hsbc.com is linked for international privileges. pipeline/fetcher.py may_fetch matches official hosts exactly after stripping www, not by suffix, so those hosts were not fetched. robots.txt disallows all PDFs, including fees, product terms, rewards catalogues and the official-host Live+ welcome-offer PDF. listing_complete is false because of those unread off-domain offer hosts and disallowed PDFs. Recipes: ph-hsbc-cards.json and ph-hsbc-offers.json."
       },
       "id": "ph-hsbc",
       "legal_name": "The Hongkong & Shanghai Banking Corporation",
       "name": "HSBC Philippines",
+      "offer_count": 6,
       "official_domains": [
         "hsbc.com.ph",
         "offers.hsbc.com.ph"
