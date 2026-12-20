@@ -361,9 +361,13 @@ class PublishedTests(unittest.TestCase):
         self.assertIsNone(dbs["cap"])
         self.assertEqual(offers["my-hsbc-b1fc0473a7"]["min_spend"]["amount"], 5000)
         self.assertEqual(offers["my-standard-chartered-74ca506a6d"]["limits"][0]["amount"], 1000)
-        for offer_id in ("sg-dbs-157c8ce3e1", "sg-posb-64e190b407"):
-            self.assertEqual(offers[offer_id]["limits"][0]["weekdays"], ["tue"])
-            self.assertNotIn("campaign", offers[offer_id]["limits"][0]["per"])
+        # Re-read on 2026-12-20. S$100 off is a hotel discount in the title, not a Tuesday cap.
+        expedia = offers["sg-dbs-157c8ce3e1"]
+        self.assertEqual(expedia["limits"], [])
+        self.assertIsNone(expedia["cap"])
+        posb = offers["sg-posb-64e190b407"]
+        self.assertEqual(posb["limits"][0]["weekdays"], ["tue"])
+        self.assertNotIn("campaign", posb["limits"][0]["per"])
         self.assertNotIn("campaign", offers["my-uob-ad87b6b148"]["limits"][0]["per"])
 
     def test_card_cashback_caps_keep_the_stated_period(self):
