@@ -361,9 +361,15 @@ class PublishedTests(unittest.TestCase):
         self.assertIsNone(dbs["cap"])
         self.assertEqual(offers["my-hsbc-b1fc0473a7"]["min_spend"]["amount"], 5000)
         self.assertEqual(offers["my-standard-chartered-74ca506a6d"]["limits"][0]["amount"], 1000)
-        for offer_id in ("sg-dbs-157c8ce3e1", "sg-posb-64e190b407"):
-            self.assertEqual(offers[offer_id]["limits"][0]["weekdays"], ["tue"])
-            self.assertNotIn("campaign", offers[offer_id]["limits"][0]["per"])
+        dbs_expedia = offers["sg-dbs-157c8ce3e1"]
+        self.assertEqual(dbs_expedia["limits"][0]["weekdays"], ["tue"])
+        self.assertNotIn("campaign", dbs_expedia["limits"][0]["per"])
+        # Re-read on 20 Dec 2026. The promotion period is a date range, and Tuesday
+        # is the offer's valid day from the title, not a weekday on the S$100 limit.
+        posb_expedia = offers["sg-posb-64e190b407"]
+        self.assertEqual(posb_expedia["valid_days"], ["tue"])
+        self.assertIsNone(posb_expedia["limits"][0]["weekdays"])
+        self.assertNotIn("campaign", posb_expedia["limits"][0]["per"])
         self.assertNotIn("campaign", offers["my-uob-ad87b6b148"]["limits"][0]["per"])
 
     def test_card_cashback_caps_keep_the_stated_period(self):

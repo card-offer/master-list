@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from pipeline.ingest import ingest
-from pipeline.lib.calendar import parse_instant
+from pipeline.lib.calendar import local_date, parse_instant
 from pipeline.lib.merchants import load_merchant_rules, name_key, name_problems
 from tests.test_model import ROOT
 from tools.check_observations import check, date_in, number_in
@@ -500,11 +500,25 @@ class IngestTests(unittest.TestCase):
 
     def test_ingest_keeps_ids_links_merchant_and_validates(self):
         before = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
-        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=ingest_now(self.tree))
+        now = ingest_now(self.tree)
+        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=now)
         after = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
         self.assertEqual(report["exact"], 1)
         self.assertEqual(report["new"], 1)
-        self.assertTrue(set(before) <= set(after))
+        # The clock follows the newest checked_at in the copied tree. Offers whose end
+        # date is already past that day are archived, which is what ingest does on a real run.
+        zone = next(row["timezone"] for row in self.items("countries.json") if row["code"] == "SG")
+        today = local_date(now, zone).isoformat()
+        still_live = {
+            offer_id for offer_id, row in before.items()
+            if row["status"] in {"evergreen", "needs_review"} or not row.get("end_date") or row["end_date"] >= today
+        }
+        self.assertTrue(still_live <= set(after))
+        kept = set(after)
+        archive = os.path.join(self.tree, "sg", "archive", "offers", "cimb.json")
+        if os.path.exists(archive):
+            kept.update(row["id"] for row in self.items("sg", "archive", "offers", "cimb.json"))
+        self.assertTrue(set(before) <= kept)
         kept = after["sg-cimb-6037fd74b9"]
         self.assertEqual(kept["title"], "A new title for the same page")
         self.assertEqual(kept["first_seen"], before["sg-cimb-6037fd74b9"]["first_seen"])
