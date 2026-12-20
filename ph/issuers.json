@@ -31,7 +31,22 @@
       "official_domains": [
         "bpi.com.ph"
       ],
-      "card_ids": [],
+      "card_ids": [
+        "ph-bpi-amore-cashback-card",
+        "ph-bpi-amore-platinum-cashback-card",
+        "ph-bpi-ecredit-card",
+        "ph-bpi-edge-card",
+        "ph-bpi-free-plus-card",
+        "ph-bpi-gold-rewards-card",
+        "ph-bpi-omni-card",
+        "ph-bpi-petron-bpi-card",
+        "ph-bpi-platinum-rewards-card",
+        "ph-bpi-rewards-card",
+        "ph-bpi-robinsons-cashback-card",
+        "ph-bpi-signature-card",
+        "ph-bpi-signature-wealth-card"
+      ],
+      "offer_count": 267,
       "crawl": {
         "card_sources": [
           "https://www.bpi.com.ph/personal/cards",
@@ -41,8 +56,8 @@
           "https://www.bpi.com.ph/personal/rewards-and-promotions",
           "https://www.bpi.com.ph/personal/rewards-and-promotions/promos"
         ],
-        "status": "not_covered",
-        "note": "The official cards page also links to https://www2.bpi.com.ph/cards/pq/landing and to https://www.banko.com.ph/ for BanKo. Those hosts are not in official_domains."
+        "status": "partial",
+        "note": "First full crawl 2026-11-24: 13 consumer credit cards and 267 credit-card offers from the official Credit cards promo tab (284 unique tiles: 14 expired before the run date, 1 official URL hit a redirect loop, 2 hub pages skipped, 267 handed in). listing_complete is false because the rewards catalogue under /personal/rewards-and-promotions (points redemption hubs) was not fully read as offer pages, and https://www.bpi.com.ph/personal/rewards-and-promotions/promos/robinsons-appliances-flexipayzero returned a redirect loop. The official cards page also links to https://www2.bpi.com.ph/cards/pq/landing and to https://www.banko.com.ph/ for BanKo; those hosts are not in official_domains. Corporate was excluded. BPI Family Credit Card is named only on the rates table (no product page). BPI DOS Card appears in offer eligibility (Robinsons Bank merger) but has no consumer product page. eCredit is closed to new applications from 30 Nov 2024. Amore Platinum Cashback is being rebranded to Robinsons Cashback effective 24 Jun 2026."
       }
     },
     {
@@ -54,7 +69,23 @@
       "official_domains": [
         "eastwestbanker.com"
       ],
-      "card_ids": [],
+      "card_ids": [
+        "ph-eastwest-dolce-vita-titanium-mastercard",
+        "ph-eastwest-everyday-titanium-mastercard",
+        "ph-eastwest-foodpanda-visa",
+        "ph-eastwest-gold-mastercard",
+        "ph-eastwest-gold-visa",
+        "ph-eastwest-jcb-gold",
+        "ph-eastwest-jcb-platinum",
+        "ph-eastwest-platinum-mastercard",
+        "ph-eastwest-priority-visa-infinite",
+        "ph-eastwest-privilege-mastercard",
+        "ph-eastwest-privilege-visa",
+        "ph-eastwest-puregold-always-panalo-visa",
+        "ph-eastwest-singapore-airlines-krisflyer-platinum-mastercard",
+        "ph-eastwest-singapore-airlines-krisflyer-world-mastercard",
+        "ph-eastwest-visa-platinum"
+      ],
       "crawl": {
         "card_sources": [
           "https://www.eastwestbanker.com/cards/creditcards"
@@ -62,9 +93,10 @@
         "offer_sources": [
           "https://www.eastwestbanker.com/promos"
         ],
-        "status": "not_covered",
+        "status": "ok",
         "note": null
-      }
+      },
+      "offer_count": 131
     },
     {
       "id": "ph-hsbc",
@@ -97,12 +129,35 @@
       "official_domains": [
         "metrobank.com.ph"
       ],
-      "card_ids": [],
+      "card_ids": [
+        "ph-metrobank-cashback-card",
+        "ph-metrobank-dollar-platinum-card",
+        "ph-metrobank-hype-card",
+        "ph-metrobank-icon",
+        "ph-metrobank-m-free-mastercard",
+        "ph-metrobank-platinum-mastercard",
+        "ph-metrobank-psbank-credit-mastercard",
+        "ph-metrobank-rewards-plus-card",
+        "ph-metrobank-titanium-card",
+        "ph-metrobank-toyota-mastercard",
+        "ph-metrobank-toyota-platinum-mastercard",
+        "ph-metrobank-travel-signature-visa",
+        "ph-metrobank-vantage-mastercard",
+        "ph-metrobank-world-mastercard"
+      ],
+      "offer_count": 282,
       "crawl": {
-        "card_sources": [],
-        "offer_sources": [],
-        "status": "not_covered",
-        "note": "The official homepage states Apply for a credit card and links to https://apply.metrobank.com.ph/creditcard. That host is not in official_domains. No on-host card listing URL was found on the homepage."
+        "card_sources": [
+          "https://www.metrobank.com.ph/personal/cards/credit-cards",
+          "https://www.metrobank.com.ph/personal/cards/credit-cards/comparison-page"
+        ],
+        "offer_sources": [
+          "https://www.metrobank.com.ph/promos",
+          "https://www.metrobank.com.ph/personal/cards/credit-cards/rewards-offers",
+          "https://www.metrobank.com.ph/personal/cards/credit-cards/zero-percent-installment-partners"
+        ],
+        "status": "partial",
+        "note": "First full crawl 2026-11-24. Cards were read from https://www.metrobank.com.ph/personal/cards/credit-cards and the comparison page. Offers were read from https://www.metrobank.com.ph/promos (plain HTTP; the listing response was truncated at the fetcher 5,000,000-byte cap). Apply links point at https://apply.metrobank.com.ph/creditcard; rewards and some PDFs point at www.metrobankcard.com and web-assets.metrobank.com.ph. Those hosts are not in official_domains and were not added. The rewards-offers and zero-percent-installment-partners catalogues have no end dates and were not handed in. listing_complete is false because of the 300-offer cap, the truncated /promos listing, and those two catalogues."
       }
     },
     {

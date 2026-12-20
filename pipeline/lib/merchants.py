@@ -217,13 +217,62 @@ def match_card(name, cards, issuer_name, rules):
     return hits[0] if len(hits) == 1 else None
 
 
+CARD_WORDS = {"kartu", "kredit", "credit", "card", "cards", "the", "powered", "by", "berlogo", "logo"}
+CARD_PREFIXES = ("บัตรเครดิต", "บัตร")  # Thai: "credit card", "card"; written joined to the next word
+NETWORK_WORDS = {"visa": "visa", "mastercard": "mastercard", "master": "mastercard", "jcb": "jcb", "unionpay": "unionpay",
+                 "amex": "amex", "american": "amex", "express": "amex", "วีซ่า": "visa", "มาสเตอร์การ์ด": "mastercard"}
+
+
+def _loose_core(name, issuer_name, rules):
+    """card_core without brackets, local words for 'credit card' and network names. Returns (words, networks)."""
+    text = re.sub(r"\([^()]*\)", " ", clean_name(name))
+    words = []
+    for word in _flat(text).split():
+        for prefix in CARD_PREFIXES:
+            if word.startswith(prefix):
+                word = word[len(prefix):]
+                break
+        if word:
+            words.append(word)
+    drop = set(card_core(issuer_name, issuer_name, rules).split()) | set(_flat(issuer_name).split()) | set(rules["country_words"]) | CARD_WORDS
+    words = [w for w in words if w not in drop and w != "card"]
+    networks = {NETWORK_WORDS[w] for w in words if w in NETWORK_WORDS}
+    return " ".join(w for w in words if w not in NETWORK_WORDS), networks
+
+
 def match_cards(name, cards, issuer_name, rules):
-    """Card ids for a card name. One card when match_card finds it. Else a family name such as
-    'DBS Eminent Card' gives every card whose core starts with the family core ('eminent visa signature')."""
+    """Card ids for a card name as an offer writes it. Each step is used only when the steps before it find
+    nothing, and needs one card (or one card family):
+    1. match_card: the exact name, or a unique core.
+    2. A card family: 'DBS Eminent Card' gives every card whose core starts with 'eminent '.
+    3. The loose core, without brackets, local words for 'credit card' and network names. When two cards have
+       the same loose core, the networks that the offer names choose between them.
+    4. Thai and other names with the issuer joined to the card: a card whose loose core (two words or more)
+       ends the offer's loose core.
+    5. A card family on the loose core."""
     one = match_card(name, cards, issuer_name, rules)
     if one:
         return [one]
     core = card_core(name, issuer_name, rules)
-    if not core:
+    if core:
+        family = [card["id"] for card in cards if card_core(card["name"], issuer_name, rules).startswith(core + " ")]
+        if family:
+            return family
+    loose, networks = _loose_core(name, issuer_name, rules)
+    if not loose:
         return []
-    return [card["id"] for card in cards if card_core(card["name"], issuer_name, rules).startswith(core + " ")]
+    cores = [(card, _loose_core(card["name"], issuer_name, rules)[0]) for card in cards]
+    hits = [card for card, c in cores if c == loose]
+    if len(hits) > 1 and networks:
+        hits = [card for card in hits if networks & set(card.get("networks") or [])]
+    if len(hits) == 1:
+        return [hits[0]["id"]]
+    if hits:
+        return []
+    tail = [card for card, c in cores if len(c.split()) >= 2 and loose.endswith(c) and loose != c]
+    if len(tail) == 1:
+        return [tail[0]["id"]]
+    family = [card for card, c in cores if c.startswith(loose + " ")]
+    if family and networks:
+        family = [card for card in family if networks & set(card.get("networks") or [])] or family
+    return [card["id"] for card in family]

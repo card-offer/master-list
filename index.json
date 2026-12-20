@@ -1,18 +1,18 @@
 {
   "countries": {
     "HK": {
-      "cards": 123,
+      "cards": 215,
       "currency": "HKD",
       "issuers": 17,
-      "offers": 545,
+      "offers": 973,
       "path": "/hk/",
       "timezone": "Asia/Hong_Kong"
     },
     "ID": {
-      "cards": 0,
+      "cards": 80,
       "currency": "IDR",
       "issuers": 11,
-      "offers": 0,
+      "offers": 1467,
       "path": "/id/",
       "timezone": "Asia/Jakarta"
     },
@@ -20,15 +20,15 @@
       "cards": 249,
       "currency": "MYR",
       "issuers": 19,
-      "offers": 1664,
+      "offers": 1774,
       "path": "/my/",
       "timezone": "Asia/Kuala_Lumpur"
     },
     "PH": {
-      "cards": 0,
+      "cards": 49,
       "currency": "PHP",
       "issuers": 7,
-      "offers": 0,
+      "offers": 722,
       "path": "/ph/",
       "timezone": "Asia/Manila"
     },
@@ -36,20 +36,20 @@
       "cards": 130,
       "currency": "SGD",
       "issuers": 16,
-      "offers": 1701,
+      "offers": 1764,
       "path": "/sg/",
       "timezone": "Asia/Singapore"
     },
     "TH": {
-      "cards": 0,
+      "cards": 176,
       "currency": "THB",
       "issuers": 12,
-      "offers": 0,
+      "offers": 893,
       "path": "/th/",
       "timezone": "Asia/Bangkok"
     }
   },
-  "generated_at": "2026-11-20T08:39:06+00:00",
+  "generated_at": "2026-12-20T06:39:11+00:00",
   "indexes": "Built in CI and published to GitHub Pages. Not stored on the main branch.",
   "layout": {
     "archive": "{cc}/archive/offers/{issuer}.json",
@@ -67,7 +67,7 @@
     "scope": "Compiled structured data only. Issuer terms belong to the issuers.",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "merchants": 2606,
+  "merchants": 5196,
   "name": "card-offer master list",
   "networks": 6,
   "schema_version": "0.3.0",
