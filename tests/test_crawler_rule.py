@@ -504,7 +504,13 @@ class IngestTests(unittest.TestCase):
         after = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
         self.assertEqual(report["exact"], 1)
         self.assertEqual(report["new"], 1)
-        self.assertTrue(set(before) <= set(after))
+        # The ingest clock is the newest checked_at in the tree. A later crawl of another
+        # issuer moves that clock, and offers whose end date has passed go to the archive.
+        archived_ids = set()
+        archive_file = os.path.join(self.tree, "sg", "archive", "offers", "cimb.json")
+        if os.path.exists(archive_file):
+            archived_ids = {row["id"] for row in self.items("sg", "archive", "offers", "cimb.json")}
+        self.assertTrue(set(before) <= set(after) | archived_ids)
         kept = after["sg-cimb-6037fd74b9"]
         self.assertEqual(kept["title"], "A new title for the same page")
         self.assertEqual(kept["first_seen"], before["sg-cimb-6037fd74b9"]["first_seen"])
