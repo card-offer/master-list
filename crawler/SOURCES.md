@@ -37,9 +37,9 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | phase-1 | SG | regulator | census | Monetary Authority of Singapore | `eservices.mas.gov.sg` | untested |  |
 | phase-1 | TH | regulator | census | Bank of Thailand | `bot.or.th` | untested | https://www.bot.or.th/th/fi-list.html |
 | 1 | SG | issuer | cards | CIMB Singapore | `cimb.com.sg` | untested | https://www.cimb.com.sg/en/personal/banking-with-us/cards/credit-cards.html |
-| 1 | SG | issuer | offers | CIMB Singapore | `cimb.com.sg` | untested | https://www.cimb.com.sg/en/personal/promotions.html |
+| 1 | SG | issuer | offers | CIMB Singapore | `cimb.com.sg` | untested | https://www.cimb.com.sg/en/personal/promotions/latest-promotions.html, https://www.cimb.com.sg/en/personal/promotions/latest-promotions/_jcr_content/root/responsivegrid/promo_listing.list, https://www.cimb.com.sg/en/personal/promotions.html |
 | 1 | SG | issuer | cards | CIMB Singapore | `deals.cimb.com` | untested |  |
-| 1 | SG | issuer | offers | CIMB Singapore | `deals.cimb.com` | untested |  |
+| 1 | SG | issuer | offers | CIMB Singapore | `deals.cimb.com` | untested | https://deals.cimb.com/sg |
 | 2 | SG | issuer | cards | GXS Bank | `cdn.prod.website-files.com` | untested |  |
 | 2 | SG | issuer | offers | GXS Bank | `cdn.prod.website-files.com` | untested |  |
 | 2 | SG | issuer | cards | GXS Bank | `gxs.com.sg` | untested | https://www.gxs.com.sg/flexicard |

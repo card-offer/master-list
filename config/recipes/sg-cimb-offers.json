@@ -1,0 +1,36 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-cimb-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-cimb"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://www.cimb.com.sg/en/personal/promotions/latest-promotions/_jcr_content/root/responsivegrid/promo_listing.list"
+  ],
+  "list": {
+    "item": "listing",
+    "key": "url",
+    "fields": {
+      "title": "brand",
+      "url": "path",
+      "description": "description",
+      "image_alt": "altText",
+      "tags": "promotionTag"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "terms_pdf": "a[href$='.pdf']@href"
+    },
+    "text_selector": "main"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "The CIMB Singapore promotions listing https://www.cimb.com.sg/en/personal/promotions/latest-promotions.html loads its tiles from this public JSON file (the promo_listing.list data-service-url in the page source). Each item of listing is one tile. The listing covers all personal promotions (loans, accounts, insurance, financing), so tiles that are not offers for CIMB credit cards are left out at hand-in. Some tiles have a generic brand ('Credit Cards', 'Promotion'); use the offer page heading as the title. The 'Featured Promotions' carousel at the top of the listing page is server-rendered HTML (a.featured-tile) and is not in this JSON file: on 20 Dec 2026 it held 9 tiles (bts-contest.html, lululemon.html, sg-my-funds-transfer-promo.html, casa-bonus-interest.html, founders.html, zakat-payment-services.html, jsa-ac.html, casa-x-vs.html and the business referral-programme.html). Read the listing page too and add featured tiles that are not in the JSON. The merchant deals are on deals.cimb.com/sg (cimb.com.sg/en/personal/promotions/cimb-deals.html redirects there); on 20 Dec 2026 that host answered HTTP 403 with a Cloudflare challenge page (captcha) and was not read."
+}
