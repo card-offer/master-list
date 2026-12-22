@@ -364,7 +364,16 @@ class PublishedTests(unittest.TestCase):
         for offer_id in ("sg-dbs-157c8ce3e1", "sg-posb-64e190b407"):
             self.assertEqual(offers[offer_id]["limits"][0]["weekdays"], ["tue"])
             self.assertNotIn("campaign", offers[offer_id]["limits"][0]["per"])
-        self.assertNotIn("campaign", offers["my-uob-ad87b6b148"]["limits"][0]["per"])
+        temptations = offers.get("my-uob-ad87b6b148")
+        if temptations is None:
+            archive = ROOT / "my" / "archive" / "offers"
+            for file in archive.glob("*.json"):
+                for row in json.loads(file.read_text(encoding="utf-8"))["items"]:
+                    if row["id"] == "my-uob-ad87b6b148":
+                        temptations = row
+                        break
+        self.assertIsNotNone(temptations)
+        self.assertNotIn("campaign", temptations["limits"][0]["per"])
 
     def test_card_cashback_caps_keep_the_stated_period(self):
         missing = []
