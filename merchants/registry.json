@@ -1,6 +1,6 @@
 {
-  "count": 5679,
-  "generated_at": "2026-12-20T10:19:08+00:00",
+  "count": 5680,
+  "generated_at": "2026-12-20T10:22:06+00:00",
   "schema_version": "0.3.0",
   "items": [
     {"aliases":[],"categories":["shopping"],"countries":["MY"],"id":"1-utama-shopping-centre","name":"1 Utama Shopping Centre","offer_ids":["my-hsbc-be39f30736"],"official_domain":null,"verified":false},
@@ -2846,6 +2846,7 @@
     {"aliases":[],"categories":["dining"],"countries":["PH"],"id":"la-mensa","name":"La Mensa","offer_ids":["ph-eastwest-b4df0a73f0"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["dining"],"countries":["PH"],"id":"la-mensa-bar","name":"La Mensa Bar","offer_ids":["ph-bpi-962b17e7f9"],"official_domain":"banko.com.ph","verified":true},
     {"aliases":[],"categories":["dining"],"countries":["PH"],"id":"la-mensa-italian-chophouse","name":"La Mensa Italian Chophouse","offer_ids":["ph-bpi-3d0b09f159"],"official_domain":"banko.com.ph","verified":true},
+    {"aliases":[],"categories":["beauty"],"countries":["SG"],"id":"la-mer","name":"La Mer","offer_ids":["sg-standard-chartered-d6f22b4cc4"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["hotel"],"countries":["TH"],"id":"la-miniera-pool-villas-pattaya","name":"La Miniera Pool Villas Pattaya","offer_ids":["th-amex-311b0ff72e"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["health"],"countries":["MY"],"id":"la-mior","name":"La Mior","offer_ids":["my-maybank-4017a1682a"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["dining"],"countries":["HK"],"id":"la-parrilla-steakhouse","name":"La Parrilla Steakhouse","offer_ids":["hk-bochk-16c4c269e7"],"official_domain":"laparrilla.com.hk","verified":true},
@@ -4129,7 +4130,7 @@
     {"aliases":[],"categories":["dining"],"countries":["ID"],"id":"radja-gurame-and-cozy-cafe-and-resto","name":"Radja Gurame and Cozy Cafe & Resto","offer_ids":["id-danamon-5358aadcf6"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["hotel"],"countries":["MY"],"id":"raffles-dubai","name":"Raffles Dubai","offer_ids":["my-network-visa-a9c1c16827"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["beauty"],"countries":["SG"],"id":"raffles-healthylongevity-raffles-specialist-centre","name":"Raffles HealthyLongevity @ Raffles Specialist Centre","offer_ids":["sg-ocbc-1f0454789c"],"official_domain":null,"verified":false},
-    {"aliases":[],"categories":["dining"],"countries":["SG"],"id":"raffles-hotel","name":"Raffles Hotel Singapore","offer_ids":["sg-amex-bc0e0ce32b","sg-ocbc-2a8039200b"],"official_domain":"rafflescelebrations.com.sg","verified":false},
+    {"aliases":[],"categories":["dining"],"countries":["SG"],"id":"raffles-hotel","name":"Raffles Hotel Singapore","offer_ids":["sg-amex-bc0e0ce32b","sg-ocbc-2a8039200b","sg-standard-chartered-4f54d245b8"],"official_domain":"rafflescelebrations.com.sg","verified":false},
     {"aliases":[],"categories":["beauty"],"countries":["SG"],"id":"raffles-medical","name":"Raffles Medical","offer_ids":["sg-ocbc-602280f807","sg-ocbc-70ae41282a","sg-ocbc-c1e4877032"],"official_domain":"rafflesmedicalgroup.com","verified":true},
     {"aliases":[],"categories":["beauty"],"countries":["SG"],"id":"raffles-medical-group","name":"Raffles Medical Group","offer_ids":["sg-ocbc-995900dfdf","sg-ocbc-b633043e5a"],"official_domain":"rafflesmedicalgroup.com","verified":true},
     {"aliases":[],"categories":["dining"],"countries":["SG"],"id":"raffles-room","name":"Raffles Room","offer_ids":["sg-standard-chartered-2648502d30"],"official_domain":null,"verified":false},

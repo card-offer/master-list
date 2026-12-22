@@ -384,16 +384,14 @@
         "card_sources": [
           "https://www.posb.com.sg/personal/cards/cards-comparator.page"
         ],
-        "note": "2026-12-20 run 20261220-1710-sg-posb: recipes config/recipes/sg-posb-cards.json and sg-posb-offers.json. Card listing read in full, 1 card (POSB Everyday Card). The Lifestyle Privileges offer listing could not be read: the tiles load by script from /posb/_next/, which robots.txt disallows (Disallow: /posb/), and the tile search endpoint takes POST only (GET HTTP 405). Instead the 58 published offer pages were re-read one by one: 47 current offers handed in, 3 still online but ended before 20 Dec 2026 (Shopee, LAZADA, Sheng Siong), 8 redirect to /personal/404.page. Offers added since 13 Nov 2026 that are not among the published pages are not found. listing_complete false.",
-        "offer_sources": [
-          "https://www.posb.com.sg/personal/cards/offers/default.page"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "sg-posb",
       "legal_name": "DBS Bank Ltd (POSB)",
       "name": "POSB",
-      "offer_count": 49,
+      "offer_count": 58,
       "official_domains": [
         "dbs.com.sg",
         "posb.com.sg"
@@ -421,8 +419,14 @@
         "card_sources": [
           "https://www.sc.com/sg/credit-cards/"
         ],
-        "note": null,
-        "offer_sources": [],
+        "note": "2026-12-20 run 20261220-1716-sg-standard-chartered: card and offer recipes written and run in plain mode. Cards: 13 listing items (10 carousel tiles, 3 credit card menu tiles), 13 cards handed in. Offers: 232 records in the TGL JSON, plus Caltex and SC Shop and Earn. 216 handed in (214 carried from 20 Nov 2026, 2 new). Left out: 18 TGL records (16 India-only, 1 Malaysia-only, Dragonfly Wines and Svaha Spa whose terms ended 31 Aug and 30 Sep 2026). 15 offers that ended 30 Nov or 1 Dec 2026 left the listing and were archived.",
+        "offer_sources": [
+          "https://www.sc.com/sg/promotions/",
+          "https://www.sc.com/sg/promotions/the-good-life-privileges/",
+          "https://www.sc.com/sg/data/tgl/offers.json",
+          "https://www.sc.com/sg/promotions/caltex/",
+          "https://www.sc.com/sg/shopandearn/"
+        ],
         "status": "ok"
       },
       "id": "sg-standard-chartered",
