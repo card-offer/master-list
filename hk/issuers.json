@@ -229,21 +229,59 @@
       "website": "https://www.chbank.com/"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "hk-citi-cash-back-card",
+        "hk-citi-classic-card",
+        "hk-citi-gold-card",
+        "hk-citi-hktvmall-card",
+        "hk-citi-octopus-platinum-card",
+        "hk-citi-plus-credit-card",
+        "hk-citi-premiermiles-card",
+        "hk-citi-prestige-card",
+        "hk-citi-rewards-card",
+        "hk-citi-rewards-unionpay-card",
+        "hk-citi-the-club-credit-card",
+        "hk-citi-ultima"
+      ],
       "country": "HK",
       "crawl": {
         "card_sources": [
-          "https://www.citibank.com.hk/",
-          "https://www.citibank.com.hk/english/credit-cards/"
+          "https://www.citibank.com.hk/en/credit-cards/index.html",
+          "https://www1.citibank.com.hk/english/credit-cards/prestige-card",
+          "https://www1.citibank.com.hk/english/credit-cards/octopus-cards",
+          "https://www1.citibank.com.hk/english/credit-cards/citi-plus-card",
+          "https://www.citibank.com.hk/en/credit-cards/premiermiles-card/index.html",
+          "https://www.citibank.com.hk/en/credit-cards/cashback-card/index.html",
+          "https://www.citibank.com.hk/english/credit-cards/rewards-card/index.html",
+          "https://www.citibank.com.hk/english/credit-cards/hktvmall-card/",
+          "https://www.citibank.com.hk/english/credit-cards/citi-the-club-card/",
+          "https://www.citibank.com.hk/english/credit-cards/clear",
+          "https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf"
         ],
-        "note": "The homepage links credit cards. https://www.citibank.com.hk/english/credit-cards/ was a JavaScript shell this run. CITIBANK, N.A. is listed separately on the HKMA licensed-bank list with the same official website; consumer cards on that site are treated under this issuer.",
-        "offer_sources": [],
-        "status": "not_covered"
+        "note": "Run 20261220-1806-hk-citi on 20 Dec 2026, reading www1.citibank.com.hk (accepted by the maintainer on 20 Dec 2026) alongside citibank.com.hk. Card recipe config/recipes/hk-citi-cards.json (plain) read the card listing: 8 visible tiles. The Citi PLUS Credit Card tile is now inside an HTML comment, but its www1 product page is live, so PLUS is kept. 12 cards handed in: the 9 published cards plus Citi Classic Card, Citi Gold Card and Citi ULTIMA, which the Key Facts Statement and Fees Schedule names with annual fees and does not call discontinued; none has a product page. Offer recipe config/recipes/hk-citi-offers.json (browser) read the latest promotions listing: 21 tiles, all evergreen programme pages. The 14 published offers were re-read on their own pages and are all still current. 26 new offers: the HK$1,600 welcome offer on www1 (1 to 31 Dec 2026), the selected Citi Plus customer welcome offer, the Prestige first-year annual fee waiver (1 Dec 2026 to 31 Mar 2027), the Octopus transport rebate (1 Sep 2026 to 30 Jun 2027), the Sino Malls offer, 15 Citi The Club Credit Card merchant offers, and 6 travel and lifestyle tiles on the PremierMiles and Cash Back pages whose details are on citiworldprivileges.com. 40 offers published. Partial because two www1 sitemap promotion pages, /english/credit-cards/promotions/second-card and /english/credit-cards/promotions/broadway-cinema, return an empty JavaScript shell in plain and browser mode, and the detail pages of the 6 travel and lifestyle tiles and of the Sino Malls offer are on citiworldprivileges.com, which is not official, so their terms were not read. Offer detail links to specials.priceless.com, www.visa.com.hk and www.citiworldprivileges.com were not crawled.",
+        "offer_sources": [
+          "https://www.citibank.com.hk/english/credit-cards/promotions/latest-promotions/",
+          "https://www.citibank.com.hk/english/credit-cards/welcome-offers/tnc/",
+          "https://www.citibank.com.hk/english/credit-cards/promotions/student-cards/",
+          "https://www.citibank.com.hk/global_docs/english/credit-cards/mgm/promotion-mgm-referrer.html",
+          "https://www.citibank.com.hk/english/credit-cards/megadraw/index.html",
+          "https://www.citibank.com.hk/english/credit-cards/promotions/priority-booking/",
+          "https://www.citibank.com.hk/english/credit-cards/promotions/shopping/smartone/",
+          "https://www1.citibank.com.hk/english/credit-cards/promotions/cashrebate",
+          "https://www.citibank.com.hk/english/credit-cards/tnc/index.html",
+          "https://www.citibank.com.hk/english/credit-cards/pdf/promotions/citi-plus-one-sell-card/tnc.pdf",
+          "https://www.citibank.com.hk/english/credit-cards/citi-the-club-card/",
+          "https://www.citibank.com.hk/english/credit-cards/rewards-card/index.html",
+          "https://www.citibank.com.hk/en/credit-cards/premiermiles-card/index.html",
+          "https://www.citibank.com.hk/en/credit-cards/cashback-card/index.html",
+          "https://www1.citibank.com.hk/english/credit-cards/octopus-cards"
+        ],
+        "status": "partial"
       },
       "id": "hk-citi",
       "legal_name": "CITIBANK (HONG KONG) LIMITED",
       "name": "Citibank (Hong Kong)",
-      "offer_count": 0,
+      "offer_count": 40,
       "official_domains": [
         "citibank.com.hk",
         "www1.citibank.com.hk"
