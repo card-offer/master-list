@@ -1,4 +1,4 @@
-# Next crawls (work order of 20 Dec 2026, by market)
+# Next crawls (work order of 22 Dec 2026, by market)
 
 This file is the work order for Card Crawler. It lists the crawls that are still open, one market at a time. `crawler/RULES.md` is the rule for each fact. `crawler/COMPLETE_INSTRUCTION.md` is the method for each track. `crawler/HARD_SITES.md` is the method for a site that blocks or needs JavaScript. `crawler/SCRIPTED_CRAWL.md` is the method for recipes. If this file disagrees with `crawler/RULES.md`, `crawler/RULES.md` is correct.
 
@@ -16,7 +16,7 @@ You are the crawler for https://github.com/card-offer/master-list. Finish one ma
 4. Use only hosts in the issuer's or the network's `official_domains`. If an official page links to a host that is not on that list, report the host. Do not crawl it.
 5. Use a recipe for every listing (`crawler/SCRIPTED_CRAWL.md`). If the issuer has no recipe, write it in this run and commit it with the run. From the second run on, read only the items that `diff` and `carry` give you.
 6. The model reads at most 300 offers in one run. Offers that `carry` copies do not count. A longer listing is finished in part runs (`crawler/SCRIPTED_CRAWL.md` section 6).
-7. Set the issuer's `crawl.status` in `{cc}/issuers.json` in every run: `ok` when the cards and every offer listing were read completely, `partial` when a part could not be read, with the reason in `crawl.note`. Many issuers still show `not_covered` after a full run. Correct it in the next run of each.
+7. Set the issuer's `crawl.status` in `{cc}/issuers.json` in every run: `ok` when the cards and every offer listing were read completely, `partial` when a part could not be read, with the reason in `crawl.note`.
 8. After each run: `python tools/check_observations.py <file>` until exit 0, then `python pipeline/ingest.py <file>`, then `python tools/validate.py .`, then the pull request. Give the report in section 11 of `crawler/COMPLETE_INSTRUCTION.md`, with the counts of `run`, `diff` and `carry`.
 9. A run that only finds what was already published is still a run. Hand it in, so `last_seen` and `checked_at` move forward.
 
@@ -36,35 +36,31 @@ Inside a market, do the tasks in the order listed. Small flags (1 to 4 offers) a
 
 ## 2. Malaysia (MY)
 
-1. `my-maybank`: the offer listing stopped at 300 offers (PR 81). Finish it with part runs. Set `crawl.status` to `ok` when the listing is complete.
-2. `my-standard-chartered`: 33 offers name "Priority Worldmiles Mastercard". The card is not on the card listing. Look for it in Key Facts Statements, product disclosure sheets and fee schedules on `sc.com`. Hand it in if a page states it, with status `discontinued` if the page says so. Otherwise report the pages you checked.
-3. `my-aeon-credit`: 3 offers name AEON Member Plus Visa Card, AEON Platinum Visa Card and AEON Platinum Mastercard. Find these cards the same way.
-4. `my-hong-leong`: re-read the terms of 21 offers flagged `amount_unclear`, and read the merchant name of 4 offers from the page.
-5. `my-rhb` (17 offers) and `my-uob` (20 offers): read the merchant names again from the page (`legacy_title_parse`).
-6. `my-ocbc`: re-read 7 offers flagged `amount_unclear`.
-7. Recipes: write card and offer recipes in the next run of `my-affin`, `my-al-rajhi`, `my-alliance`, `my-ambank`, `my-bank-islam`, `my-bsn`, `my-cimb`, `my-muamalat` and `my-public-bank`, and an offer recipe for `my-hsbc` and `my-icbc`. Run each of these issuers once with the new recipe.
-8. `my-icbc`: the offers are on a News and Notice list that loads from `papi.icbc.com.cn`, which is not official. Keep `partial` with that reason.
-9. Network: C1, Mastercard Priceless for Malaysia. `specials.priceless.com` is on the real-Chrome list. Visa, JCB, UnionPay, American Express and Diners Club are done.
+Every task was done or reported on 20 Dec 2026 (PRs 165 to 182, `crawler/MARKETS.md`). Do not start new Malaysia runs, except when the maintainer answers one of these blocks:
+
+1. These sites refused the crawler, and their published offers are from November: `my-affin` (Cloudflare block page), `my-alliance` (HTTP 403), `my-bank-islam` (HTTP 403), `my-public-bank` (closes the connection), `my-aeon-credit` (HTTP 403), `my-hong-leong` (captcha), `my-maybank` (no answer in any mode). Do not try them again, and do not try another route.
+2. C1, Mastercard Priceless for Malaysia: the page loaded in real Chrome, but its offer list timed out.
+
+Left for the next normal run: `my-hsbc` "Ecovacs | Tineco" is two merchants (kind `multiple`), and a name with a slogan after `|` is the brand only ("Vantador").
 
 ## 3. Singapore (SG)
 
-1. `sg-ocbc`: read the merchant names of 74 offers again from the page. In the same run, re-read 29 offers flagged `date_conflict`, 19 flagged `end_date_past_horizon` and 10 flagged `merchant_not_stated`. If the listing has more than 300 items for the model to read, use part runs.
-2. `sg-icbc`: read the merchant names of 2 offers again.
-3. `sg-boc`: cards are in, and the listings had no current card offers. Read the Treats, Rewards and Promotions listings again. If they still have no offer, keep `partial` with that reason.
-4. `sg-trust`: the partner coupons are images or data on hosts that are not official. Keep `partial` with that reason.
-5. Recipes: write card and offer recipes in the next run of `sg-cimb`, `sg-citi`, `sg-dbs`, `sg-dcs`, `sg-gxs`, `sg-hsbc`, `sg-maribank`, `sg-ocbc`, `sg-posb`, `sg-standard-chartered` and `sg-uob`, a card recipe for `sg-maybank`, and an offer recipe for `sg-trust`. Run each once with the new recipe.
-6. Network: C2, Mastercard Priceless for Singapore. The other networks are done.
+Every task was done or reported on 20 Dec 2026 (PRs 183 to 200, `crawler/MARKETS.md`). One run is left:
+
+1. `sg-amex`: no run in December. Run it once with its recipes.
+
+Blocked, do not try again until the maintainer answers: C2 Mastercard Priceless, the card listing on `www.maybank2u.com.sg`, `deals.cimb.com` (Cloudflare challenge) and `cardpromotions.hsbc.com.sg` (no answer).
 
 ## 4. Hong Kong (HK)
 
-1. `hk-citi`, `hk-dbs` and `hk-hsbc`: the maintainer accepted `www1.citibank.com.hk`, `cards.dbs.com.hk` and `redhotoffers.hsbc.com.hk` on 20 Dec 2026. Do one run of each that reads the new host. `hk-citi` has 2 offers that name Citi Classic, Gold and Ultima cards: check them on the new host.
-2. `hk-bochk`: the year-round offer listing stopped at 300 offers (PR 122). Finish it with part runs.
+1. `hk-hsbc`: part 1 is done (PR 204). 2,428 year-round offers on `redhotoffers.hsbc.com.hk` are left. Finish them with part runs, 300 to read in each. Give each offer a title that states the benefit: "AIRLAND (Shopping year-round offer)" does not say what the cardholder gets.
+2. `hk-bochk`: the year-round listing is complete (PR 206). Read the five Amazing Travel Rewards destination pages. Hand in "ENJOY TIME" (boc-458) and "Hiya!Cha Fan" (boc-494): both names are now accepted. `hk-citi` (PR 203) and `hk-dbs` (PR 205) are done.
 3. `hk-ccb-asia`: 22 offers name "CCB Long Credit Card". Find the card on official pages or report it.
 4. `hk-bocom-hk`: re-read 20 offers flagged `eligibility_unclear`, and the 9 offers whose moved URL was not matched in PR 158.
 5. `hk-hang-seng`: re-read 6 offers flagged `eligibility_unclear`.
 6. `hk-cmb-wing-lung`: 2 offers name Affinity Card and RMB Credit Card. Find them or report them.
-7. Recipes: write card and offer recipes for `hk-dah-sing`, and a card recipe for `hk-dbs` and `hk-mox`.
-8. `crawl.status`: set it in the next run of `hk-bochk`, `hk-citi`, `hk-dbs`, `hk-hang-seng`, `hk-hsbc` and `hk-standard-chartered`, which still show `not_covered`. Check the `partial` reasons of `hk-bea`, `hk-mox`, `hk-ocbc`, `hk-dah-sing`, `hk-icbc-asia` and `hk-cmb-wing-lung`, and set `ok` where nothing is left unread.
+7. Recipes: write card and offer recipes for `hk-dah-sing`, and a card recipe for `hk-mox`.
+8. `crawl.status`: check the `partial` reasons of `hk-bea`, `hk-mox`, `hk-ocbc`, `hk-dah-sing`, `hk-icbc-asia` and `hk-cmb-wing-lung`, and set `ok` where nothing is left unread.
 9. `hk-cncbi`: the card and promotions listings show a captcha (PR 115). Do not try to pass it. Keep `partial` with that reason.
 10. Networks: C13 Mastercard, C14 JCB, C16 UnionPay, C17 American Express for Hong Kong. C15 Visa: probe `https://www.visa.com/`, record the Hong Kong host it sends you to as `off_domain_redirect`, and report it. Do not crawl it.
 
@@ -79,7 +75,7 @@ Inside a market, do the tasks in the order listed. Small flags (1 to 4 offers) a
 7. `th-uob`: 4 offers name UOB Reserve Credit Card and UOB Infinite Credit Card. Find them or report them.
 8. `th-icbc-thai`: 1 offer names four Platinum cards (PR 116). Check each against the card file.
 9. `th-bangkok-bank`: the run read the English pages only. Check whether the Thai pages list more cards or offers.
-10. `crawl.status`: every Thai issuer still shows `not_covered`. Set it in the next run of each.
+10. `crawl.status`: set it for `th-icbc-thai`, `th-cardx` and `th-lotuss-money`, which show `not_covered`.
 11. Networks: C18 Mastercard, C19 JCB, C21 UnionPay, C22 American Express for Thailand. C20 Visa: probe and report the country host as in Hong Kong.
 
 ## 6. Indonesia (ID)
@@ -95,7 +91,7 @@ Inside a market, do the tasks in the order listed. Small flags (1 to 4 offers) a
 9. `id-danamon`: re-read 17 offers flagged `eligibility_unclear`.
 10. `id-ocbc`: re-read 9 offers flagged `date_conflict`.
 11. `id-mayapada`: 1 offer names Signature Card and Platinum Card. Check them against the card file. Read the merchant lists on the product page that PR 131 left unread.
-12. `crawl.status`: set it in the next run of each issuer that still shows `not_covered`.
+12. `crawl.status`: set it for `id-permata`, which shows `not_covered`.
 13. Networks: C23 Mastercard, C26 UnionPay, C27 American Express for Indonesia. C25 Visa: probe and report the country host. JCB (C24) is done.
 
 ## 7. The Philippines (PH)
@@ -107,7 +103,7 @@ Inside a market, do the tasks in the order listed. Small flags (1 to 4 offers) a
 5. `ph-metrobank`: 277 offers name Travel Platinum Visa and Femme Signature Visa, and 72 also name Femme Visa. Find these cards on `metrobank.com.ph` or report them. Then finish the offer listing after the first 300 records with part runs.
 6. `ph-bpi`: 92 offers name BPI DOS Card and BPI Family Credit Card. Find them or report them. Re-read 35 offers flagged `eligibility_unclear`.
 7. `ph-eastwest`: re-read 36 offers flagged `eligibility_unclear`.
-8. `crawl.status`: set it in the next run of each issuer that still shows `not_covered`.
+8. `crawl.status`: set it for `ph-pnb`, which shows `not_covered`.
 9. Networks: C28 Mastercard, C29 JCB, C31 UnionPay, C32 American Express for the Philippines. C30 Visa: probe and report the country host.
 
 ## 8. Rules for these tasks
@@ -118,7 +114,9 @@ Inside a market, do the tasks in the order listed. Small flags (1 to 4 offers) a
 4. `date_conflict`: take the dates from the offer's own terms document. If the terms state a booking period and a stay or usage period, give both. Keep the flag only when the terms themselves state two different end dates for one offer, and quote both.
 5. `end_date_past_horizon`: an end date more than 24 months ahead. Check that the date is the end of the offer, and not a card fee date, a programme date or a rate change date. If the terms state it as the end of the offer, keep the date and the flag.
 6. `amount_unclear`: give the amount and the currency only when the quote states them. Otherwise give null with the reason.
-7. Merchant names: the brand only (`crawler/RULES.md` section 3). No offer words, no campaign names, no bracket at the end.
+7. Merchant names: the brand only (`crawler/RULES.md` section 3). No offer words, no campaign names, no bracket at the end. `name_checked` does not permit a place in a bracket: when `carry` copies an old hand-in with such a name, move the place to `outlet`.
+8. A crawl pull request changes data, recipes and issuer records only. Do not change `pipeline/`, `tools/`, `config/merchant_rules.json`, `crawler/RULES.md` or `tests/`. If a rule or a test is wrong, say so in the report.
+9. A crawl run changes the files of its own issuer only. PR 187 (`sg-ocbc`) also changed `sg-cimb`.
 
 ## 9. After all six markets
 

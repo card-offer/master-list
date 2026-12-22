@@ -159,6 +159,18 @@ class GateTests(unittest.TestCase):
         row["merchant"]["name_quote"] = "Fairmont Singapore 80 Bras Basah Road, Level 8 Singapore 189560"
         self.assertEqual(self.errors(row), [])
 
+    def test_place_in_a_bracket_is_refused_even_when_name_checked(self):
+        row = offer(title="Example Kopi (Johor Bahru)", merchant__name="Example Kopi (Johor Bahru)", merchant__outlet=None, merchant__name_checked=True,
+                    merchant__name_quote="Example Kopi (Johor Bahru)", source_key="tile-9", source_key_basis="page_anchor")
+        self.assert_error("ends with a place", row)
+
+    def test_duty_free_and_accepted_names_are_merchant_names(self):
+        rules = load_merchant_rules(ROOT)
+        for name in ("King Power Duty Free", "The Shilla Duty-Free", "All Time Fitness", "ENJOY TIME"):
+            self.assertEqual(name_problems(name, rules), [], name)
+        for name in ("Free gift", "All cards", "Enjoy 20% off"):
+            self.assertTrue(name_problems(name, rules), name)
+
     def test_card_family_name_matches_every_card_of_the_family(self):
         from pipeline.lib.merchants import match_cards
         rules = load_merchant_rules(ROOT)

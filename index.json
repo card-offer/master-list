@@ -1,10 +1,10 @@
 {
   "countries": {
     "HK": {
-      "cards": 215,
+      "cards": 219,
       "currency": "HKD",
       "issuers": 17,
-      "offers": 973,
+      "offers": 1631,
       "path": "/hk/",
       "timezone": "Asia/Hong_Kong"
     },
@@ -17,10 +17,10 @@
       "timezone": "Asia/Jakarta"
     },
     "MY": {
-      "cards": 249,
+      "cards": 257,
       "currency": "MYR",
       "issuers": 19,
-      "offers": 1774,
+      "offers": 2575,
       "path": "/my/",
       "timezone": "Asia/Kuala_Lumpur"
     },
@@ -33,10 +33,10 @@
       "timezone": "Asia/Manila"
     },
     "SG": {
-      "cards": 130,
+      "cards": 131,
       "currency": "SGD",
       "issuers": 16,
-      "offers": 1764,
+      "offers": 2501,
       "path": "/sg/",
       "timezone": "Asia/Singapore"
     },
@@ -49,7 +49,7 @@
       "timezone": "Asia/Bangkok"
     }
   },
-  "generated_at": "2026-12-20T07:39:16+00:00",
+  "generated_at": "2026-12-22T02:09:00+00:00",
   "indexes": "Built in CI and published to GitHub Pages. Not stored on the main branch.",
   "layout": {
     "archive": "{cc}/archive/offers/{issuer}.json",
@@ -67,7 +67,7 @@
     "scope": "Compiled structured data only. Issuer terms belong to the issuers.",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "merchants": 5196,
+  "merchants": 6275,
   "name": "card-offer master list",
   "networks": 6,
   "schema_version": "0.3.0",

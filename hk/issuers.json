@@ -7,16 +7,29 @@
     {
       "card_ids": [
         "hk-bea-aia-credit-card",
+        "hk-bea-centennial-world-elite-mastercard",
+        "hk-bea-goal-credit-card",
         "hk-bea-goal-credit-card-exclusively-for-tertiary-students",
+        "hk-bea-i-titanium-card",
         "hk-bea-jcb-platinum-card",
+        "hk-bea-platinum-card",
         "hk-bea-supremegold-world-mastercard",
         "hk-bea-unionpay-dual-currency-diamond-credit-card",
         "hk-bea-unionpay-dual-currency-diamond-credit-card-exclusively-for-tertiary-students",
+        "hk-bea-unionpay-dual-currency-platinum-credit-card",
+        "hk-bea-visa-signature-card",
         "hk-bea-world-mastercard"
       ],
       "country": "HK",
       "crawl": {
         "card_sources": [
+          "https://www.hkbea.com/html/en/bea-credit-card-choose-your-card.html",
+          "https://www.hkbea.com/html/en/bea-goal-credit-card.html",
+          "https://www.hkbea.com/html/en/bea-credit-card-platinum-card.html",
+          "https://www.hkbea.com/html/en/bea-i-titanium-card.html",
+          "https://www.hkbea.com/html/en/visa-signature.html",
+          "https://www.hkbea.com/html/en/bea-unionpay-dual-currency-platinum-card.html",
+          "https://www.hkbea.com/html/en/bea-credit-card-world-elite.html",
           "https://www.hkbea.com/html/en/bea-credit-card-world-mc.html",
           "https://www.hkbea.com/html/en/bea-credit-card-world-mastercard.html",
           "https://www.hkbea.com/html/en/bea-unionpay-dual-currency-diamond-card.html",
@@ -26,11 +39,14 @@
           "https://www.hkbea.com/html/en/bea-aia-credit-card.html",
           "https://www.hkbea.com/html/en/bea-personal-banking-key-facts-statement.html"
         ],
-        "note": "First full crawl on 20 Nov 2026. No consumer card catalogue: the Credit Cards menu and the sitemap only point to the promotions listing. 7 cards have a product-page heading. The 17 Sep 2026 Key Facts Statement also names Classic, Gold, Titanium or GOAL (standard), PLATINUM, UnionPay Dual Currency PLATINUM, Visa Signature and CENTENNIAL World Elite, which have no dedicated product page and were not handed in. Corporate cards were excluded. 140 live offers from official pages and T&C PDFs. listing_complete is false because some campaign pages and the shopping year-round merchant list are image-only, the travel Mastercard offer page has no T&C PDF, and linked off-config hosts were not fetched.",
+        "note": "Card re-crawl on 24 Nov 2026 for Section 2 missing card names. The official Choose Your Card catalogue at /html/en/bea-credit-card-choose-your-card.html is live. Product pages were handed in for BEA GOAL Credit Card, BEA PLATINUM Card, BEA i-Titanium Card, BEA Visa Signature Card, BEA UnionPay Dual Currency PLATINUM Credit Card and BEA CENTENNIAL World Elite Mastercard. The 17 Sep 2026 Key Facts Statement still names Classic Card and Gold Card: the sitemap Classic Card URL returned 404, and no Gold Card product page was found on official domains, so those two were not handed in. Corporate Card was excluded. Co-branded and education-institution credit cards appear on the catalogue and were not handed in this run. BEA Virtual Card is an issuance channel for a physical credit card, not a distinct KFS card type. 5 previously unmatched offers were re-read: Platinum card or above is a tier rule, the Supplementary Card welcome offer is for World Mastercard or GOAL supplementary cards, and BEA GOAL Credit Card now matches the new product page. listing_complete is false because co-branded catalogue tiles, some image-only campaign pages, and the shopping year-round merchant list were not fully read, and the dining general T&C PDF did not yield extractable text.",
         "offer_sources": [
           "https://www.hkbea.com/html/en/bea-credit-card-hot-promotions.html",
           "https://www.hkbea.com/html/en/bea-credit-card-dining-offer-yro.html",
-          "https://www.hkbea.com/html/en/bea-credit-card-shopping-offer-yro.html"
+          "https://www.hkbea.com/html/en/bea-credit-card-shopping-offer-yro.html",
+          "https://www.hkbea.com/html/en/suppcard.html",
+          "https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-bea-dual-card.html",
+          "https://www.hkbea.com/html/en/bea-credit-card-pay-my-way-auto-instalment.html"
         ],
         "status": "partial"
       },
@@ -164,7 +180,7 @@
         "card_sources": [
           "https://www.asia.ccb.com/hongkong/personal/credit_cards/card_list.html"
         ],
-        "note": "First full crawl on 20 Nov 2026 (KL). Plain mode. The card list has 14 product tiles; the eye+ product page covers Visa Signature and Visa Infinite, handed in as two cards. Year-round merchant offers are on yearroundoffers/index.html (30 tiles, T&C in on-page popups). Latest campaigns are on year_round_and_latest_promotions.html. listing_complete is false: the e-banking service tile was blocked as login_required, some menu URLs returned 404 (platinum hub, octopus eatplus, sitemap, root ocean-park and 3x-10x banners), and UnionPay worldwide / Greater Bay 'Learn More' links go through official external_disclaimer.html to off-config hosts that were not crawled. 26 offers are in needs_review, mainly because year-round tiles name CCB Long Credit Card, which is not on the consumer card list. Chinese Mainland merchant tiers on the Greater Bay page name UnionPay International as the terms host and were not handed in as individual offers.",
+        "note": "Re-crawl on 24 Nov 2026 (Asia/Kuala_Lumpur). Plain mode. The official card list is still 14 product tiles on card_list.html (English, Traditional Chinese and Simplified Chinese agree). The eye+ product page covers Visa Signature and Visa Infinite, handed in as two cards, 15 consumer credit cards in total, all kept. No new credit card was added. CCB Long Credit Card is named on 22 year-round merchant tiles but has no official CCB Asia credit-card product page: long_credit_card.html, long_card.html, ccb_long.html and ccb_long_credit_card.html returned 404, and it is not on the card list or credit cards home. Cross Border Long Card (cblc.html) is a debit/account product and was left out of the card list. Stale menu links fly_away_credit_card.html, homeplus_card.html, octopus_eatplus_cards.html and platinum_credit_card/index.html still return 404; eye_visa_signature_credit_card.html is a script redirect to eye_credit_card.html. Generic phrases CCB (Asia) UnionPay Credit Card and CCB (Asia) Visa Credit Cards were rematched with scope issuer_network and no invented card records; eligibility quotes were not changed. Debit Card and CCB Debit Card mentions were left out of card_names (debit is out of scope). No offer applied only to debit or corporate cards. listing_complete is false: the e-banking service tile is login_required, some menu URLs return 404, and the UnionPay worldwide tile goes through official external_disclaimer.html to an off-config host that was not crawled. 22 offers remain in needs_review, all because year-round tiles name CCB Long Credit Card, which is not on the consumer card list.",
         "offer_sources": [
           "https://www.asia.ccb.com/hongkong/personal/credit_cards/year_round_and_latest_promotions.html",
           "https://www.asia.ccb.com/hongkong/personal/credit_cards/year_round_promotions.html",
@@ -339,11 +355,14 @@
       "country": "HK",
       "crawl": {
         "card_sources": [
-          "https://www.cncbinternational.com/home/en/index.jsp"
+          "https://www.cncbinternational.com/home/en/index.jsp",
+          "https://www.cncbinternational.com/personal/credit-cards/en/index.jsp"
         ],
-        "note": "Plain HTTP was bot_wall. Ordinary browser mode reached the English homepage, which has a Credit Cards menu and names the CNCBI JD Mastercard Card. robots.txt returned 403, so the fetch is flagged robots_unreadable.",
-        "offer_sources": [],
-        "status": "not_covered"
+        "note": "Run 20261124-0819-hk-cncbi. robots.txt is HTTP 404 (allow_all). Plain HTTP with the Chrome user agent read the English homepage (class ok), which has a Credit Cards menu and a banner that names Brand new CNCBI JD Mastercard Card. The credit cards listing, the promotions listing, the HTML sitemap, and sitemap.xml returned a Tencent EdgeOne JS challenge (gcaptcha.eo.gtimg.com TEOJsChallengeSdk, class captcha, HTTP 200, no page text). Real-Chrome mode is not approved for cncbinternational.com. No further requests were sent. No cards or offers were handed in. listing_complete is false.",
+        "offer_sources": [
+          "https://www.cncbinternational.com/personal/promotions/en/index.jsp"
+        ],
+        "status": "blocked"
       },
       "id": "hk-cncbi",
       "legal_name": "CHINA CITIC BANK INTERNATIONAL LIMITED",
@@ -472,20 +491,41 @@
       "website": "https://www.fubonbank.com.hk/"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "hk-hang-seng-city-university-of-hong-kong-credit-card",
+        "hk-hang-seng-cuscs-credit-card",
+        "hk-hang-seng-enjoy-visa-platinum-card",
+        "hk-hang-seng-hong-kong-baptist-university-credit-card",
+        "hk-hang-seng-mmpower-world-mastercard",
+        "hk-hang-seng-muji-card",
+        "hk-hang-seng-platinum-card",
+        "hk-hang-seng-prestige-world-mastercard",
+        "hk-hang-seng-renminbi-credit-card",
+        "hk-hang-seng-the-chinese-university-of-hong-kong-credit-card",
+        "hk-hang-seng-the-hang-seng-university-of-hong-kong-credit-card",
+        "hk-hang-seng-travel-plus-visa-signature-card",
+        "hk-hang-seng-visa-infinite-card"
+      ],
       "country": "HK",
       "crawl": {
         "card_sources": [
-          "https://www.hangseng.com/en-hk/personal/cards/overview/"
+          "https://www.hangseng.com/en-hk/personal/cards/overview/",
+          "https://www.hangseng.com/en-hk/personal/cards/products/platinum-card/",
+          "https://www.hangseng.com/en-hk/personal/cards/products/university-affinity/",
+          "https://www.hangseng.com/en-hk/personal/cards/card-directory/"
         ],
-        "note": "https://www.hangseng.com/en-hk/personal/cards/ redirected to this overview.",
-        "offer_sources": [],
-        "status": "not_covered"
+        "note": "First full crawl on 24 Nov 2026. 13 consumer credit cards were handed in from official product pages. The left-nav catalogue on the Platinum Card page, the university affinity landing and the card directory were used as the card listing. The 13 cards are Hang Seng Visa Infinite, Prestige World Mastercard, MMPOWER World Mastercard, Travel+ Visa Signature, Platinum Card, Renminbi Credit Card, enJoy Visa Platinum, MUJI Card, and five university or college cards (CUHK, CityU, HKBU, CUSCS and HSUHK). The CUHK, CityU, HKBU and CUSCS product pages state that University / College Card will be upgraded from Platinum and Gold Mastercard to World Mastercard with effect from 2 November 2026. The HSUHK page does not state a network and is flagged network_not_stated. The Platinum Card page mixes a generic heading with a UnionPay Platinum apply CTA (network_not_stated, shared_product_page). The Renminbi Credit Card is one nav product; the combined Key Facts Statement lists Platinum, Gold and Classic CNY fees (shared_product_page, fee_unclear). The enJoy Visa Platinum page also describes the enJoy Spending Card, which is a prepaid or deposit-linked product and was excluded (shared_product_page). Multi-Currency Debit Mastercard was excluded. Jockey Club Membership Cards and Racing Club Membership Cards appear only as directory or filter labels, with no product page, and were not handed in. Nine product-page Key Facts Statement URLs returned the same May 2025 booklet (label PPL2026B Card KFS_EN (11 / 2026)). That booklet also names Hang Seng World Mastercard and USD Visa Gold, which have no current product page and were not handed in, and it states annual fees for Visa Infinite / World Mastercard (HK$6,000 / supplementary HK$1,000; waived for Prestige World Mastercard and MMPOWER World Mastercard), Visa Signature (HK$2,000 / HK$1,000) and Platinum (HK$1,500 / HK$750). 12 live offers were handed in: five welcome gifts, the MMPOWER and Travel+ +FUN programmes, the university 2.4% education +FUN offer, and three Merchant Dollars merchants (Chung Yuen Electrical, Joint Publishing and Sa Sa). listing_complete is false because Offers of the Month and Year-Round Merchant Offers are JavaScript shells whose data APIs sit on rbwm-api.hsbc.com.hk, which is not in official_domains, and were recorded as off_domain_redirect. The searchable +FUN Dollars designated merchant list and some card-page merchant campaigns (enJoy year-round discounts, Travel+ Trip.com / Starbucks / Intervals, Prestige lounge and limousine) were not itemized in this run. Two recipes: hk-hang-seng-cards.json and hk-hang-seng-merchant-dollars.json. Real Chrome was not used.",
+        "offer_sources": [
+          "https://www.hangseng.com/en-hk/personal/cards/fun-dollars-merchant-list/",
+          "https://www.hangseng.com/en-hk/personal/cards/spending-privileges/offers-of-the-month-all/month-creditcard/",
+          "https://www.hangseng.com/en-hk/personal/cards/spending-privileges/year-round-offers/"
+        ],
+        "status": "partial"
       },
       "id": "hk-hang-seng",
       "legal_name": "HANG SENG BANK, LIMITED",
       "name": "Hang Seng Bank",
-      "offer_count": 0,
+      "offer_count": 12,
       "official_domains": [
         "hangseng.com"
       ],
@@ -647,20 +687,50 @@
       "website": "https://www.ocbc.com.hk/"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "hk-standard-chartered-a-point-card",
+        "hk-standard-chartered-cathay-mastercard",
+        "hk-standard-chartered-cathay-mastercard-priority-banking",
+        "hk-standard-chartered-cathay-mastercard-priority-private",
+        "hk-standard-chartered-executive-credit-card",
+        "hk-standard-chartered-executive-platinum-credit-card",
+        "hk-standard-chartered-manhattan-classic-visa-credit-card",
+        "hk-standard-chartered-manhattan-gold-credit-card",
+        "hk-standard-chartered-manhattan-id-credit-card",
+        "hk-standard-chartered-manhattan-id-platinum-credit-card",
+        "hk-standard-chartered-manhattan-platinum-credit-card",
+        "hk-standard-chartered-manhattan-titanium-credit-card",
+        "hk-standard-chartered-platinum-credit-card",
+        "hk-standard-chartered-priority-banking-credit-card",
+        "hk-standard-chartered-shop-n-gain-credit-card",
+        "hk-standard-chartered-shop-n-gain-platinum-credit-card",
+        "hk-standard-chartered-simply-cash-visa-card",
+        "hk-standard-chartered-smart-credit-card",
+        "hk-standard-chartered-titanium-credit-card",
+        "hk-standard-chartered-unionpay-dual-currency-platinum-credit-card",
+        "hk-standard-chartered-visa-infinite-credit-card"
+      ],
       "country": "HK",
       "crawl": {
         "card_sources": [
-          "https://www.sc.com/hk/credit-cards/"
+          "https://www.sc.com/hk/credit-cards/",
+          "https://www.sc.com/hk/credit-cards/compare/",
+          "https://www.sc.com/hk/credit-cards/compare/_jcr_content/root/container-top/container-top/container/container_03b9da99-ded5-41da-bc8e-659a9944f53a/offer_listing_produc.products.json",
+          "https://www.sc.com/hk/credit-cards/credit-card-all-benefits/",
+          "https://www.sc.com/hk/sitemap/"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "not_covered"
+        "offer_sources": [
+          "https://www.sc.com/hk/credit-cards/offers/",
+          "https://www.sc.com/hk/promotions/the-good-life-year-round-offers/",
+          "https://www.sc.com/hk/data/tgl/offers.json"
+        ],
+        "note": "First full crawl run 20261124-0819-hk-standard-chartered on 24 Nov 2026 (KL). Plain HTTP, no real Chrome. The credit-cards listing has 4 open product tiles. The compare products JSON lists 6 products, including three Cathay Mastercard banking-relationship variants that share one product page (shared_product_page). The all-benefits Other Credit Cards section and the HTML sitemap add 15 further product pages. 21 consumer credit cards were handed in. Visa Infinite is by invitation only on all-benefits; status was left active because the pages do not say the bank is closed to new applications. Four MANHATTAN cards (id, Titanium, Gold, Platinum) have network_not_stated. Visa Infinite is fee_unclear because Key Facts Statements and card terms PDFs are hosted on av.sc.com, which is not in official_domains for this issuer (it is official for my-standard-chartered and sg-standard-chartered) and was not fetched. 32 live offers were handed in: 12 The Good Life year-round offers from /hk/data/tgl/offers.json (end 31 Dec 2026) plus campaigns from the credit-card offers listing and dedicated promo pages, and listing-only tiles for Harbour City, RentSmart, Hotels.com miles, Expedia miles, and Sands Resorts Macao Visa Privileges. Expired campaigns left out include the Apple Watch instalment (until 28 Feb 2026), personal cyber insurance (until 30 Jun 2026), Magic Access instalment (conflicting end dates 31 Dec 2026 and 31 Dec 2025), the FX miles campaign (until 29 Oct 2026), Kee Wah mooncake (Sep 2026), Klook Offer 1 (until 26 Sep 2026), and ended A.Point welcome lucky draw and tax reward pages. Mastercard Travel Rewards was left out because the page says local Hong Kong offers are not available to Standard Chartered cards issued in Hong Kong. SC CASH Instant Loan is a loan product and was excluded. Debit and corporate cards were excluded. robots.txt disallows /*?pid=, so all-benefits card links were fetched without that query. HTML sitemap promotion URLs for fortress, lg and samsung returned HTTP 404 (lg year-round remains in the TGL JSON). listing_complete is true for the main card and offer listings, compare JSON, all-benefits, TGL JSON and the HTML sitemap. The XML sitemap index has many child files; only sitemap-misc.xml and the HTML sitemap were fetched. Four recipes: hk-standard-chartered-cards.json, hk-standard-chartered-compare-products.json, hk-standard-chartered-offers.json and hk-standard-chartered-tgl-offers.json. crawl.status is partial because av.sc.com terms and KFS PDFs were not fetched.",
+        "status": "partial"
       },
       "id": "hk-standard-chartered",
       "legal_name": "STANDARD CHARTERED BANK (HONG KONG) LIMITED",
       "name": "Standard Chartered Hong Kong",
-      "offer_count": 0,
+      "offer_count": 32,
       "official_domains": [
         "sc.com"
       ],

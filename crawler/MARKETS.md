@@ -2,7 +2,9 @@
 
 ## Malaysia (MY)
 
-Status: Complete with 4 blocked items awaiting maintainer decision (20 Dec 2026).
+Status: every task was done or reported on 20 Dec 2026. Not complete: 10 of 19 issuers and Mastercard could not be read in full (checked against the data on 22 Dec 2026).
+
+Not read in December: `my-affin`, `my-alliance`, `my-bank-islam`, `my-public-bank`, `my-aeon-credit`, `my-hong-leong` and `my-maybank`. Their 869 live offers come from November and were not checked again.
 
 1. **Every issuer has a card run, an offer run, and `crawl.status` (`ok` or `partial` with accepted reason):**
    - `ok`: `my-standard-chartered` (#165), `my-al-rajhi` (#167), `my-rhb` (#168), `my-ocbc` (#171), `my-uob` (#172), `my-muamalat` (#177), `my-bsn` (#178), `my-hsbc` (#179, #180), plus `my-bank-rakyat` (prior PRs on `main`).
@@ -22,13 +24,16 @@ Status: Complete with 4 blocked items awaiting maintainer decision (20 Dec 2026)
 6. **No offer in the market has `merchant_name_source: legacy_title_parse`, and no merchant name is an offer heading:**
    - `my-rhb` (17 legacy merchant names): all 17 resolved in #168.
    - `my-uob` (20 legacy merchant names): all 20 resolved in #172.
+   - `my-hong-leong` (4 legacy merchant names): still open, blocked by the captcha.
 7. **Network rows of the market in `crawler/FULL_CRAWL.md` (Track C) are done or reported with reason:**
    - Visa, JCB, UnionPay, American Express, and Diners Club: already done on `main`.
    - C1 Mastercard Priceless MY (`specials.priceless.com`): blocked; real-Chrome attempt with `--min-gap 30` hit 60s XHR timeout leaving "0 Offers" (set aside per section 10, awaiting maintainer decision).
 
 ## Singapore (SG)
 
-Status: Complete with 2 blocked items awaiting maintainer decision (20 Dec 2026).
+Status: complete, except 2 blocked items (20 Dec 2026, checked against the data on 22 Dec 2026).
+
+Not read in December: `sg-amex` (54 offers from November), and the merchant deals of `sg-cimb` (Cloudflare challenge) and `cardpromotions.hsbc.com.sg` (no answer).
 
 1. **Every issuer has a card run, an offer run, and `crawl.status` (`ok` or `partial` with accepted reason):**
    - `ok`: `sg-ocbc` (#187), `sg-standard-chartered` (#193), plus `sg-amex` (already `ok` on `main`).

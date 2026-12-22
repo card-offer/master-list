@@ -148,18 +148,18 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 42 | HK | issuer | offers | ICBC Asia | `icbcasia.com` | untested | https://www.icbcasia.com/hk/en/personal/credit-cards/latest-promotions/default.html |
 | 43 | HK | issuer | cards | OCBC Bank (Hong Kong) | `ocbc.com.hk` | untested | https://www.ocbc.com.hk/personal-banking/cards/credit-cards, https://www.ocbc.com.hk/premier-banking/our-solutions/cards/premier-voyage-card, https://www.ocbc.com.hk/premier-banking/our-solutions/cards/premier-credit-card, https://www.ocbc.com.hk/personal-banking/cards/ocbc-credit-card |
 | 43 | HK | issuer | offers | OCBC Bank (Hong Kong) | `ocbc.com.hk` | untested | https://www.ocbc.com.hk/personal-banking/cards/card-promotions, https://www.ocbc.com.hk/iwov-resources/hk/ocbc/personal/data/card-promotions.json, https://www.ocbc.com.hk/personal-banking/campaign/sem-promotion, https://www.ocbc.com.hk/personal-banking/cards/flexi-money-interest-free-instalment-plan, https://www.ocbc.com.hk/personal-banking/cards/easy-spending-interest-free-instalment-plan |
-| 44 | HK | issuer | cards | Bank of East Asia | `hkbea.com` | untested | https://www.hkbea.com/html/en/bea-credit-card-world-mc.html, https://www.hkbea.com/html/en/bea-credit-card-world-mastercard.html, https://www.hkbea.com/html/en/bea-unionpay-dual-currency-diamond-card.html, https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-diamond-student-card.html, https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-goal-student-card.html, https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-jcb-card.html, https://www.hkbea.com/html/en/bea-aia-credit-card.html, https://www.hkbea.com/html/en/bea-personal-banking-key-facts-statement.html |
-| 44 | HK | issuer | offers | Bank of East Asia | `hkbea.com` | untested | https://www.hkbea.com/html/en/bea-credit-card-hot-promotions.html, https://www.hkbea.com/html/en/bea-credit-card-dining-offer-yro.html, https://www.hkbea.com/html/en/bea-credit-card-shopping-offer-yro.html |
+| 44 | HK | issuer | cards | Bank of East Asia | `hkbea.com` | untested | https://www.hkbea.com/html/en/bea-credit-card-choose-your-card.html, https://www.hkbea.com/html/en/bea-goal-credit-card.html, https://www.hkbea.com/html/en/bea-credit-card-platinum-card.html, https://www.hkbea.com/html/en/bea-i-titanium-card.html, https://www.hkbea.com/html/en/visa-signature.html, https://www.hkbea.com/html/en/bea-unionpay-dual-currency-platinum-card.html, https://www.hkbea.com/html/en/bea-credit-card-world-elite.html, https://www.hkbea.com/html/en/bea-credit-card-world-mc.html, https://www.hkbea.com/html/en/bea-credit-card-world-mastercard.html, https://www.hkbea.com/html/en/bea-unionpay-dual-currency-diamond-card.html, https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-diamond-student-card.html, https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-goal-student-card.html, https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-jcb-card.html, https://www.hkbea.com/html/en/bea-aia-credit-card.html, https://www.hkbea.com/html/en/bea-personal-banking-key-facts-statement.html |
+| 44 | HK | issuer | offers | Bank of East Asia | `hkbea.com` | untested | https://www.hkbea.com/html/en/bea-credit-card-hot-promotions.html, https://www.hkbea.com/html/en/bea-credit-card-dining-offer-yro.html, https://www.hkbea.com/html/en/bea-credit-card-shopping-offer-yro.html, https://www.hkbea.com/html/en/suppcard.html, https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-bea-dual-card.html, https://www.hkbea.com/html/en/bea-credit-card-pay-my-way-auto-instalment.html |
 | 45 | HK | issuer | cards | Citibank (Hong Kong) | `citibank.com.hk` | untested | https://www.citibank.com.hk/en/credit-cards/index.html, https://www.citibank.com.hk/en/credit-cards/premiermiles-card/index.html, https://www.citibank.com.hk/en/credit-cards/cashback-card/index.html, https://www.citibank.com.hk/english/credit-cards/rewards-card/index.html, https://www.citibank.com.hk/english/credit-cards/hktvmall-card/, https://www.citibank.com.hk/english/credit-cards/citi-the-club-card/, https://www.citibank.com.hk/english/credit-cards/clear, https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf |
 | 45 | HK | issuer | offers | Citibank (Hong Kong) | `citibank.com.hk` | untested | https://www.citibank.com.hk/english/credit-cards/promotions/latest-promotions/, https://www.citibank.com.hk/english/credit-cards/welcome-offers/tnc/, https://www.citibank.com.hk/english/credit-cards/promotions/student-cards/, https://www.citibank.com.hk/global_docs/english/credit-cards/mgm/promotion-mgm-referrer.html, https://www.citibank.com.hk/english/credit-cards/megadraw/index.html, https://www.citibank.com.hk/english/credit-cards/promotions/priority-booking/, https://www.citibank.com.hk/english/credit-cards/promotions/shopping/smartone/, https://www.citibank.com.hk/english/credit-cards/tnc/index.html, https://www.citibank.com.hk/english/credit-cards/pdf/promotions/citi-plus-one-sell-card/tnc.pdf, https://www.citibank.com.hk/english/credit-cards/citi-the-club-card/, https://www.citibank.com.hk/english/credit-cards/rewards-card/index.html, https://www.citibank.com.hk/en/credit-cards/premiermiles-card/index.html, https://www.citibank.com.hk/en/credit-cards/cashback-card/index.html |
 | 45 | HK | issuer | cards | Citibank (Hong Kong) | `www1.citibank.com.hk` | untested | https://www1.citibank.com.hk/english/credit-cards/prestige-card, https://www1.citibank.com.hk/english/credit-cards/octopus-cards, https://www1.citibank.com.hk/english/credit-cards/citi-plus-card |
 | 45 | HK | issuer | offers | Citibank (Hong Kong) | `www1.citibank.com.hk` | untested | https://www1.citibank.com.hk/english/credit-cards/promotions/cashrebate, https://www1.citibank.com.hk/english/credit-cards/octopus-cards |
-| 46 | HK | issuer | cards | China CITIC Bank International | `cncbinternational.com` | untested | https://www.cncbinternational.com/home/en/index.jsp |
-| 46 | HK | issuer | offers | China CITIC Bank International | `cncbinternational.com` | untested |  |
-| 47 | HK | issuer | cards | Standard Chartered Hong Kong | `sc.com` | untested | https://www.sc.com/hk/credit-cards/ |
-| 47 | HK | issuer | offers | Standard Chartered Hong Kong | `sc.com` | untested |  |
-| 48 | HK | issuer | cards | Hang Seng Bank | `hangseng.com` | untested | https://www.hangseng.com/en-hk/personal/cards/overview/ |
-| 48 | HK | issuer | offers | Hang Seng Bank | `hangseng.com` | untested |  |
+| 46 | HK | issuer | cards | China CITIC Bank International | `cncbinternational.com` | untested | https://www.cncbinternational.com/home/en/index.jsp, https://www.cncbinternational.com/personal/credit-cards/en/index.jsp |
+| 46 | HK | issuer | offers | China CITIC Bank International | `cncbinternational.com` | untested | https://www.cncbinternational.com/personal/promotions/en/index.jsp |
+| 47 | HK | issuer | cards | Standard Chartered Hong Kong | `sc.com` | untested | https://www.sc.com/hk/credit-cards/, https://www.sc.com/hk/credit-cards/compare/, https://www.sc.com/hk/credit-cards/compare/_jcr_content/root/container-top/container-top/container/container_03b9da99-ded5-41da-bc8e-659a9944f53a/offer_listing_produc.products.json, https://www.sc.com/hk/credit-cards/credit-card-all-benefits/, https://www.sc.com/hk/sitemap/ |
+| 47 | HK | issuer | offers | Standard Chartered Hong Kong | `sc.com` | untested | https://www.sc.com/hk/credit-cards/offers/, https://www.sc.com/hk/promotions/the-good-life-year-round-offers/, https://www.sc.com/hk/data/tgl/offers.json |
+| 48 | HK | issuer | cards | Hang Seng Bank | `hangseng.com` | untested | https://www.hangseng.com/en-hk/personal/cards/overview/, https://www.hangseng.com/en-hk/personal/cards/products/platinum-card/, https://www.hangseng.com/en-hk/personal/cards/products/university-affinity/, https://www.hangseng.com/en-hk/personal/cards/card-directory/ |
+| 48 | HK | issuer | offers | Hang Seng Bank | `hangseng.com` | untested | https://www.hangseng.com/en-hk/personal/cards/fun-dollars-merchant-list/, https://www.hangseng.com/en-hk/personal/cards/spending-privileges/offers-of-the-month-all/month-creditcard/, https://www.hangseng.com/en-hk/personal/cards/spending-privileges/year-round-offers/ |
 | 49 | HK | issuer | cards | DBS Hong Kong | `cards.dbs.com.hk` | untested |  |
 | 49 | HK | issuer | offers | DBS Hong Kong | `cards.dbs.com.hk` | untested |  |
 | 49 | HK | issuer | cards | DBS Hong Kong | `dbs.com.hk` | untested | https://www.dbs.com.hk/personal/credit-cards/credit-cards/default.page |
@@ -178,60 +178,60 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 53 | TH | issuer | offers | Krungsri First Choice | `firstchoice.co.th` | untested | https://www.firstchoice.co.th/promotion/credit-card |
 | 54 | TH | issuer | cards | ICBC Thai | `icbcthai.com` | untested | https://www.icbcthai.com/th/column/1438059017405874179.html |
 | 54 | TH | issuer | offers | ICBC Thai | `icbcthai.com` | untested | https://www.icbcthai.com/th/column/1438059017535897643.html |
-| 55 | TH | issuer | cards | Government Savings Bank | `gsb.or.th` | untested | https://www.gsb.or.th/personal/card/ |
-| 55 | TH | issuer | offers | Government Savings Bank | `gsb.or.th` | untested | https://www.gsb.or.th/promotion/all-promotions/ |
-| 56 | TH | issuer | cards | American Express (Thai) | `americanexpress.com` | untested | https://www.americanexpress.com/th/th/compare-credit-cards/, https://www.americanexpress.com/th-th/credit-cards/compare-credit-cards/ |
-| 56 | TH | issuer | offers | American Express (Thai) | `americanexpress.com` | untested | https://www.americanexpress.com/th-th/benefits/promotions/dining.html |
-| 57 | TH | issuer | cards | ttb | `ttbbank.com` | untested |  |
-| 57 | TH | issuer | offers | ttb | `ttbbank.com` | untested | https://www.ttbbank.com/th/promotion/credit-card |
+| 55 | TH | issuer | cards | Government Savings Bank | `gsb.or.th` | untested | https://www.gsb.or.th/personal/credit-cash/ |
+| 55 | TH | issuer | offers | Government Savings Bank | `gsb.or.th` | untested | https://www.gsb.or.th/promotion/shopping/, https://www.gsb.or.th/promotion/restaurant/, https://www.gsb.or.th/promotion/travel/, https://www.gsb.or.th/promotion/health/, https://www.gsb.or.th/promotion/home-decor/, https://www.gsb.or.th/promotion/automotive/, https://www.gsb.or.th/promotion/lifestyle/, https://www.gsb.or.th/promotion/reward-point/, https://www.gsb.or.th/promotion/installments0per/, https://www.gsb.or.th/promotion/etc/, https://www.gsb.or.th/promotion/rgtc/ |
+| 56 | TH | issuer | cards | American Express (Thai) | `americanexpress.com` | untested | https://www.americanexpress.com/en-th/credit-cards/compare-credit-cards/index.html, https://www.americanexpress.com/th/en/compare-credit-cards/ |
+| 56 | TH | issuer | offers | American Express (Thai) | `americanexpress.com` | untested | https://www.americanexpress.com/en-th/benefits/promotions/dining.html, https://www.americanexpress.com/en-th/benefits/promotions/travel.html, https://www.americanexpress.com/en-th/benefits/promotions/lifestyle.html, https://www.americanexpress.com/en-th/benefits/promotions/explore-asia.html, https://www.americanexpress.com/th/en/campaigns/platinum-card/bonus-rewards.html, https://www.americanexpress.com/th/en/campaigns/thai-platinum-credit-card/bonus-rewards.html, https://www.americanexpress.com/th/en/benefits/platinum-card/ |
+| 57 | TH | issuer | cards | ttb | `ttbbank.com` | untested | https://www.ttbbank.com/en/personal/credit-cards |
+| 57 | TH | issuer | offers | ttb | `ttbbank.com` | untested | https://www.ttbbank.com/en/personal/credit-cards/card-type/ttb-disney-credit-cards |
 | 58 | TH | issuer | cards | CardX | `cardx.co.th` | untested | https://www.cardx.co.th/th-TH/credit-card/catalog |
 | 58 | TH | issuer | offers | CardX | `cardx.co.th` | untested | https://www.cardx.co.th/th-TH/credit-card/promotion |
-| 59 | TH | issuer | cards | AEON Thana Sinsap | `aeon.co.th` | untested | https://www.aeon.co.th/aeon/cards/ |
-| 59 | TH | issuer | offers | AEON Thana Sinsap | `aeon.co.th` | untested | https://www.aeon.co.th/aeon/promotions/ |
-| 60 | TH | issuer | cards | KTC | `ktc.co.th` | untested | https://www.ktc.co.th/credit-card |
-| 60 | TH | issuer | offers | KTC | `ktc.co.th` | untested | https://www.ktc.co.th/promotion |
-| 61 | TH | issuer | cards | Krungsri Card | `krungsricard.com` | untested | https://www.krungsricard.com/th/product |
-| 61 | TH | issuer | offers | Krungsri Card | `krungsricard.com` | untested | https://www.krungsricard.com/th/promotion |
-| 62 | TH | issuer | cards | UOB Thailand | `uob.co.th` | untested | https://www.uob.co.th/personal/credit-cards.page, https://www.uob.co.th/personal/credit-cards/compare.page |
-| 62 | TH | issuer | offers | UOB Thailand | `uob.co.th` | untested |  |
-| 63 | ID | issuer | cards | Bank Mayapada | `bankmayapada.com` | untested | https://www.bankmayapada.com/id/produk/pinjaman/mycreditcard |
-| 63 | ID | issuer | offers | Bank Mayapada | `bankmayapada.com` | untested |  |
-| 64 | ID | issuer | cards | ICBC Indonesia | `icbc.co.id` | untested |  |
-| 64 | ID | issuer | offers | ICBC Indonesia | `icbc.co.id` | untested |  |
+| 59 | TH | issuer | cards | AEON Thana Sinsap | `aeon.co.th` | untested | https://www.aeon.co.th/aeon/cards/?language_id=1 |
+| 59 | TH | issuer | offers | AEON Thana Sinsap | `aeon.co.th` | untested | https://www.aeon.co.th/aeon/promotions/?language_id=1, https://www.aeon.co.th/aeon/promotions/credit-card?language_id=1 |
+| 60 | TH | issuer | cards | KTC | `ktc.co.th` | untested | https://www.ktc.co.th/en/credit-card |
+| 60 | TH | issuer | offers | KTC | `ktc.co.th` | untested | https://www.ktc.co.th/en/promotion |
+| 61 | TH | issuer | cards | Krungsri Card | `krungsricard.com` | untested | https://www.krungsricard.com/en/product |
+| 61 | TH | issuer | offers | Krungsri Card | `krungsricard.com` | untested | https://www.krungsricard.com/en/promotion |
+| 62 | TH | issuer | cards | UOB Thailand | `uob.co.th` | untested | https://www.uob.co.th/personal-en/credit-cards.page, https://www.uob.co.th/personal-en/credit-cards/compare.page, https://www.uob.co.th/personal-en/credit-cards/cash-back/uob-tmrw-credit-card.page |
+| 62 | TH | issuer | offers | UOB Thailand | `uob.co.th` | untested | https://www.uob.co.th/personal-en/credit-cards/promotions.page, https://www.uob.co.th/personal-en/credit-cards/welcome-offers.page |
+| 63 | ID | issuer | cards | Bank Mayapada | `bankmayapada.com` | untested | https://www.bankmayapada.com/en/product/loan/mycreditcard |
+| 63 | ID | issuer | offers | Bank Mayapada | `bankmayapada.com` | untested | https://www.bankmayapada.com/en/product/loan/mycreditcard, https://www.bankmayapada.com/en/our-program/ |
+| 64 | ID | issuer | cards | ICBC Indonesia | `icbc.co.id` | untested | https://www.icbc.co.id/en/column/1438058791093813429.html |
+| 64 | ID | issuer | offers | ICBC Indonesia | `icbc.co.id` | untested | https://www.icbc.co.id/en/column/893542908433969153.html |
 | 64 | ID | issuer | cards | ICBC Indonesia | `indonesia.icbc.com.cn` | untested |  |
 | 64 | ID | issuer | offers | ICBC Indonesia | `indonesia.icbc.com.cn` | untested |  |
-| 65 | ID | issuer | cards | HSBC Indonesia | `hsbc.co.id` | untested | https://www.hsbc.co.id/en-id/credit-cards/ |
-| 65 | ID | issuer | offers | HSBC Indonesia | `hsbc.co.id` | untested | https://www.hsbc.co.id/en-id/credit-cards/offers/ |
+| 65 | ID | issuer | cards | HSBC Indonesia | `hsbc.co.id` | untested | https://www.hsbc.co.id/en-id/credit-cards/, https://www.hsbc.co.id/en-id/credit-cards/products/live-plus/, https://www.hsbc.co.id/en-id/credit-cards/products/premier-mastercard/, https://www.hsbc.co.id/en-id/credit-cards/products/visa-signature/, https://www.hsbc.co.id/en-id/credit-cards/products/visa-platinum/, https://www.hsbc.co.id/en-id/credit-cards/rates-and-fees/ |
+| 65 | ID | issuer | offers | HSBC Indonesia | `hsbc.co.id` | untested | https://www.hsbc.co.id/en-id/credit-cards/offers/, https://www.hsbc.co.id/en-id/credit-cards/rewards/ |
 | 66 | ID | issuer | cards | Bank Sinarmas | `banksinarmas.com` | untested | https://www.banksinarmas.com/id/personal/produk/kartukredit |
 | 66 | ID | issuer | offers | Bank Sinarmas | `banksinarmas.com` | untested | https://www.banksinarmas.com/id/personal/produk/kartukredit/promo |
 | 67 | ID | issuer | cards | OCBC Indonesia | `ocbc.id` | untested | https://www.ocbc.id/en/individu/kartu-transaksi/kartu-kredit, https://www.ocbc.id/en/individu/kartu-transaksi/kartu-partnership |
 | 67 | ID | issuer | offers | OCBC Indonesia | `ocbc.id` | untested | https://www.ocbc.id/en/promo |
 | 68 | ID | issuer | cards | CIMB Niaga | `cimbniaga.co.id` | untested | https://www.cimbniaga.co.id/id/personal/kartu-kredit |
 | 68 | ID | issuer | offers | CIMB Niaga | `cimbniaga.co.id` | untested | https://www.cimbniaga.co.id/id/personal/promo/index |
-| 69 | ID | issuer | cards | Bank Danamon | `danamon.co.id` | untested | https://www.danamon.co.id/Personal/KartuTransaksi/Kartu-Kredit |
-| 69 | ID | issuer | offers | Bank Danamon | `danamon.co.id` | untested | https://www.danamon.co.id/promo |
+| 69 | ID | issuer | cards | Bank Danamon | `danamon.co.id` | untested | https://www.danamon.co.id/en/Personal/KartuTransaksi/Kartu-Kredit |
+| 69 | ID | issuer | offers | Bank Danamon | `danamon.co.id` | untested | https://www.danamon.co.id/en/promo |
 | 70 | ID | issuer | cards | Bank Mega | `bankmega.com` | untested | https://bankmega.com/id/personal/kartu-kredit/ |
 | 70 | ID | issuer | offers | Bank Mega | `bankmega.com` | untested | https://bankmega.com/id/promo/ |
 | 71 | ID | issuer | cards | Bank Mandiri | `bankmandiri.co.id` | untested |  |
-| 71 | ID | issuer | offers | Bank Mandiri | `bankmandiri.co.id` | untested | https://bankmandiri.co.id/promo-mandiri |
+| 71 | ID | issuer | offers | Bank Mandiri | `bankmandiri.co.id` | untested | https://www.bankmandiri.co.id/en/promo-mandiri |
 | 71 | ID | issuer | cards | Bank Mandiri | `mandirikartukredit.com` | untested |  |
 | 71 | ID | issuer | offers | Bank Mandiri | `mandirikartukredit.com` | untested |  |
 | 72 | ID | issuer | cards | BCA | `bca.co.id` | untested | https://www.bca.co.id/en/Individu/produk/Kartu-Kredit, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/pilihan-kartu, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Everyday-Card, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Card-Platinum, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/kartu-kredit-indonesia, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Sq-Visa-Signature, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Sq-Visa-infinite, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Singapore-Airlines-PPS-Club-Visa-Infinite-Card, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Visa-Batman, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Visa-Black-Signature, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Mastercard-Black, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/bca-blibli-tiket-mastercard, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Mastercard-Platinum, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Mastercard-World, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/JCB-Black, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/Union-Pay, https://www.bca.co.id/en/Individu/produk/Kartu-Kredit/American-Express |
 | 72 | ID | issuer | offers | BCA | `bca.co.id` | untested |  |
 | 72 | ID | issuer | cards | BCA | `promo.bca.co.id` | untested |  |
 | 72 | ID | issuer | offers | BCA | `promo.bca.co.id` | untested | https://promo.bca.co.id/en/all?productType=kartu-kredit |
-| 73 | PH | issuer | cards | Asia United Bank | `aub.com.ph` | untested |  |
-| 73 | PH | issuer | offers | Asia United Bank | `aub.com.ph` | untested |  |
+| 73 | PH | issuer | cards | Asia United Bank | `aub.com.ph` | untested | https://www.aub.com.ph/, https://www.aub.com.ph/creditcards/ |
+| 73 | PH | issuer | offers | Asia United Bank | `aub.com.ph` | untested | https://www.aub.com.ph/announce |
 | 73 | PH | issuer | cards | Asia United Bank | `online.aub.ph` | untested |  |
 | 73 | PH | issuer | offers | Asia United Bank | `online.aub.ph` | untested |  |
-| 74 | PH | issuer | cards | RCBC | `rcbc.com` | untested |  |
-| 74 | PH | issuer | offers | RCBC | `rcbc.com` | untested | https://www.rcbc.com/promos |
+| 74 | PH | issuer | cards | RCBC | `rcbc.com` | untested | https://www.rcbc.com/ |
+| 74 | PH | issuer | offers | RCBC | `rcbc.com` | untested | https://www.rcbc.com/promos, https://www.rcbc.com/mastercard-debit-deals |
 | 74 | PH | issuer | cards | RCBC | `rcbccredit.com` | untested |  |
 | 74 | PH | issuer | offers | RCBC | `rcbccredit.com` | untested |  |
 | 75 | PH | issuer | cards | Metrobank | `metrobank.com.ph` | untested | https://www.metrobank.com.ph/personal/cards/credit-cards, https://www.metrobank.com.ph/personal/cards/credit-cards/comparison-page |
 | 75 | PH | issuer | offers | Metrobank | `metrobank.com.ph` | untested | https://www.metrobank.com.ph/promos, https://www.metrobank.com.ph/personal/cards/credit-cards/rewards-offers, https://www.metrobank.com.ph/personal/cards/credit-cards/zero-percent-installment-partners |
-| 76 | PH | issuer | cards | HSBC Philippines | `hsbc.com.ph` | untested | https://www.hsbc.com.ph/credit-cards/products/ |
-| 76 | PH | issuer | offers | HSBC Philippines | `hsbc.com.ph` | untested | https://www.hsbc.com.ph/credit-cards/offers/latest/ |
+| 76 | PH | issuer | cards | HSBC Philippines | `hsbc.com.ph` | untested | https://www.hsbc.com.ph/credit-cards/products/, https://www.hsbc.com.ph/credit-cards/compare/, https://www.hsbc.com.ph/credit-cards/products/other-cards/, https://www.hsbc.com.ph/credit-cards/products/liveplus/, https://www.hsbc.com.ph/credit-cards/products/red-mastercard/, https://www.hsbc.com.ph/credit-cards/products/premier-travel/, https://www.hsbc.com.ph/credit-cards/products/premier/ |
+| 76 | PH | issuer | offers | HSBC Philippines | `hsbc.com.ph` | untested | https://www.hsbc.com.ph/credit-cards/offers/latest/, https://www.hsbc.com.ph/credit-cards/offers/, https://www.hsbc.com.ph/credit-cards/offers/premier/, https://www.hsbc.com.ph/credit-cards/offers/red-hot-deals/, https://www.hsbc.com.ph/credit-cards/offers/visa/, https://www.hsbc.com.ph/credit-cards/offers/rewards-redemption/, https://www.hsbc.com.ph/credit-cards/features/caltex-rebate/, https://www.hsbc.com.ph/premier/rewards-and-offers/ |
 | 76 | PH | issuer | cards | HSBC Philippines | `offers.hsbc.com.ph` | untested |  |
 | 76 | PH | issuer | offers | HSBC Philippines | `offers.hsbc.com.ph` | untested |  |
 | 77 | PH | issuer | cards | EastWest Bank | `eastwestbanker.com` | untested | https://www.eastwestbanker.com/cards/creditcards |

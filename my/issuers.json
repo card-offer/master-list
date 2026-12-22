@@ -70,14 +70,14 @@
           "https://www.affinalways.com/en/affin-duo",
           "https://www.affinalways.com/en/affin-visa-mastercard-gold"
         ],
-        "note": null,
+        "note": "2026-12-20: www.affinalways.com answered HTTP 403 with a Cloudflare block page ('Sorry, you have been blocked') to robots.txt, the card list JSON and the promotion JSON files, in plain and headless browser mode. Real-Chrome mode was not tried: the host is not in config/real_chrome_hosts.json. No card or offer listing was read; listing_complete false. Cards and offers stay as published by the 13 Nov 2026 run.",
         "offer_sources": [],
-        "status": "ok"
+        "status": "partial"
       },
       "id": "my-affin",
       "legal_name": "Affin Bank Berhad",
       "name": "Affin Bank",
-      "offer_count": 55,
+      "offer_count": 48,
       "official_domains": [
         "affinalways.com"
       ],
@@ -120,14 +120,14 @@
         "card_sources": [
           "https://www.alliancebank.com.my/personal/cards/credit-cards"
         ],
-        "note": null,
+        "note": "2026-12-20: www.alliancebank.com.my answered HTTP 403 to robots.txt and to the credit card listing, in plain mode (empty body) and headless browser mode (maintenance page 'the website is currently under maintenance', Error Code 403). Real-Chrome mode was not tried: the host is not in config/real_chrome_hosts.json. No card or offer listing was read; listing_complete false. Cards and offers stay as published by the 13 Nov 2026 run.",
         "offer_sources": [],
-        "status": "ok"
+        "status": "partial"
       },
       "id": "my-alliance",
       "legal_name": "Alliance Bank Malaysia Berhad",
       "name": "Alliance Bank",
-      "offer_count": 20,
+      "offer_count": 18,
       "official_domains": [
         "alliancebank.com.my"
       ],
@@ -176,14 +176,16 @@
         "card_sources": [
           "https://www.ambank.com.my/cards/credit-cards"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20: card listing (23 tiles, 26 cards handed in) and promotions listing (48 tiles) read with plain requests. Partial: the metal card dining page and the cards wellness offers page list deals whose Read More links go to ambankspot.com, which is not in official_domains, and neither page states a campaign period; the AmBank Spot tile also links there. Two AmOnline tiles under /online-banking/ were skipped by the fetcher skip list, duitnow-qr-scan-spend-repeat-campaign is HTTP 404, and BRF-LCTF-for-SMEs redirects to www.ambankgroup.com. Recipes: config/recipes/my-ambank-cards.json and my-ambank-offers.json.",
+        "offer_sources": [
+          "https://www.ambank.com.my/promotions"
+        ],
+        "status": "partial"
       },
       "id": "my-ambank",
       "legal_name": "AmBank (M) Berhad",
       "name": "AmBank",
-      "offer_count": 11,
+      "offer_count": 12,
       "official_domains": [
         "ambank.com.my"
       ],
@@ -207,14 +209,16 @@
           "https://www.bankislam.com/personal-banking/bank-islam-cards/bank-islam-credit-card-i/",
           "https://www.bankislam.com/personal-banking/bank-islam-cards/"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20: www.bankislam.com answered HTTP 403 ('403 Forbidden') to the promotions listing https://www.bankislam.com/promotions/ in plain mode (16:10:55 KL) and headless browser mode (16:11:10 KL). robots.txt answered HTTP 404. Real-Chrome mode was not tried: the host is not in config/real_chrome_hosts.json. The card listing was not requested after the host refused. No card or offer listing was read; listing_complete false. Cards and offers stay as published by the 13 Nov 2026 run, apart from 2 offers that the ingest moved to the archive on their stated end date.",
+        "offer_sources": [
+          "https://www.bankislam.com/promotions/"
+        ],
+        "status": "partial"
       },
       "id": "my-bank-islam",
       "legal_name": "Bank Islam Malaysia Berhad",
       "name": "Bank Islam",
-      "offer_count": 48,
+      "offer_count": 46,
       "official_domains": [
         "bankislam.com"
       ],
@@ -284,7 +288,7 @@
       "id": "my-bsn",
       "legal_name": "Bank Simpanan Nasional",
       "name": "BSN",
-      "offer_count": 38,
+      "offer_count": 43,
       "official_domains": [
         "bsn.com.my"
       ],
@@ -315,14 +319,14 @@
         "card_sources": [
           "https://www.cimb.com.my/en/personal/day-to-day-banking/cards/credit-card.html"
         ],
-        "note": null,
+        "note": "20 Dec 2026: cards read completely (17). Offer listing read except the Apply, Activate & Spend campaign page, which the fetcher refuses as login_required because the path contains /apply, and the CIMB Deals merchant deals, which redirect to deals.cimb.com (not in official_domains).",
         "offer_sources": [],
-        "status": "ok"
+        "status": "partial"
       },
       "id": "my-cimb",
       "legal_name": "CIMB Bank Berhad",
       "name": "CIMB Bank",
-      "offer_count": 17,
+      "offer_count": 16,
       "official_domains": [
         "cimb.com.my"
       ],
@@ -388,7 +392,7 @@
       "id": "my-hsbc",
       "legal_name": "HSBC Bank Malaysia Berhad",
       "name": "HSBC Malaysia",
-      "offer_count": 591,
+      "offer_count": 592,
       "official_domains": [
         "hsbc.com.my",
         "sp.hsbc.com.my",
@@ -406,8 +410,11 @@
         "card_sources": [
           "https://www.icbcmy.com/en/column/1438058793715253368.html"
         ],
-        "note": "Cards are on one Credit Card page. The News and Notice lists load their postings from papi.icbc.com.cn, which is not in official_domains, so no offer listing could be read.",
-        "offer_sources": [],
+        "note": "2026-12-20 run 20261220-1534-my-icbc: card listing read completely (2 cards, recipe config/recipes/my-icbc-cards.json), 2 cards handed in again with no change. Offer recipe config/recipes/my-icbc-offers.json reads the News list (/en/column/1438058489762431140.html) and the Notice list (/en/column/1438058492186738902.html). Both lists load their postings from papi.icbc.com.cn, which is not in official_domains; the posting tables are empty in the official HTML and stayed on the loading text in headless browser mode. No offer listing could be read, so listing_complete is false and status stays partial.",
+        "offer_sources": [
+          "https://www.icbcmy.com/en/column/1438058489762431140.html",
+          "https://www.icbcmy.com/en/column/1438058492186738902.html"
+        ],
         "status": "partial"
       },
       "id": "my-icbc",
@@ -499,14 +506,17 @@
         "card_sources": [
           "https://www.muamalat.com.my/card/personal/credit-card-i/"
         ],
-        "note": null,
-        "offer_sources": [],
+        "note": "2026-12-20 run 20261220-1616-my-muamalat: plain HTTP 200 on www.muamalat.com.my. Card listing read completely (8 cards). Offer listing is the All tab https://www.muamalat.com.my/promotions/ (47 tiles); the Card tab https://www.muamalat.com.my/promotions/card/ has 43 tiles and leaves out KLOOK Year End Holiday. Recipes: config/recipes/my-muamalat-cards.json and config/recipes/my-muamalat-offers.json.",
+        "offer_sources": [
+          "https://www.muamalat.com.my/promotions/",
+          "https://www.muamalat.com.my/promotions/card/"
+        ],
         "status": "ok"
       },
       "id": "my-muamalat",
       "legal_name": "Bank Muamalat Malaysia Berhad",
       "name": "Bank Muamalat",
-      "offer_count": 20,
+      "offer_count": 22,
       "official_domains": [
         "muamalat.com.my"
       ],
@@ -527,14 +537,18 @@
         "card_sources": [
           "https://www.ocbc.com.my/personal-banking/cards/credit-cards"
         ],
-        "note": null,
-        "offer_sources": [],
+        "note": "2026-12-20 run 20261220-1453-my-ocbc: card listing (7 cards) and both promotion JSON listings (122 tiles) read completely. Recipes config/recipes/my-ocbc-cards.json and my-ocbc-offers.json.",
+        "offer_sources": [
+          "https://www.ocbc.com.my/personal-banking/promotion",
+          "https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/data/promotions-v1.json",
+          "https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/data/promotions-v1-extra.json"
+        ],
         "status": "ok"
       },
       "id": "my-ocbc",
       "legal_name": "OCBC Bank (Malaysia) Berhad",
       "name": "OCBC Malaysia",
-      "offer_count": 115,
+      "offer_count": 118,
       "official_domains": [
         "ocbc.com.my"
       ],
@@ -565,14 +579,17 @@
           "https://www.pbebank.com/en/cards/our-cards/",
           "https://www.pbebank.com/en/cards/credit-cards/"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20: www.pbebank.com closed the connection without a response on robots.txt and on the card listing https://www.pbebank.com/en/cards/our-cards/, in plain mode (RemoteDisconnected) and headless browser mode (net::ERR_ABORTED), two times, 10 minutes apart (16:17 to 16:28 KL). No HTTP status was returned. Real-Chrome mode was not tried: the host is not in config/real_chrome_hosts.json. No card or offer listing was read; listing_complete false. Cards and offers stay as published by the 13 Nov 2026 run, except 8 offers whose end date passed, which moved to the archive. Card and offer recipes were checked on the official pages saved on 9 Nov 2026.",
+        "offer_sources": [
+          "https://www.pbebank.com/en/promotions/latest-promotions/",
+          "https://www.pbebank.com/en/promotions/credit-cards-promotions/"
+        ],
+        "status": "partial"
       },
       "id": "my-public-bank",
       "legal_name": "Public Bank Berhad",
       "name": "Public Bank",
-      "offer_count": 99,
+      "offer_count": 91,
       "official_domains": [
         "pbebank.com"
       ],
@@ -584,6 +601,8 @@
         "my-rhb-cash-back-credit-card-i",
         "my-rhb-premier-visa-infinite-credit-card",
         "my-rhb-premier-visa-infinite-credit-card-i",
+        "my-rhb-private-world-elite-mastercard-credit-card",
+        "my-rhb-private-world-elite-mastercard-credit-card-i",
         "my-rhb-rewards-credit-card",
         "my-rhb-rewards-credit-card-i",
         "my-rhb-shell-visa-credit-card",
@@ -607,7 +626,7 @@
       "id": "my-rhb",
       "legal_name": "RHB Bank Berhad",
       "name": "RHB Bank",
-      "offer_count": 216,
+      "offer_count": 207,
       "official_domains": [
         "rhbgroup.com"
       ],
@@ -644,17 +663,23 @@
     {
       "card_ids": [
         "my-uob-basic-card",
+        "my-uob-evol-card",
         "my-uob-lady-s-card",
         "my-uob-lady-s-classic-card",
         "my-uob-lady-s-platinum-card",
         "my-uob-lady-s-solitaire-card",
+        "my-uob-lazada-uob-card",
         "my-uob-one-card",
         "my-uob-one-classic-card",
         "my-uob-one-platinum-card",
+        "my-uob-preferred-card",
+        "my-uob-prvi-miles-card",
         "my-uob-prvi-miles-elite-card",
+        "my-uob-simple-card",
         "my-uob-visa-infinite-card",
         "my-uob-visa-infinite-metal-card",
-        "my-uob-world-card"
+        "my-uob-world-card",
+        "my-uob-zenith-card"
       ],
       "country": "MY",
       "crawl": {
@@ -669,7 +694,7 @@
       "id": "my-uob",
       "legal_name": "United Overseas Bank (Malaysia) Bhd",
       "name": "UOB Malaysia",
-      "offer_count": 78,
+      "offer_count": 370,
       "official_domains": [
         "uob.com.my"
       ],
