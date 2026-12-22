@@ -4,7 +4,7 @@
       "cards": 219,
       "currency": "HKD",
       "issuers": 17,
-      "offers": 1631,
+      "offers": 1611,
       "path": "/hk/",
       "timezone": "Asia/Hong_Kong"
     },
@@ -12,7 +12,7 @@
       "cards": 80,
       "currency": "IDR",
       "issuers": 11,
-      "offers": 1467,
+      "offers": 1363,
       "path": "/id/",
       "timezone": "Asia/Jakarta"
     },
@@ -20,7 +20,7 @@
       "cards": 257,
       "currency": "MYR",
       "issuers": 19,
-      "offers": 2575,
+      "offers": 2541,
       "path": "/my/",
       "timezone": "Asia/Kuala_Lumpur"
     },
@@ -28,7 +28,7 @@
       "cards": 49,
       "currency": "PHP",
       "issuers": 7,
-      "offers": 722,
+      "offers": 699,
       "path": "/ph/",
       "timezone": "Asia/Manila"
     },
@@ -36,7 +36,7 @@
       "cards": 131,
       "currency": "SGD",
       "issuers": 16,
-      "offers": 2501,
+      "offers": 2471,
       "path": "/sg/",
       "timezone": "Asia/Singapore"
     },
@@ -44,12 +44,12 @@
       "cards": 176,
       "currency": "THB",
       "issuers": 12,
-      "offers": 893,
+      "offers": 867,
       "path": "/th/",
       "timezone": "Asia/Bangkok"
     }
   },
-  "generated_at": "2026-12-22T02:09:00+00:00",
+  "generated_at": "2026-12-22T02:53:50+00:00",
   "indexes": "Built in CI and published to GitHub Pages. Not stored on the main branch.",
   "layout": {
     "archive": "{cc}/archive/offers/{issuer}.json",
