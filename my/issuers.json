@@ -378,7 +378,7 @@
           "https://www.hsbc.com.my/credit-cards/",
           "https://www.hsbcamanah.com.my/credit-cards/"
         ],
-        "note": "2026-11-20 run 20261120-1149-my-hsbc: card run on the HSBC Amanah Credit Card-i catalogue (3 cards, plain mode, recipe config/recipes/my-hsbc-amanah-cards.json). Fees from the Amanah tariffs-and-charges.pdf section 5.1; MPower networks from Table 1 of the sp.hsbc.com.my DUO terms. The Amanah PDS, MPower cashback terms and annual-fee-waiver PDFs have no text layer. Amanah has no card offer listing of its own: its Offers links go to www.hsbc.com.my/offers/. Conventional cards and all offers come from run 20261113-1243-my-hsbc (hsbc.com.my/credit-cards/, hsbc.com.my/offers/, sp.hsbc.com.my) and were not re-read on 20 Nov.",
+        "note": "2026-12-20 runs 20261220-1623-my-hsbc (part 1) and 20261220-1714-my-hsbc (part 2). Cards read completely: 6 conventional on hsbc.com.my/credit-cards/products/ and 3 Amanah on hsbcamanah.com.my/credit-cards/. Offers read completely: the offers hub hsbc.com.my/offers/ (2 card campaigns in scope) and all 590 SmartPrivileges offers from the public JSON sp.hsbc.com.my/sp/api/v1/offers?page=N (40 pages). Part 1 handed in listing positions 1 to 300, part 2 handed in positions 301 to 590 with listing_complete true and carried the part 1 offers. One SmartPrivileges offer page, offer 2755 (Grand Taipei, listing position 193), returned HTTP 500 on 20 Dec 2026 in both parts and was not handed in; it stays in run.blocked as http_error. Recipes: config/recipes/my-hsbc-cards.json, my-hsbc-amanah-cards.json, my-hsbc-hub-offers.json, my-hsbc-offers.json.",
         "offer_sources": [
           "https://www.hsbc.com.my/offers/",
           "https://sp.hsbc.com.my/category/all"
@@ -388,7 +388,7 @@
       "id": "my-hsbc",
       "legal_name": "HSBC Bank Malaysia Berhad",
       "name": "HSBC Malaysia",
-      "offer_count": 305,
+      "offer_count": 591,
       "official_domains": [
         "hsbc.com.my",
         "sp.hsbc.com.my",
