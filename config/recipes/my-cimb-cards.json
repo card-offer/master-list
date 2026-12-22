@@ -1,0 +1,30 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-cimb-cards",
+  "owner": {"type": "issuer", "id": "my-cimb"},
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://www.cimb.com.my/en/personal/day-to-day-banking/cards/credit-card/_jcr_content/root/responsivegrid/responsivegrid_541142335/product_listing_copy.list"
+  ],
+  "list": {
+    "item": "productDetailInfos",
+    "key": "url",
+    "fields": {
+      "name": "productName",
+      "url": "productPath",
+      "image_alt": "altText",
+      "features": "productFeatureTitles",
+      "filters": "primaryFilter"
+    }
+  },
+  "detail": {
+    "fields": {"heading": "h1"},
+    "text_selector": "main"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "The CIMB Malaysia credit card listing https://www.cimb.com.my/en/personal/day-to-day-banking/cards/credit-card.html renders its tiles with Vue from this public JSON file (data-service-url of section.product-listing-v2), so the JSON file is the listing. Each item of productDetailInfos is one tile. primaryFilter holds the tab: only tiles whose primaryFilter has the title 'Credit Cards' are card products. The other tabs (Credit Card Services, In-App Payment, Travel Hacks, Manage Credit Card) are services such as Apple Pay, CashLite, Flexi Payment Plan, Balance Transfer and CIMB Travel Perks, and are not cards. Checked on 20 Dec 2026: 34 tiles, 17 of them credit cards, the same 17 as published."
+}

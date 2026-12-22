@@ -1,0 +1,34 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-cimb-offers",
+  "owner": {"type": "issuer", "id": "my-cimb"},
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://www.cimb.com.my/en/personal/promotions/latest-promotions/_jcr_content/root/responsivegrid_197111812/promo_listing_copy_c.list"
+  ],
+  "list": {
+    "item": "listing",
+    "key": "url",
+    "fields": {
+      "title": "brand",
+      "url": "path",
+      "description": "description",
+      "image_alt": "altText",
+      "valid_until": "validityPeriod",
+      "tags": "promotionTag"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "terms_pdf": "a[href$='.pdf']@href"
+    },
+    "text_selector": "main"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "The CIMB Malaysia promotions listing https://www.cimb.com.my/en/personal/promotions/latest-promotions.html loads its tiles from this public JSON file (the promo_listing_copy_c.list URL in the page source). Each item of listing is one tile. The listing covers all personal promotions, so deposit, account, financing, debit card, remittance, estate planning and guide pages are left out at hand-in; only offers for CIMB credit cards or credit cards-i are handed in. validityPeriod is the listing end date of the tile and can differ from the campaign period in the terms: take the offer dates from the offer page or its terms document. Some tiles have a generic brand ('Latest Promotions', 'Promotions'); use the offer page heading as the title. The 'Featured Promotions' carousel at the top of the listing page is server-rendered HTML (a.featured-tile) and is not in this JSON file: on 20 Dec 2026 it held 3 tiles (tia-i-campaign.html, asnb-rm10-cashback.html, accumulate-and-harvest-campaign.html). Read the listing page too and add featured tiles that are not in the JSON. The fetcher refuses apply-activate-spend-campaign-nov.html as login_required because the path contains /apply; that page was not read. The CIMB Deals entry /en/personal/promotions/cimb-deals.html redirects to deals.cimb.com, which is not in official_domains and is not read."
+}

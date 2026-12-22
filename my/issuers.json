@@ -176,16 +176,14 @@
         "card_sources": [
           "https://www.ambank.com.my/cards/credit-cards"
         ],
-        "note": "2026-12-20: card listing (23 tiles, 26 cards handed in) and promotions listing (48 tiles) read with plain requests. Partial: the metal card dining page and the cards wellness offers page list deals whose Read More links go to ambankspot.com, which is not in official_domains, and neither page states a campaign period; the AmBank Spot tile also links there. Two AmOnline tiles under /online-banking/ were skipped by the fetcher skip list, duitnow-qr-scan-spend-repeat-campaign is HTTP 404, and BRF-LCTF-for-SMEs redirects to www.ambankgroup.com. Recipes: config/recipes/my-ambank-cards.json and my-ambank-offers.json.",
-        "offer_sources": [
-          "https://www.ambank.com.my/promotions"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "my-ambank",
       "legal_name": "AmBank (M) Berhad",
       "name": "AmBank",
-      "offer_count": 12,
+      "offer_count": 11,
       "official_domains": [
         "ambank.com.my"
       ],
@@ -317,14 +315,14 @@
         "card_sources": [
           "https://www.cimb.com.my/en/personal/day-to-day-banking/cards/credit-card.html"
         ],
-        "note": null,
+        "note": "20 Dec 2026: cards read completely (17). Offer listing read except the Apply, Activate & Spend campaign page, which the fetcher refuses as login_required because the path contains /apply, and the CIMB Deals merchant deals, which redirect to deals.cimb.com (not in official_domains).",
         "offer_sources": [],
-        "status": "ok"
+        "status": "partial"
       },
       "id": "my-cimb",
       "legal_name": "CIMB Bank Berhad",
       "name": "CIMB Bank",
-      "offer_count": 17,
+      "offer_count": 16,
       "official_domains": [
         "cimb.com.my"
       ],
