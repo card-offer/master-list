@@ -1,0 +1,28 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-dcs-offers",
+  "owner": {"type": "issuer", "id": "sg-dcs"},
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": ["https://dcscc.com/merchant-deals"],
+  "list": {
+    "item": "div.MuiGrid-item:has(a[href^='/merchant-deals/detail']):not(:has(div.MuiGrid-item))",
+    "key": "url",
+    "fields": {
+      "title": "h4",
+      "url": "a[href^='/merchant-deals/detail']@href",
+      "benefit": "p"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h3.MuiTypography-h3",
+      "terms": {"selector": "div.MuiGrid-item:has(h4.MuiTypography-h4)", "output": "text"}
+    },
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "The Merchant Deals listing is server-rendered. Each All Deals tile is one div.MuiGrid-item with one link to /merchant-deals/detail?docId=... or ?id=...; the outer grid that holds all tiles is left out with :not(:has(div.MuiGrid-item)). The Featured Deals carousel repeats tiles and is not counted. On 20 Dec 2026 the listing had 51 tiles and no pager. The campaigns page https://dcscc.com/campaigns and offers on card product pages (DConvert, welcome gifts) are not tiles of this listing and are read by hand. https://dcscc.com/promotions redirects to the cards.dcscc.com home page."
+}

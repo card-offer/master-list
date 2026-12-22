@@ -551,7 +551,10 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://dcscc.com/merchant-deals",
+    "https://dcscc.com/campaigns"
+   ],
    "status": "untested",
    "full_crawl_order": 10,
    "suggested_by": null,

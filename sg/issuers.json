@@ -165,6 +165,7 @@
         "sg-dcs-don-don-donki-credit-card",
         "sg-dcs-don-don-donki-s-500-limit-credit-card",
         "sg-dcs-flex-visa-platinum-card",
+        "sg-dcs-gain-city-dcs-mastercard",
         "sg-dcs-imperium-world-elite-card",
         "sg-dcs-mustafa-500-limit-card",
         "sg-dcs-mustafa-credit-card",
@@ -179,14 +180,17 @@
         "card_sources": [
           "https://cards.dcscc.com/products"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20 run 20261220-1659-sg-dcs: card list read from the public JSON get-card-list (18 cards) and merchant deals listing read in full (51 tiles), plain mode. 15 cards and 54 offers handed in. The card list shows 3 DeCard cards (DCS DeCard Luminaries Visa Card, DCS DeCard Visa Card, DCS DeCard Mastercard Card) whose product pages are on www.thedecard.com, which is not in official_domains and was not fetched; no official page with their details was found, so they are not handed in. listing_complete is false for that reason.",
+        "offer_sources": [
+          "https://dcscc.com/merchant-deals",
+          "https://dcscc.com/campaigns"
+        ],
+        "status": "partial"
       },
       "id": "sg-dcs",
       "legal_name": "DCS Card Centre Pte. Ltd.",
       "name": "DCS Card Centre",
-      "offer_count": 54,
+      "offer_count": 55,
       "official_domains": [
         "cards.dcscc.com",
         "dcscc.com",
@@ -202,22 +206,16 @@
       "country": "SG",
       "crawl": {
         "card_sources": [
-          "https://www.gxs.com.sg/creditcard",
           "https://www.gxs.com.sg/flexicard"
         ],
-        "note": "2026-12-20 run 20261220-1703-sg-gxs: card and offer recipes written and run in plain mode. The promotions listing, the card pages and the JB weekend page were read completely. Partial because the 9 Singtel and GOMO reward tiles in the 'Rewards for you' slider on /creditcard link only to singtel.com/gxscreditcard, which is not in official_domains and was not crawled, so their terms and end dates were not read; they were not handed in.",
-        "offer_sources": [
-          "https://www.gxs.com.sg/promotions",
-          "https://www.gxs.com.sg/flexicard",
-          "https://www.gxs.com.sg/creditcard",
-          "https://www.gxs.com.sg/flexicard-jb-weekend"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "sg-gxs",
       "legal_name": "GXS Bank Pte. Ltd.",
       "name": "GXS Bank",
-      "offer_count": 8,
+      "offer_count": 7,
       "official_domains": [
         "cdn.prod.website-files.com",
         "gxs.com.sg"

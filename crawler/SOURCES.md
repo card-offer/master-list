@@ -65,7 +65,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 10 | SG | issuer | cards | DCS Card Centre | `cards.dcscc.com` | untested | https://cards.dcscc.com/products |
 | 10 | SG | issuer | offers | DCS Card Centre | `cards.dcscc.com` | untested |  |
 | 10 | SG | issuer | cards | DCS Card Centre | `dcscc.com` | untested |  |
-| 10 | SG | issuer | offers | DCS Card Centre | `dcscc.com` | untested |  |
+| 10 | SG | issuer | offers | DCS Card Centre | `dcscc.com` | untested | https://dcscc.com/merchant-deals, https://dcscc.com/campaigns |
 | 10 | SG | issuer | cards | DCS Card Centre | `static.dcscc.com` | untested |  |
 | 10 | SG | issuer | offers | DCS Card Centre | `static.dcscc.com` | untested |  |
 | 11 | SG | issuer | cards | UOB | `uob.com.sg` | untested | https://www.uob.com.sg/personal/cards/index.page, https://www.uob.com.sg/personal/cards/compare.page |
