@@ -1,0 +1,31 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-uob-ladyscardbeautypromotions-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-uob"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://www.uob.com.sg/web-resources/json/prod/personal/ladyscardbeautypromotions.json"
+  ],
+  "list": {
+    "item": "ladyscardbeautypromotions",
+    "key": "dcr_path",
+    "fields": {
+      "heading": "heading",
+      "sub_category": "subCategory",
+      "publish_date": "publishDate",
+      "expiry_date": "expiryDate",
+      "description": "description",
+      "link": "button1.link",
+      "page_link": "button1.pageLink",
+      "dcr_path": "dcrPath"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "The Lady's Card beauty and wellness promotions listing on www.uob.com.sg loads category-page-filter.js, which reads this public JSON on the same host. Terms of each tile are popups on the listing page (div.modal), whose content is in the plain HTML, so no detail step. Some tiles link through /uobgroup/url-redirection.page or directly to hosts that are not in official_domains; those hosts are not read."
+}

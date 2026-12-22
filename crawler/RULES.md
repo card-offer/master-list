@@ -92,7 +92,7 @@ Do not take the name from the URL, from your memory or from a guess.
 
 ### 3.4 Names with offer words
 
-The gate refuses a name that contains words such as off, free, sale, deal, rewards, or an amount. `Duty Free` is a merchant name, not the offer word free. If the rest is the real trading name (for example `Free Fire`), set `name_checked` to true. Use it only when the page shows it as the brand.
+The gate refuses a name that contains words such as off, free, sale, deal, rewards, or an amount. The shop type `duty free` (or `duty-free`) is not that word. If the rest is the real trading name (for example `Free Fire`), set `name_checked` to true. Use it only when the page shows it as the brand.
 
 ### 3.5 Official domain
 

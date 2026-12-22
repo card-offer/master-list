@@ -419,14 +419,8 @@
         "card_sources": [
           "https://www.sc.com/sg/credit-cards/"
         ],
-        "note": "2026-12-20 run 20261220-1716-sg-standard-chartered: card and offer recipes written and run in plain mode. Cards: 13 listing items (10 carousel tiles, 3 credit card menu tiles), 13 cards handed in. Offers: 232 records in the TGL JSON, plus Caltex and SC Shop and Earn. 216 handed in (214 carried from 20 Nov 2026, 2 new). Left out: 18 TGL records (16 India-only, 1 Malaysia-only, Dragonfly Wines and Svaha Spa whose terms ended 31 Aug and 30 Sep 2026). 15 offers that ended 30 Nov or 1 Dec 2026 left the listing and were archived.",
-        "offer_sources": [
-          "https://www.sc.com/sg/promotions/",
-          "https://www.sc.com/sg/promotions/the-good-life-privileges/",
-          "https://www.sc.com/sg/data/tgl/offers.json",
-          "https://www.sc.com/sg/promotions/caltex/",
-          "https://www.sc.com/sg/shopandearn/"
-        ],
+        "note": null,
+        "offer_sources": [],
         "status": "ok"
       },
       "id": "sg-standard-chartered",
@@ -487,14 +481,29 @@
           "https://www.uob.com.sg/personal/cards/index.page",
           "https://www.uob.com.sg/personal/cards/compare.page"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20 crawl: card and offer listings on www.uob.com.sg were read in plain mode from the JSON files the listing pages load. The sign-up offers listing https://www.uob.com.sg/personal/promotions/cards/sign-up-offers/index.page was refused by the fetcher as login_required and was not read, so listing_complete is false. Some offer tiles link their full terms to hosts that are not in official_domains (specials.priceless.com, www.visa.com.sg, redemption.mastercard.com, destinations.visa.com, www.uob.com.my, forms.uob.com, pib.uob.com.sg and merchant sites); those hosts were not fetched. Three deals tiles (BASE Entertainment Asia, UOB Friday Coca in Vietnam, UOB Friday GrabFood) state no end date on uob.com.sg and were left out.",
+        "offer_sources": [
+          "https://www.uob.com.sg/personal/promotions/cards/deals/index.page",
+          "https://www.uob.com.sg/personal/promotions/cards/jbdeals/index.page",
+          "https://www.uob.com.sg/personal/cards/rewards/ladys-card/featured-promotions.page",
+          "https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page",
+          "https://www.uob.com.sg/personal/cards/cashback/absolute-cashback-card.page",
+          "https://www.uob.com.sg/personal/cards/cashback/evol-card/index.page",
+          "https://www.uob.com.sg/personal/cards/cashback/unionpay-card.page",
+          "https://www.uob.com.sg/personal/cards/travel/krisflyer-card.page",
+          "https://www.uob.com.sg/personal/cards/travel/prvi-miles-card.page",
+          "https://www.uob.com.sg/personal/cards/privilege/visa-infinite-metal-card.page",
+          "https://www.uob.com.sg/personal/cards/privilege/ladys-solitaire-metal-card.page",
+          "https://www.uob.com.sg/personal/cards/cashback/one-card.page",
+          "https://www.uob.com.sg/personal/cards/cashback/lazada-uob-card.page",
+          "https://www.uob.com.sg/personal/cards/cashback/singtel-card.page"
+        ],
+        "status": "partial"
       },
       "id": "sg-uob",
       "legal_name": "United Overseas Bank Limited",
       "name": "UOB",
-      "offer_count": 12,
+      "offer_count": 135,
       "official_domains": [
         "uob.com.sg"
       ],
