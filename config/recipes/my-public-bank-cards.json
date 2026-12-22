@@ -1,0 +1,25 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-public-bank-cards",
+  "owner": {"type": "issuer", "id": "my-public-bank"},
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": ["https://www.pbebank.com/en/cards/our-cards/"],
+  "list": {
+    "item": "div.col.card-col[data-type=Credit]",
+    "key": "url",
+    "fields": {
+      "name": "div.thumbnail-title h3 a",
+      "url": "div.thumbnail-title h3 a@href",
+      "image_title": "a.thumbnail-image img@title",
+      "summary": "div.thumbnail-title div.desc",
+      "card_type": ":scope@data-type",
+      "filters": ":scope@class"
+    }
+  },
+  "detail": {"fields": {"heading": "h1.banner-title", "subheading": "h2.font-primary-red"}, "text_selector": "body"},
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "The Public Bank card list at /en/cards/our-cards/ (All Cards). Each card is one div.col.card-col tile; data-type is Credit or Debit, so the item selector keeps only the Credit tiles and leaves out the 10 debit tiles. The tiles are server-rendered, so plain mode reads all of them. The Credit tiles include PB Visa Commercial Card and PB Visa Business Card, which are business cards and were left out of the published card list. The PB Quantum Credit Cards tile (pb-quantum-credit-cards-2) is one page for two cards, PB Quantum Visa Credit Card and PB Quantum Mastercard Credit Card, so hand in two cards for that tile. The second card source in my/issuers.json, /en/cards/credit-cards/, answered with the Page Not Found page on 9 Nov 2026. Fees are on /en/rates-charges/credit-debit-cards/. Checked on 20 Dec 2026 against the listing saved on 9 Nov 2026 (17 Credit tiles), because www.pbebank.com closed the connection on every request on 20 Dec 2026."
+}

@@ -91,12 +91,13 @@ def name_problems(value, rules, issuer_names=(), network_names=()):
         return problems
     if len(name) > rules["name_max_chars"]:
         problems.append(f"name is longer than {rules['name_max_chars']} characters")
-    for pattern in rules["_reject"]:
+    accepted = name.casefold() in {item.casefold() for item in rules.get("accepted_names") or ()}
+    for pattern in () if accepted else rules["_reject"]:
         if pattern.search(name):
             problems.append(f"name looks like offer wording, not a merchant (pattern {pattern.pattern})")
             break
     else:
-        for word in rules["name_reject_words"]:
+        for word in () if accepted else rules["name_reject_words"]:
             if word in name.casefold():
                 problems.append(f"name looks like offer wording, not a merchant (word {word})")
                 break

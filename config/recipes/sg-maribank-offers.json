@@ -1,0 +1,44 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-maribank-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-maribank"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.maribank.sg/promo",
+    "https://www.maribank.sg/product/mari-credit-card"
+  ],
+  "list": {
+    "item": "section#maricreditcard section[class*='promotionCardWrapper'], div[class*='contentText'] p:has(sup)",
+    "key": "text",
+    "fields": {
+      "url": {
+        "selector": "a[href^='/promo/']",
+        "output": "@href"
+      },
+      "period": "p[class*='footerText']",
+      "image_alt": "img@alt",
+      "terms_pdf": {
+        "selector": "a[href*='.pdf']",
+        "output": "@href"
+      },
+      "text": {
+        "selector": ":scope"
+      }
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "terms": "body"
+    },
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "Two listings. On https://www.maribank.sg/promo each Mari Credit Card promotion is one tile in section#maricreditcard (the other sections are savings, debit card, invest, instant loan and business, and are out of scope). On 20 Dec 2026 it held 4 tiles: flights-giveaway, earn-up-to-s80-new-user-rewards, travel-easy-with-unbeatable-fx-rates and enjoy-15-cashback-on-overseas-spend-with-mcc. On the product page https://www.maribank.sg/product/mari-credit-card the numbered footnotes (p with sup) hold the overseas cashback, FX rates and Shopee Coins promotions; footnote 1 is the standing local cashback and footnote 2 the FX fee waiver, which are card benefits. The promotion detail pages /promo/<path> are client-rendered shells, and their scripts load from banking-aka-storage.maribank.com.sg, whose robots.txt disallows them, so the detail text is empty. The promotion terms PDFs are on the same host and are also disallowed."
+}

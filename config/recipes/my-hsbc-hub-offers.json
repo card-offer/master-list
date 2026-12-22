@@ -1,0 +1,20 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-hsbc-hub-offers",
+  "owner": {"type": "issuer", "id": "my-hsbc"},
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": ["https://www.hsbc.com.my/offers/"],
+  "list": {
+    "item": "div.M-CNT-ITEM-ART-DEV",
+    "key": "url",
+    "fields": {
+      "title": "h3.link-header",
+      "url": "h3.link-header a@href",
+      "text": {"selector": "div.item-content", "output": "text"}
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "The HSBC Malaysia offers hub https://www.hsbc.com.my/offers/ lists campaign tiles in div.M-CNT-ITEM-ART-DEV (15 tiles on 20 Dec 2026), all in the plain HTML. Only the credit card campaigns are in scope. On 20 Dec 2026: '100 days. 100 winners. 100 iPhone prizes.' (https://sp.hsbc.com.my/duo, terms PDF under sp.hsbc.com.my/projects/duo/files/) and 'Get up to RM50 cashback with Apple Pay' (terms /content/dam/hsbc/my/docs/apple-pay-campaign-tnc.pdf; hand-in source_key apple-pay-campaign-tnc, basis terms_file_name). Left out: deposit, FX, referral, home loan and Premier relationship tiles; the welcome gift tiles (Samsonite, RM400 cashback, RM15,000 at 0%) whose only link is the application form sp.hsbc.com.my/cc-apply-online/; the SmartPrivileges tile (a link to the merchant listing, recipe my-hsbc-offers); and the HSBC Rewards Programme catalogue."
+}

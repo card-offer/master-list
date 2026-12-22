@@ -37,6 +37,13 @@ def _words():
     return WORDS
 
 
+def _places(root):
+    """Lower case places and countries that belong in outlet, not in a merchant name."""
+    if "_places" not in WORDS:
+        WORDS["_places"] = {row["phrase"] for row in load_json(os.path.join(root, "config", "places.json"))["places"]} | set(_words()["country_words"]) | set(_words()["outlet_places"])
+    return WORDS["_places"]
+
+
 def _digits(amount):
     whole, _, frac = f"{amount:.4f}".rstrip("0").rstrip(".").partition(".")
     grouped = ""
@@ -205,7 +212,11 @@ def check(obs, root, now=None):
                 if heading and len(heading) >= 3 and full.startswith(heading + " "):
                     errors.append(f"{where}: the page heading is '{offer['title']}' and the merchant name adds more words. "
                                   f"Put the brand in name and the place or branch in outlet.")
-                if re.search(r"\([^()]+\)\s*$", name) and not merchant["name_checked"]:
+                bracket = re.search(r"\(([^()]+)\)\s*$", name)
+                if bracket and any(place in bracket.group(1).casefold() for place in _places(root)):
+                    errors.append(f"{where}: merchant name '{name}' ends with a place. Put the place in outlet. "
+                                  f"name_checked does not permit this.")
+                elif bracket and not merchant["name_checked"]:
                     errors.append(f"{where}: merchant name '{name}' ends with a bracket. Put a place in outlet, leave out a page "
                                   f"label such as (Travel Perks), and give a short form of the name in alt_names. If the bracket "
                                   f"is part of the trading name, set name_checked to true.")

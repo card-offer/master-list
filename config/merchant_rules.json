@@ -1,4 +1,6 @@
 {
+  "accepted_names": ["ALL IT Hypermarket", "All Time Fitness", "Ascott Star Rewards", "ENJOY TIME", "Hiya!Cha Fan", "KL Hop-On Hop-Off", "New Era"],
+  "outlet_places": ["johor", "penang", "melaka", "malacca", "ipoh", "langkawi", "selangor", "sabah", "sarawak", "petaling jaya", "cebu", "manila", "bali", "jakarta", "surabaya", "bandung", "chiang mai", "pattaya", "kowloon", "macau", "tokyo", "osaka", "seoul", "taipei"],
   "name_max_chars": 60,
   "quote_max_chars": 300,
   "unknown_merchant_max_pct": 5,
@@ -51,7 +53,7 @@
     "(?i)(?:\\b(?:rm|myr|sgd|usd)|s\\$|us\\$|hk\\$|\\$)\\s?\\d",
     "\\d\\s?%",
     "(?i)\\b\\d+\\s?x\\b",
-    "(?i)\\b(?:off|discount|cashback|cash back|rebate|complimentary|free|promo(?:tion)?|campaign|exclusive|offer|deal|sale|privileges?|rewards?|instal?ment|waiver)\\b",
+    "(?i)\\b(?:off|discount|cashback|cash back|rebate|complimentary|(?<!duty[ -])free|promo(?:tion)?|campaign|exclusive|offer|deal|sale|privileges?|rewards?|instal?ment|waiver)\\b",
     "(?i)\\b(?:enjoy|receive|earn|save|get|spend|apply|redeem|convert|refer)\\b",
     "(?i)\\bevery\\s+(?:day|week|month|mon|tue|wed|thu|fri|sat|sun)",
     "(?i)\\b(?:credit|debit)\\s+cards?\\b",

@@ -361,10 +361,20 @@ class PublishedTests(unittest.TestCase):
         self.assertIsNone(dbs["cap"])
         self.assertEqual(offers["my-hsbc-b1fc0473a7"]["min_spend"]["amount"], 5000)
         self.assertEqual(offers["my-standard-chartered-74ca506a6d"]["limits"][0]["amount"], 1000)
+        # "50% off every Tue, S$100 off ... hotel bookings": S$100 is a discount, not a cap, and Tuesday is the valid day.
         for offer_id in ("sg-dbs-157c8ce3e1", "sg-posb-64e190b407"):
-            self.assertEqual(offers[offer_id]["limits"][0]["weekdays"], ["tue"])
-            self.assertNotIn("campaign", offers[offer_id]["limits"][0]["per"])
-        self.assertNotIn("campaign", offers["my-uob-ad87b6b148"]["limits"][0]["per"])
+            self.assertEqual((offers[offer_id]["limits"], offers[offer_id]["cap"]), ([], None))
+            self.assertEqual(offers[offer_id]["valid_days"], ["tue"])
+        temptations = offers.get("my-uob-ad87b6b148")
+        if temptations is None:
+            archive = ROOT / "my" / "archive" / "offers"
+            for file in archive.glob("*.json"):
+                for row in json.loads(file.read_text(encoding="utf-8"))["items"]:
+                    if row["id"] == "my-uob-ad87b6b148":
+                        temptations = row
+                        break
+        self.assertIsNotNone(temptations)
+        self.assertNotIn("campaign", temptations["limits"][0]["per"])
 
     def test_card_cashback_caps_keep_the_stated_period(self):
         missing = []

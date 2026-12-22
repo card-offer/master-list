@@ -1,0 +1,38 @@
+{
+  "recipe": "recipe/1",
+  "id": "hk-dbs-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "hk-dbs"
+  },
+  "country": "HK",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.dbs.com.hk/personal/credit-cards/credit-cards/default.page"
+  ],
+  "list": {
+    "item": "div[data-card]",
+    "key": "name",
+    "fields": {
+      "name": "img@alt",
+      "url": "a@href",
+      "image": "img@src",
+      "highlights": {
+        "selector": "li",
+        "all": true,
+        "join": " | "
+      }
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "title": "title"
+    },
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "DBS Hong Kong card comparator (Compare Results). Each product tile is div[data-card]; the card name is the alt text of the tile image, and the tile links to the product page. The page is server-rendered Next.js, so plain mode reads all tiles. On 20 Dec 2026 it showed 7 tiles: DBS Vantage Card, DBS Black World Mastercard, DBS Eminent Card, DBS COMPASS VISA, DBS Live Fresh Card, DBS Black American Express Card and DBS VISA Business Card. The Eminent tile is one shared product page for the Eminent Visa Signature and Eminent Visa Platinum cards. DBS VISA Business Card is a corporate card and is out of scope. The fetcher classes the page as captcha because the HTML contains inheritProjectCaptchaSettings; the response is 200 with the full page."
+}

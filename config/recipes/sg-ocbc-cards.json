@@ -1,0 +1,35 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-ocbc-cards",
+  "owner": {"type": "issuer", "id": "sg-ocbc"},
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": ["https://www.ocbc.com/personal-banking/cards/credit-card"],
+  "list": {
+    "item": "div.single-card",
+    "fields": {
+      "name": ".card-title",
+      "url": "a.link-arrow-right@href",
+      "features": {
+        "selector": ".card-features",
+        "output": "text"
+      }
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "terms": {
+        "selector": "a[href$='.pdf']",
+        "output": "@href",
+        "all": true,
+        "join": " "
+      }
+    },
+    "text_selector": "main, body"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "OCBC Singapore credit card catalogue https://www.ocbc.com/personal-banking/cards/credit-card. The tiles div.single-card are in the plain HTML. On 20 Dec 2026 there were 13 tiles, including the OCBC 90N Card tile, which the product page presents as OCBC 90N Visa Card and OCBC 90N Mastercard. The OCBC Premier Visa Infinite Credit Card is not on this listing; it is on https://www.ocbc.com/premier-banking/our-solutions/cards/premier-visa-infinite. The welcome gift promotion terms are linked from this page."
+}

@@ -1,0 +1,46 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-citi-offer-pages",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-citi"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.citibank.com.sg/credit-cards/travel/premiermiles-card",
+    "https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card",
+    "https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card",
+    "https://www.citibank.com.sg/credit-cards/cashback/cashback-plus-card/",
+    "https://www.citibank.com.sg/credit-cards/cashback/cash-back-card",
+    "https://www.citibank.com.sg/credit-cards/cashback/smrt-credit-card",
+    "https://www.citibank.com.sg/gcb/credit_cards/m1-platinum-visa-credit-card",
+    "https://www.citibank.com.sg/credit-cards/student/citi-clear-card",
+    "https://www.citibank.com.sg/credit-cards/landing-page/referral-program/referrer.html",
+    "https://www.citibank.com.sg/credit-cards/other-services/payall",
+    "https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-ev-mobile-charging",
+    "https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/pay-with-points.html",
+    "https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-petrol-savings/",
+    "https://www.citibank.com.sg/ao27/"
+  ],
+  "list": {
+    "item": "body",
+    "key": "sections",
+    "fields": {
+      "heading": "h1",
+      "sections": {
+        "selector": "h2, h3",
+        "all": true,
+        "join": " | "
+      },
+      "pdfs": {
+        "selector": "a[href$='.pdf']",
+        "output": "@href",
+        "all": true
+      }
+    }
+  },
+  "listing_kind": "issuer_promotion_page",
+  "note": "Citibank Singapore has no single list of card offers. Welcome gifts, partner miles offers (Agoda, Kaligo), M1 Shops, referral, PayAll, P.UP EV charging, Pay with Points and campaign pages sit on card product pages and service pages. Each start URL is one page and gives one item (item body), so diff compares each page as a whole. The Learn More links of PremierMiles and Cash Back Card on the card listing point at www1.citibank.com.sg, which is not in official_domains; the same path on www.citibank.com.sg is used for PremierMiles, and the Citi Cash Back Card product page on www.citibank.com.sg is /credit-cards/cashback/cash-back-card (/credit-cards/cashback/citi-cash-back-card returns 404). PDFs linked from these pages are fetched by hand with pipeline/fetcher.py."
+}

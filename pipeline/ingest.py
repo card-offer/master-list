@@ -10,6 +10,7 @@ Quotes are not published, except the eligibility quote, which becomes evidence_t
 import datetime
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -44,19 +45,33 @@ def base_url(url):
     return url.split("#", 1)[0]
 
 
+def same_deal(offer, obs_offer, merchant_key):
+    """True when a published offer and a new one state the same benefit. Used when the page URL changed, because
+    one merchant often has two deals with the same end date. With no benefit value, the titles must share most words."""
+    old, new = offer.get("benefit") or {}, obs_offer["benefit"]
+    if old.get("value") is not None or new.get("value") is not None:
+        return old.get("value") == new.get("value") and old.get("type") == new.get("type")
+    drop = set(merchant_key.split())
+    words = [set(re.findall(r"\w+", (title or "").casefold())) - drop for title in (offer.get("title"), obs_offer["title"])]
+    return bool(words[0] and words[1]) and len(words[0] & words[1]) >= 0.6 * min(len(words[0]), len(words[1]))
+
+
 def match_existing(obs_offer, merchant_key, existing, taken):
-    """Find the published offer that is the same deal. Order: exact url and key, then same page and merchant."""
+    """Find the published offer that is the same deal. Order: exact url and key, then same page and merchant,
+    then the same merchant, end date and benefit on a new URL. An archived offer needs the exact url and key."""
     full = f"{obs_offer['source_url']}#{obs_offer['source_key']}"
     for offer in existing:
         if offer["id"] not in taken and offer["source_url"] in (full, obs_offer["source_url"] if obs_offer["source_key_basis"] == "single_offer_page" else full):
             return offer, "exact"
+    existing = [offer for offer in existing if not offer.get("_archived")]
     if merchant_key:
         same = [offer for offer in existing if offer["id"] not in taken
                 and base_url(offer["source_url"]) == obs_offer["source_url"] and offer.get("_merchant_key") == merchant_key]
         if len(same) == 1:
             return same[0], "page_and_merchant"
         moved = [offer for offer in existing if offer["id"] not in taken and offer.get("_merchant_key") == merchant_key
-                 and offer.get("end_date") == obs_offer["dates"]["end_date"] and base_url(offer["source_url"]) != obs_offer["source_url"]]
+                 and offer.get("end_date") == obs_offer["dates"]["end_date"] and base_url(offer["source_url"]) != obs_offer["source_url"]
+                 and same_deal(offer, obs_offer, merchant_key)]
         if len(moved) == 1:
             return moved[0], "moved_url"
     return None, "new"
@@ -189,6 +204,9 @@ def ingest(obs, root=None, now=None):
     archive_path = os.path.join(root, cc, "archive", "offers", f"{slug}.json")
     reg_path = os.path.join(root, "merchants", "registry.json")
     existing, archived = load_items(offers_path), load_items(archive_path)
+    # An archived (expired) offer that is back on the listing with the same page and key is the same
+    # offer, renewed. Match it so it keeps its published ID.
+    existing = existing + [dict(offer, _archived=True) for offer in archived]
     for offer in existing:
         offer["_merchant_key"] = name_key(offer.get("merchant_name") or "", mrules)
     registry = Registry(load_items(reg_path), mrules)
@@ -333,7 +351,7 @@ def ingest(obs, root=None, now=None):
     not_seen = []
     for offer in existing:
         offer.pop("_merchant_key", None)
-        if offer["id"] in taken:
+        if offer.pop("_archived", False) or offer["id"] in taken:
             continue
         age = (today - datetime.date.fromisoformat(offer["last_seen"])).days
         if run["listing_complete"] and offer["status"] in {"active", "evergreen"} and age >= mrules["withdraw_after_days"]:
@@ -341,7 +359,7 @@ def ingest(obs, root=None, now=None):
             offer["review_reason"] = f"not on the issuer listing since {offer['last_seen']}"
         not_seen.append(offer["id"])
         out.append(offer)
-    live, to_archive, dropped = [], list(archived), 0
+    live, to_archive, dropped = [], [offer for offer in archived if offer["id"] not in taken], 0
     for offer in out:
         place = placement(offer["status"], offer.get("end_date"), today, rules["archive_retention_days"])
         if place == "live":
@@ -359,7 +377,7 @@ def ingest(obs, root=None, now=None):
     write_collection(offers_path, header, live)
     if not network_id and json.dumps(cards, sort_keys=True) != cards_before:
         write_collection(cards_path, header, cards)
-    if to_archive:
+    if to_archive or archived:
         write_collection(archive_path, dict(header, archive=True), to_archive)
     # Registry counts need every live and archived offer in every country.
     all_offers = []

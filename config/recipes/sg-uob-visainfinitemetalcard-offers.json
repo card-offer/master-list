@@ -1,0 +1,31 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-uob-visainfinitemetalcard-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-uob"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://www.uob.com.sg/web-resources/json/prod/personal/visainfinitemetalcard.json"
+  ],
+  "list": {
+    "item": "visainfinitemetalcard",
+    "key": "dcr_path",
+    "fields": {
+      "heading": "heading",
+      "sub_category": "subCategory",
+      "publish_date": "publishDate",
+      "expiry_date": "expiryDate",
+      "description": "description",
+      "link": "button1.link",
+      "page_link": "button1.pageLink",
+      "dcr_path": "dcrPath"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "The UOB Visa Infinite Metal Card privileges listing on www.uob.com.sg loads category-page-filter.js, which reads this public JSON on the same host. Most tiles are card benefits; the dated merchant privileges have their terms in popups on the listing page (div.modal), whose content is in the plain HTML, so no detail step. Some tiles link to hosts that are not in official_domains; those hosts are not read."
+}

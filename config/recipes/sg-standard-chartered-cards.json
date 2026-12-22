@@ -1,0 +1,44 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-standard-chartered-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-standard-chartered"
+  },
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.sc.com/sg/credit-cards/"
+  ],
+  "list": {
+    "item": "li.splide__slide a.sc-card-tile__overlay-link[href*='/sg/credit-cards/'], a.sc-meganav-creditcard__section__left__cards__tile[href*='/sg/credit-cards/'][href$='card/']",
+    "key": "tile_title",
+    "fields": {
+      "tile_title": {
+        "selector": ":scope",
+        "output": "@title"
+      },
+      "menu_text": ":scope",
+      "url": {
+        "selector": ":scope",
+        "output": "@href"
+      }
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "fees": {
+        "selector": "td, p, li",
+        "all": true,
+        "regex": "(?i)(annual fee.*)",
+        "join": " "
+      }
+    },
+    "text_selector": "main, body"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "Plain mode reads sc.com/sg (20 Dec 2026). The listing carousel (li.sc-card-tile) shows Prudential Platinum, Platinum Visa / Mastercard, NUS Alumni Platinum, Smart, Rewards+, MANHATTAN Platinum/World Mastercard, Prudential Visa Signature, Business Platinum, MANHATTAN $500 and Spree, each tile twice (carousel clones). Beyond, Journey and Simply Cash are linked only from the credit card menu (div.sc-meganav-creditcard__section__left__cards__tiles). Visa Infinite and Priority Banking Visa Infinite have product pages (/sg/credit-cards/visa-infinite-card/, /sg/credit-cards/priority-visa-infinite-card/) that this listing does not link; add them by hand."
+}

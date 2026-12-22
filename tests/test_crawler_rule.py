@@ -6,8 +6,10 @@ import shutil
 import tempfile
 import unittest
 
-from pipeline.ingest import ingest
-from pipeline.lib.calendar import parse_instant
+from pipeline.ingest import ingest, match_existing
+from pipeline.lib.calendar import local_date, parse_instant
+from pipeline.lib.rules import load_rules
+from pipeline.lib.transform import placement
 from pipeline.lib.merchants import load_merchant_rules, name_key, name_problems
 from tests.test_model import ROOT
 from tools.check_observations import check, date_in, number_in
@@ -19,13 +21,18 @@ TERMS = "https://www.cimb.com.sg/content/dam/cimbsg/personal/document/promotions
 NOW = parse_instant("2026-11-13T18:00:00+08:00")
 
 
-def ingest_now(tree):
-    """The ingest clock for a test tree: NOW, or one hour after the newest checked_at in the tree.
-    A copy of the real data can hold records checked after NOW, and generated_at must not be earlier."""
+def ingest_now(tree, country="SG", slug="cimb"):
+    """The ingest clock for one collection: NOW, or one hour after its newest checked_at.
+
+    generated_at on the file this ingest rewrites must not be earlier than the records it keeps.
+    Another collection's later checked_at must not move this date, or offers that are still current
+    for this issuer are archived."""
     import datetime
-    import glob
     newest = NOW
-    for path in glob.glob(os.path.join(tree, "*", "cards", "*.json")) + glob.glob(os.path.join(tree, "*", "offers", "*.json")):
+    for kind in ("cards", "offers"):
+        path = os.path.join(tree, country.lower(), kind, f"{slug}.json")
+        if not os.path.exists(path):
+            continue
         with open(path, encoding="utf-8") as fh:
             for row in json.load(fh)["items"]:
                 if row.get("checked_at"):
@@ -152,6 +159,18 @@ class GateTests(unittest.TestCase):
         row["merchant"]["name_quote"] = "Fairmont Singapore 80 Bras Basah Road, Level 8 Singapore 189560"
         self.assertEqual(self.errors(row), [])
 
+    def test_place_in_a_bracket_is_refused_even_when_name_checked(self):
+        row = offer(title="Example Kopi (Johor Bahru)", merchant__name="Example Kopi (Johor Bahru)", merchant__outlet=None, merchant__name_checked=True,
+                    merchant__name_quote="Example Kopi (Johor Bahru)", source_key="tile-9", source_key_basis="page_anchor")
+        self.assert_error("ends with a place", row)
+
+    def test_duty_free_and_accepted_names_are_merchant_names(self):
+        rules = load_merchant_rules(ROOT)
+        for name in ("King Power Duty Free", "The Shilla Duty-Free", "All Time Fitness", "ENJOY TIME"):
+            self.assertEqual(name_problems(name, rules), [], name)
+        for name in ("Free gift", "All cards", "Enjoy 20% off"):
+            self.assertTrue(name_problems(name, rules), name)
+
     def test_card_family_name_matches_every_card_of_the_family(self):
         from pipeline.lib.merchants import match_cards
         rules = load_merchant_rules(ROOT)
@@ -197,8 +216,8 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.errors(fixed), [])
 
     def test_name_with_a_bracket_is_refused(self):
-        row = offer(title="Example Kopi", merchant__name="Example Kopi (Johor Bahru)", merchant__outlet=None,
-                    merchant__name_quote="Example Kopi (Johor Bahru)", source_key="tile-9", source_key_basis="page_anchor")
+        row = offer(title="Example Kopi", merchant__name="Example Kopi (Travel Perks)", merchant__outlet=None,
+                    merchant__name_quote="Example Kopi (Travel Perks)", source_key="tile-9", source_key_basis="page_anchor")
         self.assert_error("ends with a bracket", row)
         fixed = offer(title="Example Kopi", merchant__outlet="Johor Bahru", source_key="tile-9", source_key_basis="page_anchor",
                       merchant__name_quote="Example Kopi (Johor Bahru)")
@@ -398,7 +417,7 @@ class NetworkAndLanguageTests(unittest.TestCase):
     def test_network_ingest_makes_a_new_country_and_validates(self):
         with open(os.path.join(self.tree, "index.json"), encoding="utf-8") as fh:
             before_th_offers = json.load(fh)["countries"]["TH"]["offers"]
-        report = ingest(network_hand_in(network_offer()), root=self.tree, now=ingest_now(self.tree))
+        report = ingest(network_hand_in(network_offer()), root=self.tree, now=ingest_now(self.tree, "TH", "network-mastercard"))
         self.assertEqual((report["new"], report["provider"]), (1, "mastercard"))
         path = os.path.join(self.tree, "th", "offers", "network-mastercard.json")
         with open(path, encoding="utf-8") as fh:
@@ -422,7 +441,7 @@ class NetworkAndLanguageTests(unittest.TestCase):
         row = network_offer(eligibility__issuer_names=["CIMB Singapore", "Example Bank"], redeem__countries=["SG"],
                             min_spend=None)
         data = network_hand_in(row, country="SG")
-        report = ingest(data, root=self.tree, now=ingest_now(self.tree))
+        report = ingest(data, root=self.tree, now=ingest_now(self.tree, "SG", "network-mastercard"))
         with open(os.path.join(self.tree, "sg", "offers", "network-mastercard.json"), encoding="utf-8") as fh:
             new = json.load(fh)["items"][0]
         self.assertEqual(new["eligibility"]["issuer_ids"], ["sg-cimb"])
@@ -500,11 +519,17 @@ class IngestTests(unittest.TestCase):
 
     def test_ingest_keeps_ids_links_merchant_and_validates(self):
         before = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
-        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=ingest_now(self.tree))
+        clock = ingest_now(self.tree)
+        report = ingest(hand_in([offer(), bundle()]), root=self.tree, now=clock)
         after = {row["id"]: row for row in self.items("sg", "offers", "cimb.json")}
         self.assertEqual(report["exact"], 1)
         self.assertEqual(report["new"], 1)
-        self.assertTrue(set(before) <= set(after))
+        # The clock follows the newest checked_at in the tree, so offers that ended before that day go to the archive.
+        today, retention = local_date(clock, "Asia/Singapore"), load_rules()["archive_retention_days"]
+        ended = {key for key, row in before.items() if placement(row["status"], row.get("end_date"), today, retention) == "archive"}
+        self.assertEqual(set(before) - set(after), ended)
+        if ended:
+            self.assertTrue(ended <= {row["id"] for row in self.items("sg", "archive", "offers", "cimb.json")})
         kept = after["sg-cimb-6037fd74b9"]
         self.assertEqual(kept["title"], "A new title for the same page")
         self.assertEqual(kept["first_seen"], before["sg-cimb-6037fd74b9"]["first_seen"])
@@ -530,6 +555,42 @@ class IngestTests(unittest.TestCase):
         second = [row for row in self.items("sg", "offers", "cimb.json") if row["merchant_name"] == "Example Kopi"]
         self.assertEqual(report["page_and_merchant"], 1)
         self.assertEqual([row["id"] for row in second], [first["id"]])
+
+    def published(self, name="Example Kopi"):
+        return [row for row in self.items("sg", "offers", "cimb.json") if row["merchant_name"] == name]
+
+    def test_moved_url_needs_the_same_benefit(self):
+        ingest(hand_in([offer()]), root=self.tree, now=ingest_now(self.tree))
+        first = self.published()[0]
+        page = first["source_url"].split("#")[0] + "/moved"
+        for value, how in ((8, "new"), (15, "moved_url")):
+            row = offer(source_url=page, source_key="tile-44", source_key_basis="page_anchor", benefit__value=value,
+                        benefit__value_text=f"{value}% off", benefit__quote=f"{value}% off total bill")
+            old, found = match_existing(row, "example kopi", [dict(first, _merchant_key="example kopi")], set())
+            self.assertEqual(found, how)
+
+    def test_renewed_offer_keeps_its_id_and_leaves_the_archive(self):
+        ingest(hand_in([offer()]), root=self.tree, now=ingest_now(self.tree))
+        live = os.path.join(self.tree, "sg", "offers", "cimb.json")
+        with open(live, encoding="utf-8") as fh:
+            data = json.load(fh)
+        first = self.published()[0]
+        ended = dict(first, status="expired", end_date="2026-10-31")
+        data["items"] = [row for row in data["items"] if row["id"] != first["id"]]
+        data["count"] = len(data["items"])
+        with open(live, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        archive = os.path.join(self.tree, "sg", "archive", "offers", "cimb.json")
+        os.makedirs(os.path.dirname(archive), exist_ok=True)
+        with open(archive, "w", encoding="utf-8") as fh:
+            json.dump({"archive": True, "count": 1, "country": "SG", "issuer_id": "sg-cimb", "schema_version": "0.3.0",
+                       "generated_at": data["generated_at"], "items": [ended]}, fh)
+        report = ingest(hand_in([offer()]), root=self.tree, now=ingest_now(self.tree))
+        self.assertEqual(report["exact"], 1)
+        self.assertEqual([row["id"] for row in self.published()], [first["id"]])
+        self.assertNotIn(first["id"], {row["id"] for row in self.items("sg", "archive", "offers", "cimb.json")})
+        errors, _warnings, _stats = validate(self.tree)
+        self.assertEqual(errors, [])
 
     def test_ingest_adds_a_card_and_an_offer_can_name_it(self):
         data = hand_in([offer(eligibility__card_names=["CIMB Example Travel Card"], eligibility__quote="Valid for CIMB Example Travel Card.")])

@@ -1,0 +1,27 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-hsbc-offers",
+  "owner": {"type": "issuer", "id": "my-hsbc"},
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": ["https://sp.hsbc.com.my/sp/api/v1/offers?page=1"],
+  "pagination": {"url_template": "https://sp.hsbc.com.my/sp/api/v1/offers?page={n}", "start": 1, "max_pages": 60},
+  "list": {
+    "item": "data",
+    "key": "id",
+    "fields": {
+      "id": "id",
+      "brand": "brand",
+      "name": "name",
+      "start_date": "start_date",
+      "end_date": "end_date",
+      "tags": "tags",
+      "body": "body",
+      "terms": "terms"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "HSBC Malaysia SmartPrivileges. The listing page https://sp.hsbc.com.my/category/all is a SvelteKit page: its HTML holds only the first 15 tiles, and the tiles come from the public JSON endpoint https://sp.hsbc.com.my/sp/api/v1/offers?page=N that the page itself loads (embedded as script[data-url='/sp/api/v1/offers?page=1']). The 13 Nov 2026 run asked /api/v1/offers without the /sp prefix and got HTTP 404. Each page gives 15 items in data, with next_page, total_page and total_result. The url_template keeps asking for the next page until a page returns no items, so max_pages is set above total_page. Each item holds the full offer: brand (merchant), name (benefit), body and terms (HTML), start_date and end_date (UTC; the end is 15:59:59.999Z, which is 23:59:59 KL on that date), and tags. The offer page is https://sp.hsbc.com.my/offers/<id>/<slug> and the hand-in source_key is the numeric id with single_offer_page. On 20 Dec 2026 page 1 said total_page 40 and total_result 590. The offers hub https://www.hsbc.com.my/offers/ (recipe my-hsbc-hub-offers) carries the issuer campaigns."
+}

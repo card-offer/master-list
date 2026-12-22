@@ -133,6 +133,8 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.cimb.com.sg/en/personal/promotions/latest-promotions.html",
+    "https://www.cimb.com.sg/en/personal/promotions/latest-promotions/_jcr_content/root/responsivegrid/promo_listing.list",
     "https://www.cimb.com.sg/en/personal/promotions.html"
    ],
    "status": "untested",
@@ -160,7 +162,9 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://deals.cimb.com/sg"
+   ],
    "status": "untested",
    "full_crawl_order": 1,
    "suggested_by": null,
@@ -200,6 +204,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
+    "https://www.gxs.com.sg/creditcard",
     "https://www.gxs.com.sg/flexicard"
    ],
    "status": "untested",
@@ -214,7 +219,12 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.gxs.com.sg/promotions",
+    "https://www.gxs.com.sg/flexicard",
+    "https://www.gxs.com.sg/creditcard",
+    "https://www.gxs.com.sg/flexicard-jb-weekend"
+   ],
    "status": "untested",
    "full_crawl_order": 2,
    "suggested_by": null,
@@ -268,7 +278,10 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.maribank.sg/promo",
+    "https://www.maribank.sg/product/mari-credit-card"
+   ],
    "status": "untested",
    "full_crawl_order": 3,
    "suggested_by": null,
@@ -296,7 +309,12 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://trustbank.sg/freedom-credit-card/stockback/",
+    "https://trustbank.sg/freedom-credit-card/",
+    "https://trustbank.sg/partner-offers/",
+    "https://trustbank.sg/partner-offers/deals/"
+   ],
    "status": "untested",
    "full_crawl_order": 4,
    "suggested_by": null,
@@ -359,7 +377,11 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.bankofchina.com/sg/bcservice/bc4/",
+    "https://www.bankofchina.com/sg/bcservice/bc3/",
+    "https://www.bankofchina.com/sg/bocinfo/bi2/"
+   ],
    "status": "untested",
    "full_crawl_order": 6,
    "suggested_by": null,
@@ -477,6 +499,12 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.hsbc.com.sg/card-promotions/",
+    "https://www.hsbc.com.sg/card-promotions/dining/",
+    "https://www.hsbc.com.sg/card-promotions/travel-leisure/",
+    "https://www.hsbc.com.sg/card-promotions/lifestyle-shopping/",
+    "https://www.hsbc.com.sg/card-promotions/daily-spend/",
+    "https://www.hsbc.com.sg/card-promotions/dempsey/",
     "https://www.hsbc.com.sg/promotions/credit-cards/"
    ],
    "status": "untested",
@@ -532,7 +560,10 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://dcscc.com/merchant-deals",
+    "https://dcscc.com/campaigns"
+   ],
    "status": "untested",
    "full_crawl_order": 10,
    "suggested_by": null,
@@ -588,8 +619,21 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.uob.com.sg/personal/promotions/index.page",
-    "https://www.uob.com.sg/personal/promotions/cards/jbdeals/index.page"
+    "https://www.uob.com.sg/personal/promotions/cards/deals/index.page",
+    "https://www.uob.com.sg/personal/promotions/cards/jbdeals/index.page",
+    "https://www.uob.com.sg/personal/cards/rewards/ladys-card/featured-promotions.page",
+    "https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page",
+    "https://www.uob.com.sg/personal/cards/cashback/absolute-cashback-card.page",
+    "https://www.uob.com.sg/personal/cards/cashback/evol-card/index.page",
+    "https://www.uob.com.sg/personal/cards/cashback/unionpay-card.page",
+    "https://www.uob.com.sg/personal/cards/travel/krisflyer-card.page",
+    "https://www.uob.com.sg/personal/cards/travel/prvi-miles-card.page",
+    "https://www.uob.com.sg/personal/cards/privilege/visa-infinite-metal-card.page",
+    "https://www.uob.com.sg/personal/cards/privilege/ladys-solitaire-metal-card.page",
+    "https://www.uob.com.sg/personal/cards/cashback/one-card.page",
+    "https://www.uob.com.sg/personal/cards/cashback/lazada-uob-card.page",
+    "https://www.uob.com.sg/personal/cards/cashback/singtel-card.page",
+    "https://www.uob.com.sg/personal/promotions/index.page"
    ],
    "status": "untested",
    "full_crawl_order": 11,
@@ -644,7 +688,9 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.posb.com.sg/personal/cards/offers/default.page"
+   ],
    "status": "untested",
    "full_crawl_order": 12,
    "suggested_by": null,
@@ -674,6 +720,20 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.dbs.com.sg/personal/cards/offers/default.page",
+    "https://www.dbs.com.sg/personal/cards/offers/1-for-1",
+    "https://www.dbs.com.sg/personal/cards/offers/buy-now-pay-later",
+    "https://www.dbs.com.sg/personal/cards/offers/travel",
+    "https://www.dbs.com.sg/personal/cards/offers/shop",
+    "https://www.dbs.com.sg/personal/cards/offers/dine",
+    "https://www.dbs.com.sg/personal/cards/offers/daily-essentials",
+    "https://www.dbs.com.sg/personal/cards/offers/overseas-deals",
+    "https://www.dbs.com.sg/personal/cards/offers/play",
+    "https://www.dbs.com.sg/personal/cards/offers/online-deals",
+    "https://www.dbs.com.sg/personal/cards/offers/service",
+    "https://www.dbs.com.sg/personal/cards/offers/home-and-living",
+    "https://www.dbs.com.sg/personal/cards/offers/jb-malaysia-deals",
+    "https://www.dbs.com.sg/personal/cards/offers/festive",
     "https://www.dbs.com.sg/personal/cards/promotions/default.page"
    ],
    "status": "untested",
@@ -784,7 +844,11 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.sc.com/sg/promotions/"
+    "https://www.sc.com/sg/promotions/",
+    "https://www.sc.com/sg/promotions/the-good-life-privileges/",
+    "https://www.sc.com/sg/data/tgl/offers.json",
+    "https://www.sc.com/sg/promotions/caltex/",
+    "https://www.sc.com/sg/shopandearn/"
    ],
    "status": "untested",
    "full_crawl_order": 15,
@@ -815,6 +879,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.ocbc.com/personal-banking/cards/card-promotion",
     "https://www.ocbc.com/personal-banking/cards/card-promotion.page"
    ],
    "status": "untested",
@@ -933,7 +998,11 @@
    "country": "MY",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.ocbc.com.my/personal-banking/promotion",
+    "https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/data/promotions-v1.json",
+    "https://www.ocbc.com.my/iwov-resources/my/ocbc/personal/data/promotions-v1-extra.json"
+   ],
    "status": "untested",
    "full_crawl_order": 20,
    "suggested_by": null,
@@ -1175,6 +1244,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.pbebank.com/en/promotions/latest-promotions/",
     "https://www.pbebank.com/en/promotions/credit-cards-promotions/",
     "https://www.pbebank.com/en/promotions/credit-debit-cards-promotions/",
     "https://www.pbebank.com/en/promotions/"
@@ -1803,6 +1873,13 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
+    "https://www.hkbea.com/html/en/bea-credit-card-choose-your-card.html",
+    "https://www.hkbea.com/html/en/bea-goal-credit-card.html",
+    "https://www.hkbea.com/html/en/bea-credit-card-platinum-card.html",
+    "https://www.hkbea.com/html/en/bea-i-titanium-card.html",
+    "https://www.hkbea.com/html/en/visa-signature.html",
+    "https://www.hkbea.com/html/en/bea-unionpay-dual-currency-platinum-card.html",
+    "https://www.hkbea.com/html/en/bea-credit-card-world-elite.html",
     "https://www.hkbea.com/html/en/bea-credit-card-world-mc.html",
     "https://www.hkbea.com/html/en/bea-credit-card-world-mastercard.html",
     "https://www.hkbea.com/html/en/bea-unionpay-dual-currency-diamond-card.html",
@@ -1827,7 +1904,10 @@
    "entry_urls": [
     "https://www.hkbea.com/html/en/bea-credit-card-hot-promotions.html",
     "https://www.hkbea.com/html/en/bea-credit-card-dining-offer-yro.html",
-    "https://www.hkbea.com/html/en/bea-credit-card-shopping-offer-yro.html"
+    "https://www.hkbea.com/html/en/bea-credit-card-shopping-offer-yro.html",
+    "https://www.hkbea.com/html/en/suppcard.html",
+    "https://www.hkbea.com/html/en/bea-credit-card-welcome-offer-bea-dual-card.html",
+    "https://www.hkbea.com/html/en/bea-credit-card-pay-my-way-auto-instalment.html"
    ],
    "status": "untested",
    "full_crawl_order": 44,
@@ -1842,8 +1922,14 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.citibank.com.hk/",
-    "https://www.citibank.com.hk/english/credit-cards/"
+    "https://www.citibank.com.hk/en/credit-cards/index.html",
+    "https://www.citibank.com.hk/en/credit-cards/premiermiles-card/index.html",
+    "https://www.citibank.com.hk/en/credit-cards/cashback-card/index.html",
+    "https://www.citibank.com.hk/english/credit-cards/rewards-card/index.html",
+    "https://www.citibank.com.hk/english/credit-cards/hktvmall-card/",
+    "https://www.citibank.com.hk/english/credit-cards/citi-the-club-card/",
+    "https://www.citibank.com.hk/english/credit-cards/clear",
+    "https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf"
    ],
    "status": "untested",
    "full_crawl_order": 45,
@@ -1857,7 +1943,21 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.citibank.com.hk/english/credit-cards/promotions/latest-promotions/",
+    "https://www.citibank.com.hk/english/credit-cards/welcome-offers/tnc/",
+    "https://www.citibank.com.hk/english/credit-cards/promotions/student-cards/",
+    "https://www.citibank.com.hk/global_docs/english/credit-cards/mgm/promotion-mgm-referrer.html",
+    "https://www.citibank.com.hk/english/credit-cards/megadraw/index.html",
+    "https://www.citibank.com.hk/english/credit-cards/promotions/priority-booking/",
+    "https://www.citibank.com.hk/english/credit-cards/promotions/shopping/smartone/",
+    "https://www.citibank.com.hk/english/credit-cards/tnc/index.html",
+    "https://www.citibank.com.hk/english/credit-cards/pdf/promotions/citi-plus-one-sell-card/tnc.pdf",
+    "https://www.citibank.com.hk/english/credit-cards/citi-the-club-card/",
+    "https://www.citibank.com.hk/english/credit-cards/rewards-card/index.html",
+    "https://www.citibank.com.hk/en/credit-cards/premiermiles-card/index.html",
+    "https://www.citibank.com.hk/en/credit-cards/cashback-card/index.html"
+   ],
    "status": "untested",
    "full_crawl_order": 45,
    "suggested_by": null,
@@ -1870,7 +1970,11 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "cards",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www1.citibank.com.hk/english/credit-cards/prestige-card",
+    "https://www1.citibank.com.hk/english/credit-cards/octopus-cards",
+    "https://www1.citibank.com.hk/english/credit-cards/citi-plus-card"
+   ],
    "status": "untested",
    "full_crawl_order": 45,
    "suggested_by": null,
@@ -1883,7 +1987,10 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www1.citibank.com.hk/english/credit-cards/promotions/cashrebate",
+    "https://www1.citibank.com.hk/english/credit-cards/octopus-cards"
+   ],
    "status": "untested",
    "full_crawl_order": 45,
    "suggested_by": null,
@@ -1897,7 +2004,8 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.cncbinternational.com/home/en/index.jsp"
+    "https://www.cncbinternational.com/home/en/index.jsp",
+    "https://www.cncbinternational.com/personal/credit-cards/en/index.jsp"
    ],
    "status": "untested",
    "full_crawl_order": 46,
@@ -1911,7 +2019,9 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.cncbinternational.com/personal/promotions/en/index.jsp"
+   ],
    "status": "untested",
    "full_crawl_order": 46,
    "suggested_by": null,
@@ -1925,7 +2035,11 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.sc.com/hk/credit-cards/"
+    "https://www.sc.com/hk/credit-cards/",
+    "https://www.sc.com/hk/credit-cards/compare/",
+    "https://www.sc.com/hk/credit-cards/compare/_jcr_content/root/container-top/container-top/container/container_03b9da99-ded5-41da-bc8e-659a9944f53a/offer_listing_produc.products.json",
+    "https://www.sc.com/hk/credit-cards/credit-card-all-benefits/",
+    "https://www.sc.com/hk/sitemap/"
    ],
    "status": "untested",
    "full_crawl_order": 47,
@@ -1939,7 +2053,11 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.sc.com/hk/credit-cards/offers/",
+    "https://www.sc.com/hk/promotions/the-good-life-year-round-offers/",
+    "https://www.sc.com/hk/data/tgl/offers.json"
+   ],
    "status": "untested",
    "full_crawl_order": 47,
    "suggested_by": null,
@@ -1953,7 +2071,10 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.hangseng.com/en-hk/personal/cards/overview/"
+    "https://www.hangseng.com/en-hk/personal/cards/overview/",
+    "https://www.hangseng.com/en-hk/personal/cards/products/platinum-card/",
+    "https://www.hangseng.com/en-hk/personal/cards/products/university-affinity/",
+    "https://www.hangseng.com/en-hk/personal/cards/card-directory/"
    ],
    "status": "untested",
    "full_crawl_order": 48,
@@ -1967,7 +2088,11 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.hangseng.com/en-hk/personal/cards/fun-dollars-merchant-list/",
+    "https://www.hangseng.com/en-hk/personal/cards/spending-privileges/offers-of-the-month-all/month-creditcard/",
+    "https://www.hangseng.com/en-hk/personal/cards/spending-privileges/year-round-offers/"
+   ],
    "status": "untested",
    "full_crawl_order": 48,
    "suggested_by": null,
@@ -2007,7 +2132,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.dbs.com.hk/personal/credit-cards/default.page"
+    "https://www.dbs.com.hk/personal/credit-cards/credit-cards/default.page"
    ],
    "status": "untested",
    "full_crawl_order": 49,
@@ -2021,7 +2146,10 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.dbs.com.hk/personal/credit-cards/promotions/default.page",
+    "https://www.dbs.com.hk/personal/YRO/YROOfferList.xml"
+   ],
    "status": "untested",
    "full_crawl_order": 49,
    "suggested_by": null,
@@ -2049,7 +2177,9 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.hsbc.com.hk/offers/"
+   ],
    "status": "untested",
    "full_crawl_order": 50,
    "suggested_by": null,
@@ -2075,7 +2205,11 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.redhotoffers.hsbc.com.hk/en/offer/",
+    "https://www.redhotoffers.hsbc.com.hk/api/offer-listing?offerCategory=latest-offers&page=1",
+    "https://www.redhotoffers.hsbc.com.hk/api/filterResult?page=1&countPerPage=100"
+   ],
    "status": "untested",
    "full_crawl_order": 50,
    "suggested_by": null,
@@ -2104,7 +2238,18 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.bochk.com/en/creditcard/promotions/offers.html",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/?category=dining",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/shopping/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/beauty/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/lifestyle/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/online/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/pet/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/?category=dining",
+    "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/hotel/",
+    "https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/shopping/"
+   ],
    "status": "untested",
    "full_crawl_order": 51,
    "suggested_by": null,
@@ -2234,7 +2379,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.gsb.or.th/personal/card/"
+    "https://www.gsb.or.th/personal/credit-cash/"
    ],
    "status": "untested",
    "full_crawl_order": 55,
@@ -2249,7 +2394,17 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.gsb.or.th/promotion/all-promotions/"
+    "https://www.gsb.or.th/promotion/shopping/",
+    "https://www.gsb.or.th/promotion/restaurant/",
+    "https://www.gsb.or.th/promotion/travel/",
+    "https://www.gsb.or.th/promotion/health/",
+    "https://www.gsb.or.th/promotion/home-decor/",
+    "https://www.gsb.or.th/promotion/automotive/",
+    "https://www.gsb.or.th/promotion/lifestyle/",
+    "https://www.gsb.or.th/promotion/reward-point/",
+    "https://www.gsb.or.th/promotion/installments0per/",
+    "https://www.gsb.or.th/promotion/etc/",
+    "https://www.gsb.or.th/promotion/rgtc/"
    ],
    "status": "untested",
    "full_crawl_order": 55,
@@ -2264,8 +2419,8 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.americanexpress.com/th/th/compare-credit-cards/",
-    "https://www.americanexpress.com/th-th/credit-cards/compare-credit-cards/"
+    "https://www.americanexpress.com/en-th/credit-cards/compare-credit-cards/index.html",
+    "https://www.americanexpress.com/th/en/compare-credit-cards/"
    ],
    "status": "untested",
    "full_crawl_order": 56,
@@ -2280,7 +2435,13 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.americanexpress.com/th-th/benefits/promotions/dining.html"
+    "https://www.americanexpress.com/en-th/benefits/promotions/dining.html",
+    "https://www.americanexpress.com/en-th/benefits/promotions/travel.html",
+    "https://www.americanexpress.com/en-th/benefits/promotions/lifestyle.html",
+    "https://www.americanexpress.com/en-th/benefits/promotions/explore-asia.html",
+    "https://www.americanexpress.com/th/en/campaigns/platinum-card/bonus-rewards.html",
+    "https://www.americanexpress.com/th/en/campaigns/thai-platinum-credit-card/bonus-rewards.html",
+    "https://www.americanexpress.com/th/en/benefits/platinum-card/"
    ],
    "status": "untested",
    "full_crawl_order": 56,
@@ -2294,7 +2455,9 @@
    "country": "TH",
    "type": "issuer",
    "purpose": "cards",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.ttbbank.com/en/personal/credit-cards"
+   ],
    "status": "untested",
    "full_crawl_order": 57,
    "suggested_by": null,
@@ -2308,7 +2471,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.ttbbank.com/th/promotion/credit-card"
+    "https://www.ttbbank.com/en/personal/credit-cards/card-type/ttb-disney-credit-cards"
    ],
    "status": "untested",
    "full_crawl_order": 57,
@@ -2353,7 +2516,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.aeon.co.th/aeon/cards/"
+    "https://www.aeon.co.th/aeon/cards/?language_id=1"
    ],
    "status": "untested",
    "full_crawl_order": 59,
@@ -2368,7 +2531,8 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.aeon.co.th/aeon/promotions/"
+    "https://www.aeon.co.th/aeon/promotions/?language_id=1",
+    "https://www.aeon.co.th/aeon/promotions/credit-card?language_id=1"
    ],
    "status": "untested",
    "full_crawl_order": 59,
@@ -2383,7 +2547,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.ktc.co.th/credit-card"
+    "https://www.ktc.co.th/en/credit-card"
    ],
    "status": "untested",
    "full_crawl_order": 60,
@@ -2398,7 +2562,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.ktc.co.th/promotion"
+    "https://www.ktc.co.th/en/promotion"
    ],
    "status": "untested",
    "full_crawl_order": 60,
@@ -2413,7 +2577,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.krungsricard.com/th/product"
+    "https://www.krungsricard.com/en/product"
    ],
    "status": "untested",
    "full_crawl_order": 61,
@@ -2428,7 +2592,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.krungsricard.com/th/promotion"
+    "https://www.krungsricard.com/en/promotion"
    ],
    "status": "untested",
    "full_crawl_order": 61,
@@ -2443,8 +2607,9 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.uob.co.th/personal/credit-cards.page",
-    "https://www.uob.co.th/personal/credit-cards/compare.page"
+    "https://www.uob.co.th/personal-en/credit-cards.page",
+    "https://www.uob.co.th/personal-en/credit-cards/compare.page",
+    "https://www.uob.co.th/personal-en/credit-cards/cash-back/uob-tmrw-credit-card.page"
    ],
    "status": "untested",
    "full_crawl_order": 62,
@@ -2458,7 +2623,10 @@
    "country": "TH",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.uob.co.th/personal-en/credit-cards/promotions.page",
+    "https://www.uob.co.th/personal-en/credit-cards/welcome-offers.page"
+   ],
    "status": "untested",
    "full_crawl_order": 62,
    "suggested_by": null,
@@ -2472,7 +2640,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.bankmayapada.com/id/produk/pinjaman/mycreditcard"
+    "https://www.bankmayapada.com/en/product/loan/mycreditcard"
    ],
    "status": "untested",
    "full_crawl_order": 63,
@@ -2486,7 +2654,10 @@
    "country": "ID",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.bankmayapada.com/en/product/loan/mycreditcard",
+    "https://www.bankmayapada.com/en/our-program/"
+   ],
    "status": "untested",
    "full_crawl_order": 63,
    "suggested_by": null,
@@ -2499,7 +2670,9 @@
    "country": "ID",
    "type": "issuer",
    "purpose": "cards",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.icbc.co.id/en/column/1438058791093813429.html"
+   ],
    "status": "untested",
    "full_crawl_order": 64,
    "suggested_by": null,
@@ -2512,7 +2685,9 @@
    "country": "ID",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.icbc.co.id/en/column/893542908433969153.html"
+   ],
    "status": "untested",
    "full_crawl_order": 64,
    "suggested_by": null,
@@ -2552,7 +2727,12 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.hsbc.co.id/en-id/credit-cards/"
+    "https://www.hsbc.co.id/en-id/credit-cards/",
+    "https://www.hsbc.co.id/en-id/credit-cards/products/live-plus/",
+    "https://www.hsbc.co.id/en-id/credit-cards/products/premier-mastercard/",
+    "https://www.hsbc.co.id/en-id/credit-cards/products/visa-signature/",
+    "https://www.hsbc.co.id/en-id/credit-cards/products/visa-platinum/",
+    "https://www.hsbc.co.id/en-id/credit-cards/rates-and-fees/"
    ],
    "status": "untested",
    "full_crawl_order": 65,
@@ -2567,7 +2747,8 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.hsbc.co.id/en-id/credit-cards/offers/"
+    "https://www.hsbc.co.id/en-id/credit-cards/offers/",
+    "https://www.hsbc.co.id/en-id/credit-cards/rewards/"
    ],
    "status": "untested",
    "full_crawl_order": 65,
@@ -2673,7 +2854,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.danamon.co.id/Personal/KartuTransaksi/Kartu-Kredit"
+    "https://www.danamon.co.id/en/Personal/KartuTransaksi/Kartu-Kredit"
    ],
    "status": "untested",
    "full_crawl_order": 69,
@@ -2688,7 +2869,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.danamon.co.id/promo"
+    "https://www.danamon.co.id/en/promo"
    ],
    "status": "untested",
    "full_crawl_order": 69,
@@ -2746,7 +2927,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://bankmandiri.co.id/promo-mandiri"
+    "https://www.bankmandiri.co.id/en/promo-mandiri"
    ],
    "status": "untested",
    "full_crawl_order": 71,
@@ -2858,7 +3039,10 @@
    "country": "PH",
    "type": "issuer",
    "purpose": "cards",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.aub.com.ph/",
+    "https://www.aub.com.ph/creditcards/"
+   ],
    "status": "untested",
    "full_crawl_order": 73,
    "suggested_by": null,
@@ -2871,7 +3055,9 @@
    "country": "PH",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.aub.com.ph/announce"
+   ],
    "status": "untested",
    "full_crawl_order": 73,
    "suggested_by": null,
@@ -2910,7 +3096,9 @@
    "country": "PH",
    "type": "issuer",
    "purpose": "cards",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.rcbc.com/"
+   ],
    "status": "untested",
    "full_crawl_order": 74,
    "suggested_by": null,
@@ -2924,7 +3112,8 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.rcbc.com/promos"
+    "https://www.rcbc.com/promos",
+    "https://www.rcbc.com/mastercard-debit-deals"
    ],
    "status": "untested",
    "full_crawl_order": 74,
@@ -2998,7 +3187,13 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.hsbc.com.ph/credit-cards/products/"
+    "https://www.hsbc.com.ph/credit-cards/products/",
+    "https://www.hsbc.com.ph/credit-cards/compare/",
+    "https://www.hsbc.com.ph/credit-cards/products/other-cards/",
+    "https://www.hsbc.com.ph/credit-cards/products/liveplus/",
+    "https://www.hsbc.com.ph/credit-cards/products/red-mastercard/",
+    "https://www.hsbc.com.ph/credit-cards/products/premier-travel/",
+    "https://www.hsbc.com.ph/credit-cards/products/premier/"
    ],
    "status": "untested",
    "full_crawl_order": 76,
@@ -3013,7 +3208,14 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
-    "https://www.hsbc.com.ph/credit-cards/offers/latest/"
+    "https://www.hsbc.com.ph/credit-cards/offers/latest/",
+    "https://www.hsbc.com.ph/credit-cards/offers/",
+    "https://www.hsbc.com.ph/credit-cards/offers/premier/",
+    "https://www.hsbc.com.ph/credit-cards/offers/red-hot-deals/",
+    "https://www.hsbc.com.ph/credit-cards/offers/visa/",
+    "https://www.hsbc.com.ph/credit-cards/offers/rewards-redemption/",
+    "https://www.hsbc.com.ph/credit-cards/features/caltex-rebate/",
+    "https://www.hsbc.com.ph/premier/rewards-and-offers/"
    ],
    "status": "untested",
    "full_crawl_order": 76,
@@ -3222,7 +3424,10 @@
    "country": "MY",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.icbcmy.com/en/column/1438058489762431140.html",
+    "https://www.icbcmy.com/en/column/1438058492186738902.html"
+   ],
    "status": "untested",
    "full_crawl_order": "after-34",
    "suggested_by": null,

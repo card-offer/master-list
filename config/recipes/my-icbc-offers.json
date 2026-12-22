@@ -1,0 +1,47 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-icbc-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "my-icbc"
+  },
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.icbcmy.com/en/column/1438058489762431140.html",
+    "https://www.icbcmy.com/en/column/1438058492186738902.html"
+  ],
+  "list": {
+    "item": "html",
+    "key": "heading",
+    "fields": {
+      "list_name": "meta[name='ICBCChannel']@content",
+      "heading": "td.text_white strong",
+      "postings": {
+        "selector": "table[style*='border-collapse'] tr:not(.tableloading)",
+        "output": "text",
+        "all": true,
+        "join": " | "
+      },
+      "posting_links": {
+        "selector": "table[style*='border-collapse'] tr:not(.tableloading) a",
+        "output": "@href",
+        "all": true,
+        "join": " | "
+      },
+      "loading_placeholder": {
+        "selector": "tr.tableloading",
+        "output": "text"
+      },
+      "list_service": {
+        "selector": "table[style*='border-collapse'] ~ script, script",
+        "output": "text",
+        "all": true,
+        "regex": "(window\\.appConfig\\.papi\\.origin \\+ \"[^\"]+\")"
+      }
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "ICBC Malaysia has no promotions page. Card offers, if any, are postings on the News list (About Us > ICBC News) and the Notice list (Customer Service > Notice). One item is one list page. On both pages the posting table (the only table with an inline border-collapse style; its id is generated and changes between deployments, for example b47f88c7cb327afc454307a28b5f4998 on 20 Nov 2026 and a4d765de216246bb73dad6f6a433042e on 20 Dec 2026) is empty in the server HTML apart from tr.tableloading, and the page script fills it from window.appConfig.papi.origin + /cmspage/columns/webpart/webservice/channelSummaryList, which is papi.icbc.com.cn and not in official_domains. The postings and posting_links fields read the rows of that table from the official HTML only; on 20 Dec 2026 both are empty and the table still shows the loading placeholder. diff then shows if postings ever appear in the official HTML. Do not point the recipe at papi.icbc.com.cn. The Credit Card page lists the two products and their features, no merchant offer."
+}

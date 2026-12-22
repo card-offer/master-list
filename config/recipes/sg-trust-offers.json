@@ -1,0 +1,43 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-trust-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-trust"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://trustbank.sg/credit-card/",
+    "https://trustbank.sg/freedom-credit-card/",
+    "https://trustbank.sg/freedom-credit-card/stockback/",
+    "https://trustbank.sg/freedom-credit-card/cashback/",
+    "https://trustbank.sg/freedom-credit-card/miles/",
+    "https://trustbank.sg/link-credit-card/",
+    "https://trustbank.sg/partner-offers/",
+    "https://trustbank.sg/partner-offers/deals/"
+  ],
+  "list": {
+    "item": "html",
+    "key": "title",
+    "fields": {
+      "title": "title",
+      "url": {
+        "selector": "link[rel='canonical']",
+        "output": "@href"
+      },
+      "dated": {
+        "selector": ":scope",
+        "all": true,
+        "regex": "(?i)([^.]{0,160}(?:until|till|valid (?:till|until|from)|promo is until)[^.]{0,120}\\d{4}[^*]{0,40})"
+      },
+      "partner_state": {
+        "selector": ":scope",
+        "regex": "(Loading Coupons\\.\\.\\.|Loading Partner Merchants\\.\\.\\.)"
+      }
+    }
+  },
+  "listing_kind": "issuer_promotion_page",
+  "note": "Trust Bank has no offer listing in its HTML. The two published card offers are on the card pages: the 3% Stockback promo (/freedom-credit-card/stockback/, also on /credit-card/ and /freedom-credit-card/) and the sign-up gift until 31 Jan 2027 (/freedom-credit-card/, repeated on the other card pages). One item is one page (item html, key the page title), so diff shows which card page changed. The partner coupons and stamp cards on /partner-offers/ and /partner-offers/deals/ are loaded by script from graphql.contentful.com (see the _app chunk), and the coupon logos are Contentful assets; that host is not in official_domains. Those two pages stay in the recipe so diff shows when their state changes, but their tiles are not in the HTML (plain HTML says 'Loading Coupons...'), so they give one item each with no offer. The Link credit card page gives /credit-card/ as its canonical URL, so the key is the page title, which is different on each of the 8 pages."
+}

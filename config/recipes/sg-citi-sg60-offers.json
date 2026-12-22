@@ -1,0 +1,29 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-citi-sg60-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-citi"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.citibank.com.sg/static/all-promo/promotions-sg60"
+  ],
+  "list": {
+    "item": "div.swiper-slide.rounded-2xl.shadow-md:not(.bg-white)",
+    "key": "merchant",
+    "fields": {
+      "merchant": "h5.cmp-title__text",
+      "text": {
+        "selector": ".cmp-text",
+        "all": true,
+        "join": " | "
+      },
+      "tile": ":scope"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "The SG60 page lists merchant deals as swiper slides (div.swiper-slide.rounded-2xl.shadow-md) under Dining Offers, Shopping Offers and Travel Offers. The merchant is the h5 heading. Wealth offers on the same page (Citigold welcome rewards, referral, insurance, brokerage) are not card offers. Each deal is on the listing itself, so there is no detail step."
+}

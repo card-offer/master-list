@@ -1,0 +1,42 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-posb-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-posb"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "browser",
+  "start_urls": [
+    "https://www.posb.com.sg/personal/cards/offers/default.page"
+  ],
+  "settle_ms": 8000,
+  "actions": {
+    "expand_selector": "a:text-is('Load More')",
+    "max_clicks": 100
+  },
+  "list": {
+    "item": "div[data-key]",
+    "key": "url",
+    "fields": {
+      "merchant": "h3",
+      "url": "h3 a@href",
+      "benefit": "h3 + div",
+      "valid_till": {
+        "selector": "span",
+        "regex": "(Valid till .+)$"
+      }
+    }
+  },
+  "detail": {
+    "fields": {
+      "title": "title",
+      "heading": "h1"
+    },
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "POSB Lifestyle Privileges listing. The plain HTML holds no tiles: the tiles load in the browser from the same-origin search endpoint https://www.posb.com.sg/sggenericcontent/v1/contentapi/flpstore_main_www_regional_mmcontent_mmpromodetail/search, which the page calls with POST, so a recipe cannot start from it (GET on 20 Dec 2026 returned HTTP 405). Browser mode cannot render the tiles either: the page scripts are served under /posb/_next/, and robots.txt of www.posb.com.sg disallows /posb/ (140 script requests not fetched, robots_disallow, 20 Dec 2026). The run of 20 Dec 2026 gave 0 items, so the listing is unread. The selectors stay for the day the scripts can be loaded: each tile is div[data-key] with the merchant in h3, the benefit in h3 + div and 'Valid till dd/mm/yyyy' in a span. The key is the offer page URL."
+}

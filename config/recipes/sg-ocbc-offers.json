@@ -1,0 +1,32 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-ocbc-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-ocbc"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/data/promotions-v1.json"
+  ],
+  "list": {
+    "item": "visiblePromo",
+    "key": "id",
+    "fields": {
+      "id": "id",
+      "merchant": "title",
+      "benefit": "link",
+      "category": "main_cat",
+      "start": "date.start",
+      "end": "date.end",
+      "modified": "date.modified",
+      "popup_text": "popup.FreeText",
+      "terms": "popup.terms"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "OCBC Singapore card promotions. The listing https://www.ocbc.com/personal-banking/cards/card-promotion server-renders no tiles; the tiles and their popup terms load from the public JSON file https://www.ocbc.com/iwov-resources/sg/ocbc/personal/data/promotions-v1.json on the same host. Each item in visiblePromo is one tile: id (the hand-in source_key, page_anchor), title (merchant on the tile), link (benefit text), date.start and date.end as DD/MM/YYYY HH:MM:SS, popup.FreeText (escaped HTML) and popup.terms (the listing popup terms). On 20 Dec 2026 visiblePromo held 571 tiles and hiddenPromo was empty. Issuer campaigns are also listed on https://www.ocbc.com/personal-banking/cards/featured-campaigns."
+}

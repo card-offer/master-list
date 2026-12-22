@@ -1,0 +1,25 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-alliance-cards",
+  "owner": {"type": "issuer", "id": "my-alliance"},
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": ["https://www.alliancebank.com.my/personal/Cards/Credit-Cards"],
+  "list": {
+    "item": "div.visa-card",
+    "key": "url",
+    "fields": {
+      "name": "div.title-div h3",
+      "url": "div.btn-div a.btn-link@href",
+      "image_alt": "div.thumbnail-img img@alt",
+      "labels": {"selector": "label.rounded-pill", "all": true, "join": " | "},
+      "summary": "div.title-div p",
+      "facts": {"selector": "div.benefit-div p", "all": true, "join": " | "}
+    }
+  },
+  "detail": {"fields": {"heading": "h1"}, "text_selector": "div#productdetails"},
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "The Alliance Bank credit card list. Each card is one div.visa-card tile; the product page is the 'learn more' link (div.btn-div a.btn-link). The 'APPLY NOW' buttons go to the online application (digital-credit-card.alliancebank.com.my and uatjoget.alliancedbos.com.my), which are forms and are not read. The tiles are server-rendered, so plain mode reads all of them. Checked on 20 Dec 2026 against the listing saved by the 13 Nov 2026 run (6 tiles), because www.alliancebank.com.my answered HTTP 403 with a maintenance page to plain and headless requests on 20 Dec 2026."
+}
