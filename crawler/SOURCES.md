@@ -61,7 +61,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 9 | SG | issuer | cards | HSBC Singapore | `cardpromotions.hsbc.com.sg` | untested |  |
 | 9 | SG | issuer | offers | HSBC Singapore | `cardpromotions.hsbc.com.sg` | untested |  |
 | 9 | SG | issuer | cards | HSBC Singapore | `hsbc.com.sg` | untested | https://www.hsbc.com.sg/credit-cards/ |
-| 9 | SG | issuer | offers | HSBC Singapore | `hsbc.com.sg` | untested | https://www.hsbc.com.sg/promotions/credit-cards/ |
+| 9 | SG | issuer | offers | HSBC Singapore | `hsbc.com.sg` | untested | https://www.hsbc.com.sg/card-promotions/, https://www.hsbc.com.sg/card-promotions/dining/, https://www.hsbc.com.sg/card-promotions/travel-leisure/, https://www.hsbc.com.sg/card-promotions/lifestyle-shopping/, https://www.hsbc.com.sg/card-promotions/daily-spend/, https://www.hsbc.com.sg/card-promotions/dempsey/, https://www.hsbc.com.sg/promotions/credit-cards/ |
 | 10 | SG | issuer | cards | DCS Card Centre | `cards.dcscc.com` | untested | https://cards.dcscc.com/products |
 | 10 | SG | issuer | offers | DCS Card Centre | `cards.dcscc.com` | untested |  |
 | 10 | SG | issuer | cards | DCS Card Centre | `dcscc.com` | untested |  |

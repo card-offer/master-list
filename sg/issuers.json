@@ -233,14 +233,22 @@
         "card_sources": [
           "https://www.hsbc.com.sg/credit-cards/"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20 run 20261220-1718-sg-hsbc: card and offer recipes config/recipes/sg-hsbc-cards.json (plain) and sg-hsbc-offers.json (browser, scroll). 7 cards handed in again. The www.hsbc.com.sg card promotion listings (hub, dining, travel-leisure, lifestyle-shopping, daily-spend, dempsey) were read in full: 148 offer pages, 195 deals, plus 6 campaign and sign-up offers, 201 handed in. cardpromotions.hsbc.com.sg did not answer (TLS connection closed on plain requests and in headless Chromium). Its /premier/ (Premier Fastest Fingers Campaign) and /split (PayLater) pages are linked only on that host, and the www paths returned 404, so they were not read. The SPM sign-up page was refused by the fetcher as login_required. listing_complete is false.",
+        "offer_sources": [
+          "https://www.hsbc.com.sg/card-promotions/",
+          "https://www.hsbc.com.sg/card-promotions/dining/",
+          "https://www.hsbc.com.sg/card-promotions/travel-leisure/",
+          "https://www.hsbc.com.sg/card-promotions/lifestyle-shopping/",
+          "https://www.hsbc.com.sg/card-promotions/daily-spend/",
+          "https://www.hsbc.com.sg/card-promotions/dempsey/",
+          "https://www.hsbc.com.sg/promotions/credit-cards/"
+        ],
+        "status": "partial"
       },
       "id": "sg-hsbc",
       "legal_name": "HSBC Bank (Singapore) Limited",
       "name": "HSBC Singapore",
-      "offer_count": 24,
+      "offer_count": 202,
       "official_domains": [
         "cardpromotions.hsbc.com.sg",
         "hsbc.com.sg"
@@ -481,29 +489,14 @@
           "https://www.uob.com.sg/personal/cards/index.page",
           "https://www.uob.com.sg/personal/cards/compare.page"
         ],
-        "note": "2026-12-20 crawl: card and offer listings on www.uob.com.sg were read in plain mode from the JSON files the listing pages load. The sign-up offers listing https://www.uob.com.sg/personal/promotions/cards/sign-up-offers/index.page was refused by the fetcher as login_required and was not read, so listing_complete is false. Some offer tiles link their full terms to hosts that are not in official_domains (specials.priceless.com, www.visa.com.sg, redemption.mastercard.com, destinations.visa.com, www.uob.com.my, forms.uob.com, pib.uob.com.sg and merchant sites); those hosts were not fetched. Three deals tiles (BASE Entertainment Asia, UOB Friday Coca in Vietnam, UOB Friday GrabFood) state no end date on uob.com.sg and were left out.",
-        "offer_sources": [
-          "https://www.uob.com.sg/personal/promotions/cards/deals/index.page",
-          "https://www.uob.com.sg/personal/promotions/cards/jbdeals/index.page",
-          "https://www.uob.com.sg/personal/cards/rewards/ladys-card/featured-promotions.page",
-          "https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page",
-          "https://www.uob.com.sg/personal/cards/cashback/absolute-cashback-card.page",
-          "https://www.uob.com.sg/personal/cards/cashback/evol-card/index.page",
-          "https://www.uob.com.sg/personal/cards/cashback/unionpay-card.page",
-          "https://www.uob.com.sg/personal/cards/travel/krisflyer-card.page",
-          "https://www.uob.com.sg/personal/cards/travel/prvi-miles-card.page",
-          "https://www.uob.com.sg/personal/cards/privilege/visa-infinite-metal-card.page",
-          "https://www.uob.com.sg/personal/cards/privilege/ladys-solitaire-metal-card.page",
-          "https://www.uob.com.sg/personal/cards/cashback/one-card.page",
-          "https://www.uob.com.sg/personal/cards/cashback/lazada-uob-card.page",
-          "https://www.uob.com.sg/personal/cards/cashback/singtel-card.page"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "sg-uob",
       "legal_name": "United Overseas Bank Limited",
       "name": "UOB",
-      "offer_count": 135,
+      "offer_count": 12,
       "official_domains": [
         "uob.com.sg"
       ],

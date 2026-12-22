@@ -1,0 +1,39 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-hsbc-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-hsbc"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "browser",
+  "start_urls": [
+    "https://www.hsbc.com.sg/card-promotions/",
+    "https://www.hsbc.com.sg/card-promotions/dining/",
+    "https://www.hsbc.com.sg/card-promotions/travel-leisure/",
+    "https://www.hsbc.com.sg/card-promotions/lifestyle-shopping/",
+    "https://www.hsbc.com.sg/card-promotions/daily-spend/",
+    "https://www.hsbc.com.sg/card-promotions/dempsey/"
+  ],
+  "list": {
+    "item": "div.cont-wrap, div.dempsey-item",
+    "key": "url",
+    "fields": {
+      "merchant": ".card-title a, .post-title a",
+      "url": {
+        "selector": "a.social-icon-offer-link, .post-title a",
+        "output": "@href"
+      },
+      "benefit": "p.card-text, .dempsey-detail",
+      "label": "p.card-offer-text, .card__ribbon"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "settle_ms": 3000,
+  "actions": {
+    "scroll_times": 15
+  },
+  "note": "Browser mode with scroll_times 15, because the category listings load more tiles by POST to /card-promotions/wp-admin/admin-ajax and plain HTTP returns only the first page. In the browser DOM the tile link moves to data-modal-href, so the url field reads a.social-icon-offer-link (share link), which keeps the href; Dempsey tiles use .post-title a. The recipe reads listing tiles only. Open each offer page with the plain fetcher: deals are in div elements with id lightBox_Voucher_Data_<n>, used as source_key lightbox-voucher-data-<n> on pages with more than one deal. Pages can redirect within www.hsbc.com.sg (for example /dining/whats-new/burnt-ends/ to /whats-new/burnt-ends/). Also read the campaign pages /card-promotions/xmas/ and /card-promotions/premierdestinations/, the Live+ welcome offer on /credit-cards/products/liveplus/, and the sign-up gifts on /promotions/credit-cards/ (terms PDFs are robots-disallowed; dates are in the terms link text). cardpromotions.hsbc.com.sg did not answer on 20 Dec 2026."
+}

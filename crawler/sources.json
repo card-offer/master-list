@@ -499,6 +499,12 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.hsbc.com.sg/card-promotions/",
+    "https://www.hsbc.com.sg/card-promotions/dining/",
+    "https://www.hsbc.com.sg/card-promotions/travel-leisure/",
+    "https://www.hsbc.com.sg/card-promotions/lifestyle-shopping/",
+    "https://www.hsbc.com.sg/card-promotions/daily-spend/",
+    "https://www.hsbc.com.sg/card-promotions/dempsey/",
     "https://www.hsbc.com.sg/promotions/credit-cards/"
    ],
    "status": "untested",
