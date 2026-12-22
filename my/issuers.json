@@ -284,7 +284,7 @@
       "id": "my-bsn",
       "legal_name": "Bank Simpanan Nasional",
       "name": "BSN",
-      "offer_count": 43,
+      "offer_count": 38,
       "official_domains": [
         "bsn.com.my"
       ],
@@ -388,7 +388,7 @@
       "id": "my-hsbc",
       "legal_name": "HSBC Bank Malaysia Berhad",
       "name": "HSBC Malaysia",
-      "offer_count": 65,
+      "offer_count": 305,
       "official_domains": [
         "hsbc.com.my",
         "sp.hsbc.com.my",
