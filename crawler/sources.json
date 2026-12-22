@@ -1179,6 +1179,7 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.pbebank.com/en/promotions/latest-promotions/",
     "https://www.pbebank.com/en/promotions/credit-cards-promotions/",
     "https://www.pbebank.com/en/promotions/credit-debit-cards-promotions/",
     "https://www.pbebank.com/en/promotions/"

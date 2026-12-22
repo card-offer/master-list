@@ -315,14 +315,14 @@
         "card_sources": [
           "https://www.cimb.com.my/en/personal/day-to-day-banking/cards/credit-card.html"
         ],
-        "note": "20 Dec 2026: cards read completely (17). Offer listing read except the Apply, Activate & Spend campaign page, which the fetcher refuses as login_required because the path contains /apply, and the CIMB Deals merchant deals, which redirect to deals.cimb.com (not in official_domains).",
+        "note": null,
         "offer_sources": [],
-        "status": "partial"
+        "status": "ok"
       },
       "id": "my-cimb",
       "legal_name": "CIMB Bank Berhad",
       "name": "CIMB Bank",
-      "offer_count": 16,
+      "offer_count": 17,
       "official_domains": [
         "cimb.com.my"
       ],
@@ -565,14 +565,17 @@
           "https://www.pbebank.com/en/cards/our-cards/",
           "https://www.pbebank.com/en/cards/credit-cards/"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20: www.pbebank.com closed the connection without a response on robots.txt and on the card listing https://www.pbebank.com/en/cards/our-cards/, in plain mode (RemoteDisconnected) and headless browser mode (net::ERR_ABORTED), two times, 10 minutes apart (16:17 to 16:28 KL). No HTTP status was returned. Real-Chrome mode was not tried: the host is not in config/real_chrome_hosts.json. No card or offer listing was read; listing_complete false. Cards and offers stay as published by the 13 Nov 2026 run, except 8 offers whose end date passed, which moved to the archive. Card and offer recipes were checked on the official pages saved on 9 Nov 2026.",
+        "offer_sources": [
+          "https://www.pbebank.com/en/promotions/latest-promotions/",
+          "https://www.pbebank.com/en/promotions/credit-cards-promotions/"
+        ],
+        "status": "partial"
       },
       "id": "my-public-bank",
       "legal_name": "Public Bank Berhad",
       "name": "Public Bank",
-      "offer_count": 99,
+      "offer_count": 91,
       "official_domains": [
         "pbebank.com"
       ],
