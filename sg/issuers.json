@@ -144,14 +144,29 @@
           "https://www.dbs.com.sg/personal/cards/cards-comparator.page",
           "https://www.dbs.com.sg/personal/cards/default.page"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20 run 20261220-1723-sg-dbs (part 1): card recipe config/recipes/sg-dbs-cards.json (plain) read the cards comparator, 10 credit cards handed in. Offer recipe config/recipes/sg-dbs-offers.json (browser, Load More) read the 14 cards/offers category listings: 615 tiles, 399 unique offer pages. Part 1 handed in the first 300 unique offers in listing order, less 2 left out: card-privileges-goldenvillageya ended 18 Dec 2026, and cards-privileges-alipay is for the POSB Everyday Card and debit cards only. 298 offers handed in, 226 new. listing_complete is false. Part 2 remains: listing positions 301 to 399, 99 unique offers, 74 of them not yet published. https://www.dbs.com.sg/personal/cards/promotions/default.page is disallowed by robots.txt and was not fetched. 7 published offer URLs that are not on the listing redirected to /personal/404.page; 7 published offers with an end date before 20 Dec 2026 were archived as expired.",
+        "offer_sources": [
+          "https://www.dbs.com.sg/personal/cards/offers/default.page",
+          "https://www.dbs.com.sg/personal/cards/offers/1-for-1",
+          "https://www.dbs.com.sg/personal/cards/offers/buy-now-pay-later",
+          "https://www.dbs.com.sg/personal/cards/offers/travel",
+          "https://www.dbs.com.sg/personal/cards/offers/shop",
+          "https://www.dbs.com.sg/personal/cards/offers/dine",
+          "https://www.dbs.com.sg/personal/cards/offers/daily-essentials",
+          "https://www.dbs.com.sg/personal/cards/offers/overseas-deals",
+          "https://www.dbs.com.sg/personal/cards/offers/play",
+          "https://www.dbs.com.sg/personal/cards/offers/online-deals",
+          "https://www.dbs.com.sg/personal/cards/offers/service",
+          "https://www.dbs.com.sg/personal/cards/offers/home-and-living",
+          "https://www.dbs.com.sg/personal/cards/offers/jb-malaysia-deals",
+          "https://www.dbs.com.sg/personal/cards/offers/festive"
+        ],
+        "status": "partial"
       },
       "id": "sg-dbs",
       "legal_name": "DBS Bank Ltd",
       "name": "DBS Bank",
-      "offer_count": 118,
+      "offer_count": 337,
       "official_domains": [
         "dbs.com.sg"
       ],
@@ -325,14 +340,14 @@
         "card_sources": [
           "https://www.maybank2u.com.sg/en/personal/cards/credit-cards/index.page"
         ],
-        "note": "Offers: the promotions listing on cardspromo.maybank2u.com.sg was read completely (455 tiles, all detail pages) on 20 Dec 2026, and 459 offers were handed in. Cards: the card listing on www.maybank2u.com.sg could not be read (plain request HTTP 403 Access Denied, headless browser net::ERR_ABORTED, plain retry timed out; real Chrome is not approved for this host), so the card recipe config/recipes/sg-maybank-cards.json was not written and no cards were handed in.",
+        "note": null,
         "offer_sources": [],
-        "status": "partial"
+        "status": "ok"
       },
       "id": "sg-maybank",
       "legal_name": "Maybank Singapore Limited",
       "name": "Maybank Singapore",
-      "offer_count": 463,
+      "offer_count": 382,
       "official_domains": [
         "cardspromo.maybank2u.com.sg",
         "maybank2u.com.sg"
