@@ -669,7 +669,9 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.posb.com.sg/personal/cards/offers/default.page"
+   ],
    "status": "untested",
    "full_crawl_order": 12,
    "suggested_by": null,

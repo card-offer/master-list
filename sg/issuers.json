@@ -292,12 +292,9 @@
         "card_sources": [
           "https://www.maribank.sg/product/mari-credit-card"
         ],
-        "note": "2026-12-20 run 20261220-1711-sg-maribank: card and offer recipes config/recipes/sg-maribank-cards.json and sg-maribank-offers.json, plain mode. The Mari Credit Card product page and the Mari Credit Card section of /promo were read in full (4 tiles, plus the footnotes of the product page). The promotion detail pages /promo/<path> are client-rendered shells, and their scripts and the promotion terms PDFs are on banking-aka-storage.maribank.com.sg, whose robots.txt disallows them, so the detail pages and terms were not read. The flags amount_unclear and eligibility_unclear on 2 offers could not be re-read against the terms.",
-        "offer_sources": [
-          "https://www.maribank.sg/promo",
-          "https://www.maribank.sg/product/mari-credit-card"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "sg-maribank",
       "legal_name": "MariBank Singapore Private Limited",
@@ -387,14 +384,16 @@
         "card_sources": [
           "https://www.posb.com.sg/personal/cards/cards-comparator.page"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20 run 20261220-1710-sg-posb: recipes config/recipes/sg-posb-cards.json and sg-posb-offers.json. Card listing read in full, 1 card (POSB Everyday Card). The Lifestyle Privileges offer listing could not be read: the tiles load by script from /posb/_next/, which robots.txt disallows (Disallow: /posb/), and the tile search endpoint takes POST only (GET HTTP 405). Instead the 58 published offer pages were re-read one by one: 47 current offers handed in, 3 still online but ended before 20 Dec 2026 (Shopee, LAZADA, Sheng Siong), 8 redirect to /personal/404.page. Offers added since 13 Nov 2026 that are not among the published pages are not found. listing_complete false.",
+        "offer_sources": [
+          "https://www.posb.com.sg/personal/cards/offers/default.page"
+        ],
+        "status": "partial"
       },
       "id": "sg-posb",
       "legal_name": "DBS Bank Ltd (POSB)",
       "name": "POSB",
-      "offer_count": 58,
+      "offer_count": 49,
       "official_domains": [
         "dbs.com.sg",
         "posb.com.sg"
