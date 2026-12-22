@@ -1,0 +1,45 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-al-rajhi-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "my-al-rajhi"
+  },
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.alrajhibank.com.my/personal/promotions/affluent-birthday-month-unit-trust-privilege",
+    "https://www.alrajhibank.com.my/personal/promotions/2026-refer-reward-repeat-december-booster/",
+    "https://www.alrajhibank.com.my/personal/promotions/alrajhi-bank-malaysia-connections-that-count-referral-program/",
+    "https://www.alrajhibank.com.my/personal/promotions/step-into-gold-2026-campaign/",
+    "https://www.alrajhibank.com.my/personal/promotions/upfront-profit-term-deposit-i-campaign/",
+    "https://www.alrajhibank.com.my/personal/promotions/your-dash-to-cashback-starts-here/",
+    "https://www.alrajhibank.com.my/personal/promotions/bank-with-us-earn-cashback-win-real-gold/",
+    "https://www.alrajhibank.com.my/personal/promotions/save-up-to-rm120-a-year-on-your-curves-membership/",
+    "https://www.alrajhibank.com.my/personal/promotions/enjoy-10-off-your-batik-boutique-shopping/",
+    "https://www.alrajhibank.com.my/personal/promotions/my-alrajhi-td-i-advantage-campaign/",
+    "https://www.alrajhibank.com.my/personal/promotions/2026-refer-reward-repeat/",
+    "https://www.alrajhibank.com.my/personal/promotions/get-12-off-your-next-zalora-cart/",
+    "https://www.alrajhibank.com.my/personal/promotions/cars-international-exclusive-deals/",
+    "https://www.alrajhibank.com.my/personal/promotions/siti-khadijah-x-alrajhi-bank-malaysia/"
+  ],
+  "list": {
+    "item": "html",
+    "fields": {
+      "heading": "h1",
+      "url": "link[rel=canonical]@href",
+      "period": {
+        "selector": "main",
+        "regex": "Campaign Period:\\s*([0-9]{2} [A-Za-z]{3} [0-9]{4} - [0-9]{2} [A-Za-z]{3} [0-9]{4})"
+      },
+      "terms_pdf": {
+        "selector": "script",
+        "all": true,
+        "regex": "tncLink\\\\?\":\\\\?\"(https://[^\"\\\\]+\\.pdf)"
+      }
+    }
+  },
+  "listing_kind": "issuer_promotion_page",
+  "note": "There is no promotions index page (/personal/promotions/ is 404) and sitemap.xml is 404. The promotions menu is in the promotionNavItems JSON of the Next.js payload on every page, for example https://www.alrajhibank.com.my/personal/cards/credit-cards/, and the Ongoing Promotions block at the foot of each promotion page lists every promotion with its period. The menu links are not anchors in the HTML, so a selector cannot list them. Each start URL is one promotion page from that menu, and main holds that one offer (heading, Campaign Period, terms PDF links). Before each run, compare start_urls with promotionNavItems in the saved listing page and add or remove pages. affluent-birthday-month-unit-trust-privilege answers 404 with a trailing slash and 200 without it. Card offers are the pages whose text names the alrajhi bank Malaysia credit card; debit card only, deposit, referral, gold and unit trust campaigns are left out. Every page carries a reCAPTCHA widget on its contact form, so the fetcher labels it class captcha; the text is complete."
+}
