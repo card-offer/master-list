@@ -2146,7 +2146,9 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.hsbc.com.hk/offers/"
+   ],
    "status": "untested",
    "full_crawl_order": 50,
    "suggested_by": null,
@@ -2172,7 +2174,11 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.redhotoffers.hsbc.com.hk/en/offer/",
+    "https://www.redhotoffers.hsbc.com.hk/api/offer-listing?offerCategory=latest-offers&page=1",
+    "https://www.redhotoffers.hsbc.com.hk/api/filterResult?page=1&countPerPage=100"
+   ],
    "status": "untested",
    "full_crawl_order": 50,
    "suggested_by": null,

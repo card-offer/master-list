@@ -479,20 +479,35 @@
       "website": "https://www.hangseng.com/"
     },
     {
-      "card_ids": [],
+      "card_ids": [
+        "hk-hsbc-easy-credit-card-visa-platinum-credit-card",
+        "hk-hsbc-everymile-credit-card",
+        "hk-hsbc-premier-mastercard",
+        "hk-hsbc-pulse-unionpay-dual-currency-diamond-credit-card",
+        "hk-hsbc-red-credit-card",
+        "hk-hsbc-unionpay-dual-currency-credit-card",
+        "hk-hsbc-visa-gold-card",
+        "hk-hsbc-visa-gold-card-for-students",
+        "hk-hsbc-visa-signature-card"
+      ],
       "country": "HK",
       "crawl": {
         "card_sources": [
           "https://www.hsbc.com.hk/credit-cards/"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "not_covered"
+        "note": "Part 1 on 20 Dec 2026. Cards: 9 read from the compare page and product pages, unchanged. redhotoffers.hsbc.com.hk (accepted by the maintainer on 20 Dec 2026) read over plain HTTP: 22 campaign tiles from /api/offer-listing and 2,677 year-round merchant offers from /api/filterResult. 300 new offers handed in: 130 from the campaign pages (merchant deals in the page popups included) and the first 170 in-scope year-round offers in listing order. listing_complete is false: 2,428 in-scope year-round offers after listing position 176 are left for part 2. Left out: 74 debit card offers, 5 ended year-round offers, and campaign deals that had ended. Most year-round tiles give only the merchant name or a website as the benefit text, and their detail link is an app download page, so the benefit is not stated. Campaign T&C PDFs under /media/ are images and were not read; page and popup text was used. The hsbc.com.hk offers hub links one tile to retailbank.hsbc.com.hk (Top Trader Club), which is not an official host and was not crawled.",
+        "offer_sources": [
+          "https://www.hsbc.com.hk/offers/",
+          "https://www.redhotoffers.hsbc.com.hk/en/offer/",
+          "https://www.redhotoffers.hsbc.com.hk/api/offer-listing?offerCategory=latest-offers&page=1",
+          "https://www.redhotoffers.hsbc.com.hk/api/filterResult?page=1&countPerPage=100"
+        ],
+        "status": "partial"
       },
       "id": "hk-hsbc",
       "legal_name": "HONGKONG AND SHANGHAI BANKING CORPORATION LIMITED (THE)",
       "name": "HSBC Hong Kong",
-      "offer_count": 0,
+      "offer_count": 317,
       "official_domains": [
         "hsbc.com.hk",
         "redhotoffers.hsbc.com.hk"
