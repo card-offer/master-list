@@ -1,6 +1,6 @@
 {
   "count": 5678,
-  "generated_at": "2026-12-20T10:02:58+00:00",
+  "generated_at": "2026-12-20T10:07:00+00:00",
   "schema_version": "0.3.0",
   "items": [
     {"aliases":[],"categories":["shopping"],"countries":["MY"],"id":"1-utama-shopping-centre","name":"1 Utama Shopping Centre","offer_ids":["my-hsbc-be39f30736"],"official_domain":null,"verified":false},
@@ -1922,7 +1922,7 @@
     {"aliases":[],"categories":["beauty"],"countries":["TH"],"id":"gowabi","name":"GoWabi","offer_ids":["th-aeon-0bfd81ec40","th-amex-171ef1829a"],"official_domain":"primapty.com","verified":true},
     {"aliases":[],"categories":["health"],"countries":["MY"],"id":"goyo","name":"GOYO","offer_ids":["my-maybank-1b8940020d"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["beauty"],"countries":["MY"],"id":"goyo-salon","name":"GOYO Salon","offer_ids":["my-hsbc-df7a47f1c0"],"official_domain":null,"verified":false},
-    {"aliases":["GRAB MALAYSIA","Grab Malaysia"],"categories":["dining","ewallet","online","shopping","travel"],"countries":["ID","MY","SG","TH"],"id":"grab","name":"Grab","offer_ids":["id-bca-eb4a7bebe1","id-danamon-7c153e2e01","my-hsbc-0b2b1c6a88","my-hsbc-d3e55e47c5","my-muamalat-fd84956393","my-rhb-2a0474b749","my-uob-8ac35a5491","sg-dbs-8ef090bd37","sg-gxs-7649af1817","sg-gxs-8aa1df15bc","th-ktc-0cadfbe0cb","th-ktc-238abac05f","th-ktc-d75766acaf"],"official_domain":null,"verified":true},
+    {"aliases":["GRAB MALAYSIA","Grab Malaysia"],"categories":["dining","ewallet","online","shopping","sign_up","travel"],"countries":["ID","MY","SG","TH"],"id":"grab","name":"Grab","offer_ids":["id-bca-eb4a7bebe1","id-danamon-7c153e2e01","my-hsbc-0b2b1c6a88","my-hsbc-d3e55e47c5","my-muamalat-fd84956393","my-rhb-2a0474b749","my-uob-8ac35a5491","sg-dbs-8ef090bd37","sg-gxs-2ae922d1af","sg-gxs-7649af1817","sg-gxs-8aa1df15bc","th-ktc-0cadfbe0cb","th-ktc-238abac05f","th-ktc-d75766acaf"],"official_domain":null,"verified":true},
     {"aliases":[],"categories":["dining","travel"],"countries":["MY","SG"],"id":"grab-dine-out","name":"Grab Dine Out","offer_ids":["my-alliance-58702f2a7c","my-alliance-a6ad8e5e2d","sg-posb-dcdcaeafbc"],"official_domain":null,"verified":true},
     {"aliases":[],"categories":["travel"],"countries":["MY"],"id":"grab-food","name":"Grab Food","offer_ids":["my-alliance-58702f2a7c"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["automotive"],"countries":["SG"],"id":"grab-rides","name":"Grab Rides","offer_ids":["sg-hsbc-b4f278779a"],"official_domain":null,"verified":false},

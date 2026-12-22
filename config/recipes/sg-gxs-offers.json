@@ -1,0 +1,41 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-gxs-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-gxs"
+  },
+  "country": "SG",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.gxs.com.sg/promotions",
+    "https://www.gxs.com.sg/flexicard",
+    "https://www.gxs.com.sg/creditcard"
+  ],
+  "list": {
+    "item": "div.promotions_ci, .promo-slider_wrap .swiper-slide, .cc-rewards-slider_wrap .swiper-slide, div.section-flexicard.is--travel",
+    "key": "title",
+    "fields": {
+      "title": "h2, h3",
+      "category": ".promotion-tag_text",
+      "benefit": ".promotions_rt, .flexiloan-promo-slider_p, .rewards-slider_p, p.flexicard-desc",
+      "footnote": {
+        "selector": ".promo-footnote-text, .txt-small-gray.is-flexiloan-promo",
+        "all": true,
+        "join": " "
+      },
+      "terms": {
+        "selector": ".promo-footnote-text a, a.grid-campaign_tnc-wrapper, p.boost-footnote a",
+        "output": "@href"
+      },
+      "link": {
+        "selector": "a.promo_cta_link[href^='http'], a.promo_cta_link[href^='/'], a.grid-campaign_tnc-wrapper, a.rewards-slider_link",
+        "output": "@href"
+      }
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "GXS Bank has no card-only offer listing. The /promotions page is a Webflow CMS list (div.promotions_ci) with a category tag (Savings, Cards, Loans, Invest, Business Banking); only the Cards tiles are card offers. The card pages /flexicard and /creditcard show their own promo slider (.promo-slider_wrap .swiper-slide), and /creditcard also shows a Singtel and GOMO rewards slider (.cc-rewards-slider_wrap) whose links go to singtel.com, which is not in official_domains. /flexicard keeps a hidden Shell section (div.section-flexicard.is--travel.is-hidden) in the HTML. The key is the tile title, because several tiles link only to # or to the app link gxsbank.onelink.me. A tile repeated on two pages is kept once by the script."
+}

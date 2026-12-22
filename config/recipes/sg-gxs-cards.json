@@ -1,0 +1,32 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-gxs-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "sg-gxs"
+  },
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.gxs.com.sg/promotions"
+  ],
+  "list": {
+    "item": "a[href='/creditcard'], a[href='/flexicard']",
+    "key": "url",
+    "fields": {
+      "name": ":scope",
+      "url": ":scope@href"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "title",
+      "terms": "body"
+    },
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "GXS Bank has no credit card listing page. The site menu under Cards lists GXS Credit Card (/creditcard), GXS Debit Card (/debit-card) and GXS FlexiCard (/flexicard). The item selector takes only the two credit card links and leaves out the debit card. Apply links go to gxsbank.onelink.me, which is not in official_domains; the fetcher must not follow them."
+}

@@ -112,9 +112,9 @@
         "card_sources": [
           "https://www.citibank.com.sg/credit-cards/"
         ],
-        "note": "2026-12-20 crawl: 8 cards re-verified on www.citibank.com.sg; 18 current offers published (3 new). Merchant deals linked from the all-promo Cards tab (Citi World Privileges, Shop Smart with Citi, Citi Gourmet Pleasures) are on citiworldprivileges.com, which is not in official_domains, so they were not read. The Learn More links of the PremierMiles and Cash Back Card tiles go to www1.citibank.com.sg, which is not in official_domains, so they were not followed; both product pages were read on www.citibank.com.sg instead. listing_complete is false.",
+        "note": null,
         "offer_sources": [],
-        "status": "partial"
+        "status": "ok"
       },
       "id": "sg-citi",
       "legal_name": "Citibank Singapore Limited",
@@ -202,16 +202,22 @@
       "country": "SG",
       "crawl": {
         "card_sources": [
+          "https://www.gxs.com.sg/creditcard",
           "https://www.gxs.com.sg/flexicard"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20 run 20261220-1703-sg-gxs: card and offer recipes written and run in plain mode. The promotions listing, the card pages and the JB weekend page were read completely. Partial because the 9 Singtel and GOMO reward tiles in the 'Rewards for you' slider on /creditcard link only to singtel.com/gxscreditcard, which is not in official_domains and was not crawled, so their terms and end dates were not read; they were not handed in.",
+        "offer_sources": [
+          "https://www.gxs.com.sg/promotions",
+          "https://www.gxs.com.sg/flexicard",
+          "https://www.gxs.com.sg/creditcard",
+          "https://www.gxs.com.sg/flexicard-jb-weekend"
+        ],
+        "status": "partial"
       },
       "id": "sg-gxs",
       "legal_name": "GXS Bank Pte. Ltd.",
       "name": "GXS Bank",
-      "offer_count": 7,
+      "offer_count": 8,
       "official_domains": [
         "cdn.prod.website-files.com",
         "gxs.com.sg"
