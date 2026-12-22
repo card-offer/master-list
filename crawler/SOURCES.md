@@ -47,7 +47,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 3 | SG | issuer | cards | MariBank | `banking-aka-storage.maribank.com.sg` | untested |  |
 | 3 | SG | issuer | offers | MariBank | `banking-aka-storage.maribank.com.sg` | untested |  |
 | 3 | SG | issuer | cards | MariBank | `maribank.sg` | untested | https://www.maribank.sg/product/mari-credit-card |
-| 3 | SG | issuer | offers | MariBank | `maribank.sg` | untested |  |
+| 3 | SG | issuer | offers | MariBank | `maribank.sg` | untested | https://www.maribank.sg/promo, https://www.maribank.sg/product/mari-credit-card |
 | 4 | SG | issuer | cards | Trust Bank | `trustbank.sg` | untested | https://trustbank.sg/credit-card/ |
 | 4 | SG | issuer | offers | Trust Bank | `trustbank.sg` | untested | https://trustbank.sg/freedom-credit-card/stockback/, https://trustbank.sg/freedom-credit-card/, https://trustbank.sg/partner-offers/, https://trustbank.sg/partner-offers/deals/ |
 | 5 | SG | issuer | cards | ICBC Singapore | `icbc.com.sg` | untested | https://www.icbc.com.sg/en/column/1438058489829539941.html |

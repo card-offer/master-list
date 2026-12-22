@@ -165,7 +165,6 @@
         "sg-dcs-don-don-donki-credit-card",
         "sg-dcs-don-don-donki-s-500-limit-credit-card",
         "sg-dcs-flex-visa-platinum-card",
-        "sg-dcs-gain-city-dcs-mastercard",
         "sg-dcs-imperium-world-elite-card",
         "sg-dcs-mustafa-500-limit-card",
         "sg-dcs-mustafa-credit-card",
@@ -180,17 +179,14 @@
         "card_sources": [
           "https://cards.dcscc.com/products"
         ],
-        "note": "2026-12-20 run 20261220-1659-sg-dcs: card list read from the public JSON get-card-list (18 cards) and merchant deals listing read in full (51 tiles), plain mode. 15 cards and 54 offers handed in. The card list shows 3 DeCard cards (DCS DeCard Luminaries Visa Card, DCS DeCard Visa Card, DCS DeCard Mastercard Card) whose product pages are on www.thedecard.com, which is not in official_domains and was not fetched; no official page with their details was found, so they are not handed in. listing_complete is false for that reason.",
-        "offer_sources": [
-          "https://dcscc.com/merchant-deals",
-          "https://dcscc.com/campaigns"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "sg-dcs",
       "legal_name": "DCS Card Centre Pte. Ltd.",
       "name": "DCS Card Centre",
-      "offer_count": 55,
+      "offer_count": 54,
       "official_domains": [
         "cards.dcscc.com",
         "dcscc.com",
@@ -296,9 +292,12 @@
         "card_sources": [
           "https://www.maribank.sg/product/mari-credit-card"
         ],
-        "note": null,
-        "offer_sources": [],
-        "status": "ok"
+        "note": "2026-12-20 run 20261220-1711-sg-maribank: card and offer recipes config/recipes/sg-maribank-cards.json and sg-maribank-offers.json, plain mode. The Mari Credit Card product page and the Mari Credit Card section of /promo were read in full (4 tiles, plus the footnotes of the product page). The promotion detail pages /promo/<path> are client-rendered shells, and their scripts and the promotion terms PDFs are on banking-aka-storage.maribank.com.sg, whose robots.txt disallows them, so the detail pages and terms were not read. The flags amount_unclear and eligibility_unclear on 2 offers could not be re-read against the terms.",
+        "offer_sources": [
+          "https://www.maribank.sg/promo",
+          "https://www.maribank.sg/product/mari-credit-card"
+        ],
+        "status": "partial"
       },
       "id": "sg-maribank",
       "legal_name": "MariBank Singapore Private Limited",

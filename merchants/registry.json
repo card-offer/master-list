@@ -1,6 +1,6 @@
 {
   "count": 5678,
-  "generated_at": "2026-12-20T10:07:46+00:00",
+  "generated_at": "2026-12-20T10:13:02+00:00",
   "schema_version": "0.3.0",
   "items": [
     {"aliases":[],"categories":["shopping"],"countries":["MY"],"id":"1-utama-shopping-centre","name":"1 Utama Shopping Centre","offer_ids":["my-hsbc-be39f30736"],"official_domain":null,"verified":false},
