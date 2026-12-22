@@ -296,7 +296,12 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://trustbank.sg/freedom-credit-card/stockback/",
+    "https://trustbank.sg/freedom-credit-card/",
+    "https://trustbank.sg/partner-offers/",
+    "https://trustbank.sg/partner-offers/deals/"
+   ],
    "status": "untested",
    "full_crawl_order": 4,
    "suggested_by": null,
