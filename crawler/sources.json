@@ -2104,7 +2104,7 @@
    "type": "issuer",
    "purpose": "cards",
    "entry_urls": [
-    "https://www.dbs.com.hk/personal/credit-cards/default.page"
+    "https://www.dbs.com.hk/personal/credit-cards/credit-cards/default.page"
    ],
    "status": "untested",
    "full_crawl_order": 49,
@@ -2118,7 +2118,10 @@
    "country": "HK",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://www.dbs.com.hk/personal/credit-cards/promotions/default.page",
+    "https://www.dbs.com.hk/personal/YRO/YROOfferList.xml"
+   ],
    "status": "untested",
    "full_crawl_order": 49,
    "suggested_by": null,

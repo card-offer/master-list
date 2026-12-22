@@ -1,0 +1,42 @@
+{
+  "recipe": "recipe/1",
+  "id": "hk-dbs-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "hk-dbs"
+  },
+  "country": "HK",
+  "purpose": "offers",
+  "mode": "browser",
+  "start_urls": [
+    "https://www.dbs.com.hk/personal/credit-cards/promotions/default.page"
+  ],
+  "settle_ms": 8000,
+  "actions": {
+    "expand_selector": "a:has-text('Load More')",
+    "max_clicks": 40
+  },
+  "list": {
+    "item": "div[data-key]",
+    "fields": {
+      "title": "h3",
+      "url": "h3 a@href",
+      "subtitle": "h3 + div",
+      "valid_till": {
+        "selector": "span",
+        "regex": "(Valid till [^|]+)"
+      },
+      "image_alt": "img@alt"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1",
+      "title": "title"
+    },
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "DBS Hong Kong credit card Promotions tab (FindLatestOffers). The tiles are not in the plain HTML: the page loads them with same-origin POST calls to /hkgenericsvc/v1/contentapi/flpstore_main_www_regional_mmcontent_mmpromodetail/search on www.dbs.com.hk, 10 tiles at a time, and shows a Load More control. recipe.py sends GET only, so browser mode renders the page and clicks Load More until it is gone. One tile is div[data-key]; the detail page is the h3 link, usually /personal/promotion/<slug>. On 20 Dec 2026 the All category showed 34 tiles, the same as the total the search call reported. The tile shows Valid till and Display till; Display till is not the end of the offer, so confirm the end date on the detail page or its terms. A tile can be a card benefit page rather than a dated merchant offer. The fetcher classes the page as captcha because the HTML contains inheritProjectCaptchaSettings; the response is 200 with the full page. cards.dbs.com.hk is official for hk-dbs but its robots.txt disallows / for every user agent, so no recipe reads it."
+}

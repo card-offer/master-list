@@ -21,13 +21,18 @@ TERMS = "https://www.cimb.com.sg/content/dam/cimbsg/personal/document/promotions
 NOW = parse_instant("2026-11-13T18:00:00+08:00")
 
 
-def ingest_now(tree):
-    """The ingest clock for a test tree: NOW, or one hour after the newest checked_at in the tree.
-    A copy of the real data can hold records checked after NOW, and generated_at must not be earlier."""
+def ingest_now(tree, country="SG", slug="cimb"):
+    """The ingest clock for one collection: NOW, or one hour after its newest checked_at.
+
+    generated_at on the file this ingest rewrites must not be earlier than the records it keeps.
+    Another collection's later checked_at must not move this date, or offers that are still current
+    for this issuer are archived."""
     import datetime
-    import glob
     newest = NOW
-    for path in glob.glob(os.path.join(tree, "*", "cards", "*.json")) + glob.glob(os.path.join(tree, "*", "offers", "*.json")):
+    for kind in ("cards", "offers"):
+        path = os.path.join(tree, country.lower(), kind, f"{slug}.json")
+        if not os.path.exists(path):
+            continue
         with open(path, encoding="utf-8") as fh:
             for row in json.load(fh)["items"]:
                 if row.get("checked_at"):
@@ -400,7 +405,7 @@ class NetworkAndLanguageTests(unittest.TestCase):
     def test_network_ingest_makes_a_new_country_and_validates(self):
         with open(os.path.join(self.tree, "index.json"), encoding="utf-8") as fh:
             before_th_offers = json.load(fh)["countries"]["TH"]["offers"]
-        report = ingest(network_hand_in(network_offer()), root=self.tree, now=ingest_now(self.tree))
+        report = ingest(network_hand_in(network_offer()), root=self.tree, now=ingest_now(self.tree, "TH", "network-mastercard"))
         self.assertEqual((report["new"], report["provider"]), (1, "mastercard"))
         path = os.path.join(self.tree, "th", "offers", "network-mastercard.json")
         with open(path, encoding="utf-8") as fh:
@@ -424,7 +429,7 @@ class NetworkAndLanguageTests(unittest.TestCase):
         row = network_offer(eligibility__issuer_names=["CIMB Singapore", "Example Bank"], redeem__countries=["SG"],
                             min_spend=None)
         data = network_hand_in(row, country="SG")
-        report = ingest(data, root=self.tree, now=ingest_now(self.tree))
+        report = ingest(data, root=self.tree, now=ingest_now(self.tree, "SG", "network-mastercard"))
         with open(os.path.join(self.tree, "sg", "offers", "network-mastercard.json"), encoding="utf-8") as fh:
             new = json.load(fh)["items"][0]
         self.assertEqual(new["eligibility"]["issuer_ids"], ["sg-cimb"])

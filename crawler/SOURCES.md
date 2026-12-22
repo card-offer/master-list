@@ -162,8 +162,8 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 48 | HK | issuer | offers | Hang Seng Bank | `hangseng.com` | untested |  |
 | 49 | HK | issuer | cards | DBS Hong Kong | `cards.dbs.com.hk` | untested |  |
 | 49 | HK | issuer | offers | DBS Hong Kong | `cards.dbs.com.hk` | untested |  |
-| 49 | HK | issuer | cards | DBS Hong Kong | `dbs.com.hk` | untested | https://www.dbs.com.hk/personal/credit-cards/default.page |
-| 49 | HK | issuer | offers | DBS Hong Kong | `dbs.com.hk` | untested |  |
+| 49 | HK | issuer | cards | DBS Hong Kong | `dbs.com.hk` | untested | https://www.dbs.com.hk/personal/credit-cards/credit-cards/default.page |
+| 49 | HK | issuer | offers | DBS Hong Kong | `dbs.com.hk` | untested | https://www.dbs.com.hk/personal/credit-cards/promotions/default.page, https://www.dbs.com.hk/personal/YRO/YROOfferList.xml |
 | 50 | HK | issuer | cards | HSBC Hong Kong | `hsbc.com.hk` | untested | https://www.hsbc.com.hk/credit-cards/ |
 | 50 | HK | issuer | offers | HSBC Hong Kong | `hsbc.com.hk` | untested | https://www.hsbc.com.hk/offers/ |
 | 50 | HK | issuer | cards | HSBC Hong Kong | `redhotoffers.hsbc.com.hk` | untested |  |
