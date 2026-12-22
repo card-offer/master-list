@@ -14999,5 +14999,13 @@
 {"url": "https://www.sc.com/my/promotions/prioritydiningprivileges/", "status": 200, "final_url": "https://www.sc.com/my/promotions/prioritydiningprivileges/", "fetched_at": "2026-12-20T14:21:23+07:00"},
 {"url": "https://www.sc.com/my/priority/", "status": 200, "final_url": "https://www.sc.com/my/priority/", "fetched_at": "2026-12-20T14:24:16+07:00"},
 {"url": "https://www.sc.com/my/promotions/", "status": 200, "final_url": "https://www.sc.com/my/promotions/", "fetched_at": "2026-12-20T14:27:00+07:00"},
-{"url": "https://www.sc.com/my/promotions/the-good-life-privileges/", "status": 200, "final_url": "https://www.sc.com/my/promotions/the-good-life-privileges/", "fetched_at": "2026-12-20T14:27:04+07:00"}
+{"url": "https://www.sc.com/my/promotions/the-good-life-privileges/", "status": 200, "final_url": "https://www.sc.com/my/promotions/the-good-life-privileges/", "fetched_at": "2026-12-20T14:27:04+07:00"},
+{"url": "https://www.affinalways.com/json/discover_promotion/index.json", "status": 403, "final_url": "https://www.affinalways.com/json/discover_promotion/index.json", "fetched_at": "2026-12-20T15:55:19+08:00"},
+{"url": "https://www.affinalways.com/json/discover_promotion/index.json", "status": 403, "final_url": "https://www.affinalways.com/json/discover_promotion/index.json", "fetched_at": "2026-12-20T15:55:29+08:00"},
+{"url": "https://www.affinalways.com/json/card_box/Credit.json", "status": 403, "final_url": "https://www.affinalways.com/json/card_box/Credit.json", "fetched_at": "2026-12-20T15:56:34+08:00"},
+{"url": "https://www.affinalways.com/json/discover_promotion/Beauty_&_Wellness.json", "status": 403, "final_url": "https://www.affinalways.com/json/discover_promotion/Beauty_&_Wellness.json", "fetched_at": "2026-12-20T15:56:36+08:00"},
+{"url": "https://www.affinalways.com/json/discover_promotion/Campaigns_&_Instalment_Plans.json", "status": 403, "final_url": "https://www.affinalways.com/json/discover_promotion/Campaigns_&_Instalment_Plans.json", "fetched_at": "2026-12-20T15:56:38+08:00"},
+{"url": "https://www.affinalways.com/json/discover_promotion/Food_&_Dining.json", "status": 403, "final_url": "https://www.affinalways.com/json/discover_promotion/Food_&_Dining.json", "fetched_at": "2026-12-20T15:56:39+08:00"},
+{"url": "https://www.affinalways.com/json/discover_promotion/Lifestyle.json", "status": 403, "final_url": "https://www.affinalways.com/json/discover_promotion/Lifestyle.json", "fetched_at": "2026-12-20T15:56:41+08:00"},
+{"url": "https://www.affinalways.com/json/discover_promotion/Shopping.json", "status": 403, "final_url": "https://www.affinalways.com/json/discover_promotion/Shopping.json", "fetched_at": "2026-12-20T15:56:42+08:00"}
 ]

@@ -1,0 +1,26 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-affin-cards",
+  "owner": {"type": "issuer", "id": "my-affin"},
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": ["https://www.affinalways.com/json/card_box/Credit.json"],
+  "list": {
+    "item": "[0].data",
+    "key": "id",
+    "fields": {
+      "id": "id",
+      "title": "title_in_english",
+      "product_name": "product_name",
+      "slug": "title_url",
+      "content": "content_in_english",
+      "min_income": "minimum_annual_income",
+      "image": "img_in_english",
+      "deleted_at": "deleted_at"
+    }
+  },
+  "listing_kind": "issuer_listing",
+  "note": "The card list https://www.affinalways.com/en/my-cards loads this public JSON file. Each item of [0].data is one card tile. The product page is https://www.affinalways.com/en/<slug>; the slug alone is kept as a field because a detail url built from it by the script would be relative to /json/card_box/. One tile can hold two cards of different networks (for example AFFIN DUO+ Visa and AFFIN DUO+ Mastercard): split them by the product page heading. AFFIN Visa Business Platinum/-i is a business card and is out of scope. Fees come from the product pages and the official fees PDFs linked from https://www.affinalways.com/fees-and-charges. Checked on 20 Dec 2026 against the JSON saved by the 13 Nov 2026 run (17 tiles), because affinalways.com answered HTTP 403 (Cloudflare block page) to plain and headless requests on 20 Dec 2026."
+}
