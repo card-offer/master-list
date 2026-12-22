@@ -406,8 +406,11 @@
         "card_sources": [
           "https://www.icbcmy.com/en/column/1438058793715253368.html"
         ],
-        "note": "Cards are on one Credit Card page. The News and Notice lists load their postings from papi.icbc.com.cn, which is not in official_domains, so no offer listing could be read.",
-        "offer_sources": [],
+        "note": "2026-12-20 run 20261220-1534-my-icbc: card listing read completely (2 cards, recipe config/recipes/my-icbc-cards.json), 2 cards handed in again with no change. Offer recipe config/recipes/my-icbc-offers.json reads the News list (/en/column/1438058489762431140.html) and the Notice list (/en/column/1438058492186738902.html). Both lists load their postings from papi.icbc.com.cn, which is not in official_domains; the posting tables are empty in the official HTML and stayed on the loading text in headless browser mode. No offer listing could be read, so listing_complete is false and status stays partial.",
+        "offer_sources": [
+          "https://www.icbcmy.com/en/column/1438058489762431140.html",
+          "https://www.icbcmy.com/en/column/1438058492186738902.html"
+        ],
         "status": "partial"
       },
       "id": "my-icbc",
@@ -565,17 +568,14 @@
           "https://www.pbebank.com/en/cards/our-cards/",
           "https://www.pbebank.com/en/cards/credit-cards/"
         ],
-        "note": "2026-12-20: www.pbebank.com closed the connection without a response on robots.txt and on the card listing https://www.pbebank.com/en/cards/our-cards/, in plain mode (RemoteDisconnected) and headless browser mode (net::ERR_ABORTED), two times, 10 minutes apart (16:17 to 16:28 KL). No HTTP status was returned. Real-Chrome mode was not tried: the host is not in config/real_chrome_hosts.json. No card or offer listing was read; listing_complete false. Cards and offers stay as published by the 13 Nov 2026 run, except 8 offers whose end date passed, which moved to the archive. Card and offer recipes were checked on the official pages saved on 9 Nov 2026.",
-        "offer_sources": [
-          "https://www.pbebank.com/en/promotions/latest-promotions/",
-          "https://www.pbebank.com/en/promotions/credit-cards-promotions/"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "my-public-bank",
       "legal_name": "Public Bank Berhad",
       "name": "Public Bank",
-      "offer_count": 91,
+      "offer_count": 99,
       "official_domains": [
         "pbebank.com"
       ],

@@ -15764,5 +15764,13 @@
 {"url": "https://www.cimb.com.my/content/dam/cimb/personal/documents/cimb-year-end-bonanza/cimb-year-end-bonanza-tnc-eng-vf.pdf", "status": 200, "final_url": "https://www.cimb.com.my/content/dam/cimb/personal/documents/cimb-year-end-bonanza/cimb-year-end-bonanza-tnc-eng-vf.pdf", "fetched_at": "2026-12-20T16:19:32+08:00"},
 {"url": "https://www.cimb.com.my/content/dam/cimb/personal/documents/up-to-50--off-flight-tickets/tnc-2026-cimb-up-to-50-cashback-on-flights-ext-eng-final.pdf", "status": 200, "final_url": "https://www.cimb.com.my/content/dam/cimb/personal/documents/up-to-50--off-flight-tickets/tnc-2026-cimb-up-to-50-cashback-on-flights-ext-eng-final.pdf", "fetched_at": "2026-12-20T16:19:33+08:00"},
 {"url": "https://www.cimb.com.my/content/dam/cimb/personal/documents/faq/tnc-e-credit-card-annual-fee-waiver-campaign-eng.pdf", "status": 200, "final_url": "https://www.cimb.com.my/content/dam/cimb/personal/documents/faq/tnc-e-credit-card-annual-fee-waiver-campaign-eng.pdf", "fetched_at": "2026-12-20T16:19:35+08:00"},
-{"url": "https://www.pbebank.com/en/cards/our-cards/", "status": 0, "final_url": "https://www.pbebank.com/en/cards/our-cards/", "fetched_at": "2026-12-20T16:17:54+08:00"}
+{"url": "https://www.pbebank.com/en/cards/our-cards/", "status": 0, "final_url": "https://www.pbebank.com/en/cards/our-cards/", "fetched_at": "2026-12-20T16:17:54+08:00"},
+{"url": "https://www.icbcmy.com/", "status": 200, "final_url": "https://www.icbcmy.com/", "fetched_at": "2026-12-20T15:31:37+07:00"},
+{"url": "https://www.icbcmy.com/en/column/1438058489762431140.html", "status": 200, "final_url": "https://www.icbcmy.com/en/column/1438058489762431140.html", "fetched_at": "2026-12-20T15:32:05+07:00"},
+{"url": "https://www.icbcmy.com/en/column/1438058793715253368.html", "status": 200, "final_url": "https://www.icbcmy.com/en/column/1438058793715253368.html", "fetched_at": "2026-12-20T15:32:10+07:00"},
+{"url": "https://www.icbcmy.com/en/column/1438058492186738902.html", "status": 200, "final_url": "https://www.icbcmy.com/en/column/1438058492186738902.html", "fetched_at": "2026-12-20T15:32:19+07:00"},
+{"url": "https://www.icbcmy.com/en/column/1438058489762431140.html", "status": 200, "final_url": "https://www.icbcmy.com/en/column/1438058489762431140.html", "fetched_at": "2026-12-20T15:32:34+07:00"},
+{"url": "https://www.icbcmy.com/en/column/1438058489762431140.html", "status": 200, "final_url": "https://www.icbcmy.com/en/column/1438058489762431140.html", "fetched_at": "2026-12-20T15:34:25+07:00"},
+{"url": "https://www.icbcmy.com/en/column/1438058492186738902.html", "status": 200, "final_url": "https://www.icbcmy.com/en/column/1438058492186738902.html", "fetched_at": "2026-12-20T15:34:27+07:00"},
+{"url": "https://www.icbcmy.com/en/column/1438058793715253368.html", "status": 200, "final_url": "https://www.icbcmy.com/en/column/1438058793715253368.html", "fetched_at": "2026-12-20T15:34:30+07:00"}
 ]
