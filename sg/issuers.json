@@ -144,7 +144,7 @@
           "https://www.dbs.com.sg/personal/cards/cards-comparator.page",
           "https://www.dbs.com.sg/personal/cards/default.page"
         ],
-        "note": "2026-12-20 run 20261220-1723-sg-dbs (part 1): card recipe config/recipes/sg-dbs-cards.json (plain) read the cards comparator, 10 credit cards handed in. Offer recipe config/recipes/sg-dbs-offers.json (browser, Load More) read the 14 cards/offers category listings: 615 tiles, 399 unique offer pages. Part 1 handed in the first 300 unique offers in listing order, less 2 left out: card-privileges-goldenvillageya ended 18 Dec 2026, and cards-privileges-alipay is for the POSB Everyday Card and debit cards only. 298 offers handed in, 226 new. listing_complete is false. Part 2 remains: listing positions 301 to 399, 99 unique offers, 74 of them not yet published. https://www.dbs.com.sg/personal/cards/promotions/default.page is disallowed by robots.txt and was not fetched. 7 published offer URLs that are not on the listing redirected to /personal/404.page; 7 published offers with an end date before 20 Dec 2026 were archived as expired.",
+        "note": "2026-12-20 runs 20261220-1723-sg-dbs (part 1) and 20261220-1857-sg-dbs (part 2): card recipe config/recipes/sg-dbs-cards.json (plain) read the cards comparator, 10 credit cards handed in. Offer recipe config/recipes/sg-dbs-offers.json (browser, Load More) read the 14 cards/offers category listings: 615 tiles, 399 unique offer pages. The 14-category offers listing is now complete across part 1 and part 2: part 1 handed in the first 300 unique offers in listing order less 2 left out (card-privileges-goldenvillageya ended 18 Dec 2026, cards-privileges-alipay is for the POSB Everyday Card and debit cards only), and part 2 handed in listing positions 301 to 399 (99 offers) and carried the 298 part 1 offers, with listing_complete true. Part 2 also handed in 9 published card campaign and rewards pages that are not on the 14-category listing and are still current. https://www.dbs.com.sg/personal/cards/promotions/default.page is disallowed by robots.txt and was not fetched, so crawl.status stays partial. 3 published offers not on the listing were withdrawn: card-privileges-cafemosaic and card-privileges-ylfoodpanda redirect to /personal/404.page, and cards-zalora-rewards-apps states no end date on its page (its published end date came from the rewards programme T&C PDF, which was not re-read).",
         "offer_sources": [
           "https://www.dbs.com.sg/personal/cards/offers/default.page",
           "https://www.dbs.com.sg/personal/cards/offers/1-for-1",
@@ -166,7 +166,7 @@
       "id": "sg-dbs",
       "legal_name": "DBS Bank Ltd",
       "name": "DBS Bank",
-      "offer_count": 337,
+      "offer_count": 411,
       "official_domains": [
         "dbs.com.sg"
       ],
