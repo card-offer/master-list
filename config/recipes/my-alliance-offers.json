@@ -1,0 +1,25 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-alliance-offers",
+  "owner": {"type": "issuer", "id": "my-alliance"},
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": ["https://www.alliancebank.com.my/promotions"],
+  "list": {
+    "item": "#Cards-tab div.hidden-content",
+    "key": "url",
+    "fields": {
+      "title": "h5.multi-line",
+      "url": "a.text-decoration-none@href",
+      "category_label": "label.rounded-pill",
+      "search_tag": "p.text-info-dark span",
+      "period": "p.mb-0 span.medium-bold",
+      "image_alt": "img@alt"
+    }
+  },
+  "detail": {"fields": {"heading": "h1", "terms": "div#productdetails"}, "text_selector": "div#productdetails"},
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "The Alliance Bank promotions page has five tabs (All, Banking, Cards, Financing, Alliance Privilege & Personal). All tiles of every tab are in the server-rendered HTML; the 'Load More' buttons only reveal tiles that are already there, so plain mode reads them without a browser. Only the Cards tab (#Cards-tab) is read, because the other tabs are deposit, account, financing and privilege offers. Tiles under /promotions/Cards/ whose title says 'Debit Card' are debit card offers and are not handed in. The tile 'Campaign period' line gives the listing period; take the offer dates from the offer page or its terms document when they differ. The hand-in source_key is the last part of the offer page path (single_offer_page). Some offer pages link a terms PDF under /Alliance/media/documents/Promotion/. Checked on 20 Dec 2026 against the listing saved by the 13 Nov 2026 run (25 Cards tiles, 5 of them debit card offers), because www.alliancebank.com.my answered HTTP 403 with a maintenance page to plain and headless requests on 20 Dec 2026."
+}
