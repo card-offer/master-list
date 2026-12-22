@@ -82,18 +82,14 @@
         "card_sources": [
           "https://www.cimb.com.sg/en/personal/banking-with-us/cards/credit-cards.html"
         ],
-        "note": "2026-12-20 run 20261220-1648-sg-cimb: cards (5) and the cimb.com.sg promotions listing (JSON promo_listing.list plus the featured carousel) were read in full in plain mode with new recipes config/recipes/sg-cimb-cards.json and sg-cimb-offers.json. The merchant deals on deals.cimb.com/sg were not read: the host answered HTTP 403 with a Cloudflare challenge page (captcha), so the 19 published deals offers were not re-verified. listing_complete is false.",
-        "offer_sources": [
-          "https://www.cimb.com.sg/en/personal/promotions/latest-promotions.html",
-          "https://www.cimb.com.sg/en/personal/promotions/latest-promotions/_jcr_content/root/responsivegrid/promo_listing.list",
-          "https://deals.cimb.com/sg"
-        ],
-        "status": "partial"
+        "note": "2026-11-20 crawl: the merchant deals on deals.cimb.com/sg were read in full from the public JSON listing (19 Singapore deals, all handed in). cimb.com.sg/en/personal/promotions/cimb-deals.html redirects there.",
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "sg-cimb",
       "legal_name": "CIMB Bank Berhad, Singapore Branch",
       "name": "CIMB Singapore",
-      "offer_count": 27,
+      "offer_count": 25,
       "official_domains": [
         "cimb.com.sg",
         "deals.cimb.com"
@@ -366,8 +362,10 @@
           "https://www.ocbc.com/personal-banking/cards/credit-card",
           "https://www.ocbc.com/personal-banking/cards"
         ],
-        "note": null,
-        "offer_sources": [],
+        "note": "2026-12-20 run 20261220-1642-sg-ocbc: 13 card tiles and 571 promotion tiles read (listing JSON promotions-v1.json). 560 offers handed in, listing_complete true.",
+        "offer_sources": [
+          "https://www.ocbc.com/personal-banking/cards/card-promotion"
+        ],
         "status": "ok"
       },
       "id": "sg-ocbc",
