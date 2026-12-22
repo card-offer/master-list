@@ -216,8 +216,8 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.errors(fixed), [])
 
     def test_name_with_a_bracket_is_refused(self):
-        row = offer(title="Example Kopi", merchant__name="Example Kopi (Johor Bahru)", merchant__outlet=None,
-                    merchant__name_quote="Example Kopi (Johor Bahru)", source_key="tile-9", source_key_basis="page_anchor")
+        row = offer(title="Example Kopi", merchant__name="Example Kopi (Travel Perks)", merchant__outlet=None,
+                    merchant__name_quote="Example Kopi (Travel Perks)", source_key="tile-9", source_key_basis="page_anchor")
         self.assert_error("ends with a bracket", row)
         fixed = offer(title="Example Kopi", merchant__outlet="Johor Bahru", source_key="tile-9", source_key_basis="page_anchor",
                       merchant__name_quote="Example Kopi (Johor Bahru)")
