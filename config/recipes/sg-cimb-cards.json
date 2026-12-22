@@ -1,0 +1,30 @@
+{
+  "recipe": "recipe/1",
+  "id": "sg-cimb-cards",
+  "owner": {"type": "issuer", "id": "sg-cimb"},
+  "country": "SG",
+  "purpose": "cards",
+  "mode": "plain",
+  "source": "json",
+  "start_urls": [
+    "https://www.cimb.com.sg/en/personal/banking-with-us/cards/credit-cards/_jcr_content/root/responsivegrid/product_listing_copy.list"
+  ],
+  "list": {
+    "item": "productDetailInfos",
+    "key": "url",
+    "fields": {
+      "name": "productName",
+      "url": "productPath",
+      "image_alt": "altText",
+      "description": "keyDescription",
+      "filters": "primaryFilter"
+    }
+  },
+  "detail": {
+    "fields": {"heading": "h1"},
+    "text_selector": "main"
+  },
+  "listing_kind": "issuer_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "The CIMB Singapore credit card listing https://www.cimb.com.sg/en/personal/banking-with-us/cards/credit-cards.html renders its tiles with Vue from this public JSON file (data-service-url of the product listing section), so the JSON file is the listing. Each item of productDetailInfos is one tile. On 20 Dec 2026 it held 5 tiles: CIMB Founders Card, CIMB Visa Signature, CIMB World Mastercard, CIMB Visa Infinite and CIMB AWSM Card, the same 5 as published. The other-credit-card-services pages (Balance Transfer, CashLite, i.Pay Plan) are services, not cards."
+}

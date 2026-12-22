@@ -133,6 +133,8 @@
    "type": "issuer",
    "purpose": "offers",
    "entry_urls": [
+    "https://www.cimb.com.sg/en/personal/promotions/latest-promotions.html",
+    "https://www.cimb.com.sg/en/personal/promotions/latest-promotions/_jcr_content/root/responsivegrid/promo_listing.list",
     "https://www.cimb.com.sg/en/personal/promotions.html"
    ],
    "status": "untested",
@@ -160,7 +162,9 @@
    "country": "SG",
    "type": "issuer",
    "purpose": "offers",
-   "entry_urls": [],
+   "entry_urls": [
+    "https://deals.cimb.com/sg"
+   ],
    "status": "untested",
    "full_crawl_order": 1,
    "suggested_by": null,
