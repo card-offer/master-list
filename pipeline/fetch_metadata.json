@@ -15133,5 +15133,7 @@
 {"url": "https://www.rhbgroup.com/btcx/index.html", "status": 200, "final_url": "https://www.rhbgroup.com/btcx/index.html", "fetched_at": "2026-12-20T14:53:38+07:00"},
 {"url": "https://www.rhbgroup.com/btonline/index.html", "status": 200, "final_url": "https://www.rhbgroup.com/btonline/index.html", "fetched_at": "2026-12-20T14:53:39+07:00"},
 {"url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "status": 403, "final_url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "fetched_at": "2026-12-20T16:08:03+08:00"},
-{"url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "status": 403, "final_url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "fetched_at": "2026-12-20T16:08:19+08:00"}
+{"url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "status": 403, "final_url": "https://www.alliancebank.com.my/personal/cards/credit-cards", "fetched_at": "2026-12-20T16:08:19+08:00"},
+{"url": "https://www.bankislam.com/promotions/", "status": 403, "final_url": "https://www.bankislam.com/promotions/", "fetched_at": "2026-12-20T16:10:55+08:00"},
+{"url": "https://www.bankislam.com/promotions/", "status": 403, "final_url": "https://www.bankislam.com/promotions/", "fetched_at": "2026-12-20T16:11:10+08:00"}
 ]

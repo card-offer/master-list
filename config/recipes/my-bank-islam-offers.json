@@ -1,0 +1,23 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-bank-islam-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "my-bank-islam"
+  },
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.bankislam.com/promotions/"
+  ],
+  "list": {
+    "item": "div.tab-pane div.promo-table p.txt-jam-red:has(a[href]:not([href=\"\"]))",
+    "fields": {
+      "title": ":scope",
+      "url": "a[href]@href"
+    }
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "note": "The promotions listing https://www.bankislam.com/promotions/ has four tabs on one page: All (#all), VISA (#visa), MasterCard (#mastercard) and 2026 Travel Specials (#travel); the hidden #payday pane is empty. Each tab is a grid table: one row of merchant logos, one row of offer titles (p.txt-jam-red, each linked to the offer page or the offer PDF under /wp-content/uploads/), and one row of promotion period lines. One item is one title cell. The period line is in the next table row in the same column, which a selector on the title cannot reach, so read the period from the listing text or from the offer page or PDF. Empty placeholder cells have no link and are not items. The All tab repeats the Amalmedik tile (debit card only, left out) and lists two Mardhiyyah Hotel tiles with the same URL: keep them apart by title, with source_key from the title only if no other basis exists. Mastercard and Visa tiles link straight to PDF summaries, which are the terms. Checked on 20 Dec 2026 against the listing saved by the 13 Nov 2026 run, because www.bankislam.com answered HTTP 403 to plain and headless requests on 20 Dec 2026."
+}
