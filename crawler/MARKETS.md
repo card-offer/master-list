@@ -25,3 +25,36 @@ Status: Complete with 4 blocked items awaiting maintainer decision (20 Dec 2026)
 7. **Network rows of the market in `crawler/FULL_CRAWL.md` (Track C) are done or reported with reason:**
    - Visa, JCB, UnionPay, American Express, and Diners Club: already done on `main`.
    - C1 Mastercard Priceless MY (`specials.priceless.com`): blocked; real-Chrome attempt with `--min-gap 30` hit 60s XHR timeout leaving "0 Offers" (set aside per section 10, awaiting maintainer decision).
+
+## Singapore (SG)
+
+Status: Complete with 2 blocked items awaiting maintainer decision (20 Dec 2026).
+
+1. **Every issuer has a card run, an offer run, and `crawl.status` (`ok` or `partial` with accepted reason):**
+   - `ok`: `sg-ocbc` (#187), `sg-standard-chartered` (#193), plus `sg-amex` (already `ok` on `main`).
+   - `partial` with accepted reason in `crawl.note`: `sg-icbc` (#183), `sg-boc` (#184), `sg-trust` (#185), `sg-cimb` (#186), `sg-citi` (#188), `sg-gxs` (#189), `sg-dcs` (#190), `sg-maribank` (#191), `sg-posb` (#192), `sg-uob` (#194), `sg-hsbc` (#195), `sg-maybank` (#196), `sg-dbs` (#197, #198).
+2. **Every issuer and network listing has a recipe in `config/recipes/`:**
+   - Added in PRs #185 (`sg-trust-offers.json`), #186 (`sg-cimb`), #187 (`sg-ocbc`), #188 (`sg-citi`), #189 (`sg-gxs`), #190 (`sg-dcs`), #191 (`sg-maribank`), #192 (`sg-posb`), #193 (`sg-standard-chartered`), #194 (`sg-uob`), #195 (`sg-hsbc`), #197 (`sg-dbs`).
+   - Already on `main`: `sg-amex`, `sg-boc`, `sg-icbc`, `sg-maybank-offers`, `sg-trust-cards`.
+   - Blocked (set aside per `crawler/NEXT_CRAWLS.md` section 10, awaiting maintainer decision): `sg-maybank-cards.json` (`www.maybank2u.com.sg` HTTP 403 / `ERR_ABORTED` / timeout; host not on `config/real_chrome_hosts.json`; reported in #196).
+3. **Last run of every listing has `listing_complete: true` or a reason in `run.blocked`:**
+   - PRs #183-#198. `sg-ocbc` finished 560 offers in #187, `sg-maybank` finished 459 offers in #196, and `sg-dbs` finished 406 offers across #197 and #198. Partial and blocked reasons are recorded in `run.blocked` and `crawl.note`.
+4. **Every card name in the market's missing-cards list is in the card file or reported with checked pages:**
+   - Covered in PRs #183-#198.
+   - `sg-dcs`: one Gain City DCS Mastercard added in #190. Three DeCard cards are on unofficial `www.thedecard.com` and were reported in #190.
+   - `sg-maybank`: card listing blocked by `www.maybank2u.com.sg` and reported in #196.
+5. **Every crawler flag in the market's list was re-read once against the offer's own terms:**
+   - Re-read in PRs #183-#198.
+   - `sg-ocbc`: `needs_review` went from 55 to 17 in #187.
+   - Flagged review items are recorded in #192, #194, #195, and #198.
+6. **No offer in the market has `merchant_name_source: legacy_title_parse`, and no merchant name is an offer heading:**
+   - `sg-icbc` (2 legacy merchant names): 2/2 resolved in #183.
+   - `sg-ocbc` (74 legacy merchant names): 74/74 resolved in #187.
+7. **Network rows of the market in `crawler/FULL_CRAWL.md` (Track C) are done or reported with reason:**
+   - Visa, JCB, UnionPay, American Express, and Diners Club: already done on `main`.
+   - C2 Mastercard Priceless SG (`specials.priceless.com/en-sg/homepage`): blocked. HTTP 403 `bot_wall` on plain and headless. A single real-Chrome attempt with `--min-gap 30` hit a 150s timeout (set aside per section 10, awaiting maintainer decision).
+
+### Blocked items (set aside per section 10)
+
+1. `C2 Mastercard Priceless SG` (`specials.priceless.com/en-sg/homepage` HTTP 403 `bot_wall` on plain and headless; 150s timeout on a single real-Chrome attempt with `--min-gap 30`).
+2. `sg-maybank-cards.json` (`www.maybank2u.com.sg` blocked the card listing via HTTP 403 / `ERR_ABORTED` / timeout; host not on `config/real_chrome_hosts.json`; documented in PR #196).
