@@ -406,11 +406,8 @@
         "card_sources": [
           "https://www.icbcmy.com/en/column/1438058793715253368.html"
         ],
-        "note": "2026-12-20 run 20261220-1534-my-icbc: card listing read completely (2 cards, recipe config/recipes/my-icbc-cards.json), 2 cards handed in again with no change. Offer recipe config/recipes/my-icbc-offers.json reads the News list (/en/column/1438058489762431140.html) and the Notice list (/en/column/1438058492186738902.html). Both lists load their postings from papi.icbc.com.cn, which is not in official_domains; the posting tables are empty in the official HTML and stayed on the loading text in headless browser mode. No offer listing could be read, so listing_complete is false and status stays partial.",
-        "offer_sources": [
-          "https://www.icbcmy.com/en/column/1438058489762431140.html",
-          "https://www.icbcmy.com/en/column/1438058492186738902.html"
-        ],
+        "note": "Cards are on one Credit Card page. The News and Notice lists load their postings from papi.icbc.com.cn, which is not in official_domains, so no offer listing could be read.",
+        "offer_sources": [],
         "status": "partial"
       },
       "id": "my-icbc",
@@ -502,14 +499,17 @@
         "card_sources": [
           "https://www.muamalat.com.my/card/personal/credit-card-i/"
         ],
-        "note": null,
-        "offer_sources": [],
+        "note": "2026-12-20 run 20261220-1616-my-muamalat: plain HTTP 200 on www.muamalat.com.my. Card listing read completely (8 cards). Offer listing is the All tab https://www.muamalat.com.my/promotions/ (47 tiles); the Card tab https://www.muamalat.com.my/promotions/card/ has 43 tiles and leaves out KLOOK Year End Holiday. Recipes: config/recipes/my-muamalat-cards.json and config/recipes/my-muamalat-offers.json.",
+        "offer_sources": [
+          "https://www.muamalat.com.my/promotions/",
+          "https://www.muamalat.com.my/promotions/card/"
+        ],
         "status": "ok"
       },
       "id": "my-muamalat",
       "legal_name": "Bank Muamalat Malaysia Berhad",
       "name": "Bank Muamalat",
-      "offer_count": 20,
+      "offer_count": 22,
       "official_domains": [
         "muamalat.com.my"
       ],

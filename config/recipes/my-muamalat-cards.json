@@ -1,0 +1,34 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-muamalat-cards",
+  "owner": {
+    "type": "issuer",
+    "id": "my-muamalat"
+  },
+  "country": "MY",
+  "purpose": "cards",
+  "mode": "plain",
+  "start_urls": [
+    "https://www.muamalat.com.my/card/personal/credit-card-i/"
+  ],
+  "list": {
+    "item": "div.sliderproducttabs div.card.card-product.creditcard:has(a[href*=\"/card/personal/credit-card-i/\"])",
+    "key": "url",
+    "fields": {
+      "name": "h3.card-title a",
+      "url": "h3.card-title a@href",
+      "image": "img.card-img-top@src",
+      "summary": "div.card-text",
+      "tile_text": ":scope"
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1"
+    },
+    "text_selector": "div.page-personal-card"
+  },
+  "listing_kind": "issuer_card_listing",
+  "detail_kind": "issuer_product_page",
+  "note": "The personal Credit Card-i listing https://www.muamalat.com.my/card/personal/credit-card-i/ is plain WordPress HTML. The page repeats its product tiles: a search results grid (#searchresults) near the top and a related products carousel (div.sliderproducttabs) near the bottom. The item selector reads only the carousel. It keeps tiles whose title link is under /card/personal/credit-card-i/, so the 'Manage Overseas & Online Card Transactions' service tile is not an item. Business cards are linked only from the menu and are out of scope."
+}
