@@ -89,7 +89,7 @@
       "id": "sg-cimb",
       "legal_name": "CIMB Bank Berhad, Singapore Branch",
       "name": "CIMB Singapore",
-      "offer_count": 25,
+      "offer_count": 28,
       "official_domains": [
         "cimb.com.sg",
         "deals.cimb.com"
@@ -112,9 +112,9 @@
         "card_sources": [
           "https://www.citibank.com.sg/credit-cards/"
         ],
-        "note": null,
+        "note": "2026-12-20 crawl: 8 cards re-verified on www.citibank.com.sg; 18 current offers published (3 new). Merchant deals linked from the all-promo Cards tab (Citi World Privileges, Shop Smart with Citi, Citi Gourmet Pleasures) are on citiworldprivileges.com, which is not in official_domains, so they were not read. The Learn More links of the PremierMiles and Cash Back Card tiles go to www1.citibank.com.sg, which is not in official_domains, so they were not followed; both product pages were read on www.citibank.com.sg instead. listing_complete is false.",
         "offer_sources": [],
-        "status": "ok"
+        "status": "partial"
       },
       "id": "sg-citi",
       "legal_name": "Citibank Singapore Limited",
@@ -362,10 +362,8 @@
           "https://www.ocbc.com/personal-banking/cards/credit-card",
           "https://www.ocbc.com/personal-banking/cards"
         ],
-        "note": "2026-12-20 run 20261220-1642-sg-ocbc: 13 card tiles and 571 promotion tiles read (listing JSON promotions-v1.json). 560 offers handed in, listing_complete true.",
-        "offer_sources": [
-          "https://www.ocbc.com/personal-banking/cards/card-promotion"
-        ],
+        "note": null,
+        "offer_sources": [],
         "status": "ok"
       },
       "id": "sg-ocbc",
