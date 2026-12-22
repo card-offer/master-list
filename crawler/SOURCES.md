@@ -169,7 +169,7 @@ There are 272 rows in `crawler/sources.json`. Counts by country: HK 52, ID 38, M
 | 50 | HK | issuer | cards | HSBC Hong Kong | `redhotoffers.hsbc.com.hk` | untested |  |
 | 50 | HK | issuer | offers | HSBC Hong Kong | `redhotoffers.hsbc.com.hk` | untested |  |
 | 51 | HK | issuer | cards | Bank of China (Hong Kong) | `bochk.com` | untested | https://www.bochk.com/en/creditcard.html, https://www.bochk.com/dam/boccreditcard/cardproductlisting/eng/index.html |
-| 51 | HK | issuer | offers | Bank of China (Hong Kong) | `bochk.com` | untested |  |
+| 51 | HK | issuer | offers | Bank of China (Hong Kong) | `bochk.com` | untested | https://www.bochk.com/en/creditcard/promotions/offers.html, https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/?category=dining, https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/shopping/, https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/beauty/, https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/lifestyle/, https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/online/, https://www.bochk.com/creditcard/promo/offer_yro/hk/eng/pet/, https://www.bochk.com/creditcard/promo/offer_yro/mc/eng/?category=dining |
 | 51 | HK | issuer | cards | Bank of China (Hong Kong) | `boci.com.hk` | untested |  |
 | 51 | HK | issuer | offers | Bank of China (Hong Kong) | `boci.com.hk` | untested |  |
 | 52 | TH | issuer | cards | Lotus's Money | `lotussmoney.com` | untested | https://www.lotussmoney.com/credit-card |
