@@ -284,7 +284,7 @@
       "id": "my-bsn",
       "legal_name": "Bank Simpanan Nasional",
       "name": "BSN",
-      "offer_count": 38,
+      "offer_count": 43,
       "official_domains": [
         "bsn.com.my"
       ],
@@ -499,17 +499,14 @@
         "card_sources": [
           "https://www.muamalat.com.my/card/personal/credit-card-i/"
         ],
-        "note": "2026-12-20 run 20261220-1616-my-muamalat: plain HTTP 200 on www.muamalat.com.my. Card listing read completely (8 cards). Offer listing is the All tab https://www.muamalat.com.my/promotions/ (47 tiles); the Card tab https://www.muamalat.com.my/promotions/card/ has 43 tiles and leaves out KLOOK Year End Holiday. Recipes: config/recipes/my-muamalat-cards.json and config/recipes/my-muamalat-offers.json.",
-        "offer_sources": [
-          "https://www.muamalat.com.my/promotions/",
-          "https://www.muamalat.com.my/promotions/card/"
-        ],
+        "note": null,
+        "offer_sources": [],
         "status": "ok"
       },
       "id": "my-muamalat",
       "legal_name": "Bank Muamalat Malaysia Berhad",
       "name": "Bank Muamalat",
-      "offer_count": 22,
+      "offer_count": 20,
       "official_domains": [
         "muamalat.com.my"
       ],

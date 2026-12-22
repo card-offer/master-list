@@ -1,0 +1,37 @@
+{
+  "recipe": "recipe/1",
+  "id": "my-bsn-offers",
+  "owner": {
+    "type": "issuer",
+    "id": "my-bsn"
+  },
+  "country": "MY",
+  "purpose": "offers",
+  "mode": "browser",
+  "settle_ms": 4000,
+  "start_urls": [
+    "https://www.bsn.com.my/page/credit-card-promotions"
+  ],
+  "list": {
+    "item": "#annc-widget-promotion div.post-box",
+    "key": "slug",
+    "fields": {
+      "title": "div.post-box-title",
+      "url": "a.post-box-discover@href",
+      "slug": {
+        "selector": "a.post-box-discover",
+        "output": "@href",
+        "regex": "/page/([^?#]+)"
+      }
+    }
+  },
+  "detail": {
+    "fields": {
+      "heading": "h1"
+    },
+    "text_selector": "body"
+  },
+  "listing_kind": "issuer_promotion_listing",
+  "detail_kind": "issuer_promotion_page",
+  "note": "The Cards Promotions / Campaigns listing loads its tiles from a same-origin POST to /api/highlight-page (type promotion, cat_id 1027, limit 9) that the page makes itself, so mode is browser. The listing is paginated (6 pages of up to 9 tiles on 20 Dec 2026). The pager buttons replace the tiles and do not change the URL, and recipe.py keeps only the last rendered document, so one recipe run reads page 1 only. Read pages 2 and later by clicking the next button in a browser session through pipeline/fetcher.py and saving each page. Offer links carry a csrt query value; drop the query. Terms are PDF files linked from each offer page. The fetcher classes every bsn.com.my page as captcha because the pages embed the invisible reCAPTCHA of the site forms; the page text is the public listing."
+}
