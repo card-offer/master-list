@@ -233,22 +233,14 @@
         "card_sources": [
           "https://www.hsbc.com.sg/credit-cards/"
         ],
-        "note": "2026-12-20 run 20261220-1718-sg-hsbc: card and offer recipes config/recipes/sg-hsbc-cards.json (plain) and sg-hsbc-offers.json (browser, scroll). 7 cards handed in again. The www.hsbc.com.sg card promotion listings (hub, dining, travel-leisure, lifestyle-shopping, daily-spend, dempsey) were read in full: 148 offer pages, 195 deals, plus 6 campaign and sign-up offers, 201 handed in. cardpromotions.hsbc.com.sg did not answer (TLS connection closed on plain requests and in headless Chromium). Its /premier/ (Premier Fastest Fingers Campaign) and /split (PayLater) pages are linked only on that host, and the www paths returned 404, so they were not read. The SPM sign-up page was refused by the fetcher as login_required. listing_complete is false.",
-        "offer_sources": [
-          "https://www.hsbc.com.sg/card-promotions/",
-          "https://www.hsbc.com.sg/card-promotions/dining/",
-          "https://www.hsbc.com.sg/card-promotions/travel-leisure/",
-          "https://www.hsbc.com.sg/card-promotions/lifestyle-shopping/",
-          "https://www.hsbc.com.sg/card-promotions/daily-spend/",
-          "https://www.hsbc.com.sg/card-promotions/dempsey/",
-          "https://www.hsbc.com.sg/promotions/credit-cards/"
-        ],
-        "status": "partial"
+        "note": null,
+        "offer_sources": [],
+        "status": "ok"
       },
       "id": "sg-hsbc",
       "legal_name": "HSBC Bank (Singapore) Limited",
       "name": "HSBC Singapore",
-      "offer_count": 202,
+      "offer_count": 24,
       "official_domains": [
         "cardpromotions.hsbc.com.sg",
         "hsbc.com.sg"
@@ -333,14 +325,14 @@
         "card_sources": [
           "https://www.maybank2u.com.sg/en/personal/cards/credit-cards/index.page"
         ],
-        "note": null,
+        "note": "Offers: the promotions listing on cardspromo.maybank2u.com.sg was read completely (455 tiles, all detail pages) on 20 Dec 2026, and 459 offers were handed in. Cards: the card listing on www.maybank2u.com.sg could not be read (plain request HTTP 403 Access Denied, headless browser net::ERR_ABORTED, plain retry timed out; real Chrome is not approved for this host), so the card recipe config/recipes/sg-maybank-cards.json was not written and no cards were handed in.",
         "offer_sources": [],
-        "status": "ok"
+        "status": "partial"
       },
       "id": "sg-maybank",
       "legal_name": "Maybank Singapore Limited",
       "name": "Maybank Singapore",
-      "offer_count": 382,
+      "offer_count": 463,
       "official_domains": [
         "cardspromo.maybank2u.com.sg",
         "maybank2u.com.sg"
