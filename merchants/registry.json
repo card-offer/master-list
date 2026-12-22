@@ -1,6 +1,6 @@
 {
   "count": 5619,
-  "generated_at": "2026-12-20T09:35:56+00:00",
+  "generated_at": "2026-12-20T09:45:45+00:00",
   "schema_version": "0.3.0",
   "items": [
     {"aliases":[],"categories":["shopping"],"countries":["MY"],"id":"1-utama-shopping-centre","name":"1 Utama Shopping Centre","offer_ids":["my-hsbc-be39f30736"],"official_domain":null,"verified":false},
@@ -795,7 +795,7 @@
     {"aliases":[],"categories":["dining"],"countries":["ID"],"id":"buzo-izakaya","name":"Buzo Izakaya","offer_ids":["id-network-jcb-18c1c67c7b"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["hotel"],"countries":["TH"],"id":"bwh-hotels","name":"BWH Hotels","offer_ids":["th-aeon-2fef40cf10","th-aeon-30df05db1b","th-aeon-908d0d5d45","th-aeon-c75c23f37e"],"official_domain":"bestwestern.co.th","verified":true},
     {"aliases":[],"categories":["shopping"],"countries":["HK"],"id":"c-p-u","name":"C.P.U.","offer_ids":["hk-dah-sing-9a471f9fca","hk-dbs-20e19b63ce"],"official_domain":"sportshouse.com","verified":true},
-    {"aliases":[],"categories":["travel"],"countries":["SG"],"id":"cable-car-skydining","name":"Cable Car SkyDining","offer_ids":["sg-icbc-58a08bee8a"],"official_domain":null,"verified":false},
+    {"aliases":[],"categories":["travel"],"countries":["SG"],"id":"cable-car-skydining","name":"Cable Car SkyDining","offer_ids":["sg-icbc-58a08bee8a","sg-icbc-a27c6928b7"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["cafe"],"countries":["MY"],"id":"cafa-chef-wan","name":"CafÃ© Chef Wan","offer_ids":["my-hsbc-569fce9c9a"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["health"],"countries":["PH"],"id":"cafe-1228-by-new-world-makati-hotel","name":"Cafe 1228 by New World Makati Hotel","offer_ids":["ph-bpi-ef1d197d1a"],"official_domain":"banko.com.ph","verified":true},
     {"aliases":[],"categories":["cafe"],"countries":["TH"],"id":"cafe-amazon","name":"Café Amazon","offer_ids":["th-gsb-17955ee04d"],"official_domain":null,"verified":false},
@@ -4415,7 +4415,7 @@
     {"aliases":[],"categories":["beauty","health"],"countries":["SG"],"id":"sbcc-womens-clinic","name":"SBCC Women's Clinic","offer_ids":["sg-ocbc-54b0f0ff5f"],"official_domain":"sbcc.sg","verified":true},
     {"aliases":[],"categories":["instalment"],"countries":["ID"],"id":"scandia","name":"SCANDIA","offer_ids":["id-hsbc-2d34c718c5"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["dining"],"countries":["TH"],"id":"scarletta-pasta-bar","name":"Scarletta Pasta Bar","offer_ids":["th-ktc-814bfe3d5a"],"official_domain":null,"verified":false},
-    {"aliases":[],"categories":["beauty"],"countries":["SG"],"id":"scentopia","name":"Scentopia","offer_ids":["sg-icbc-11073183b7"],"official_domain":null,"verified":false},
+    {"aliases":[],"categories":["beauty","travel"],"countries":["SG"],"id":"scentopia","name":"Scentopia","offer_ids":["sg-icbc-11073183b7","sg-icbc-a27c6928b7"],"official_domain":null,"verified":false},
     {"aliases":[],"categories":["shopping"],"countries":["PH"],"id":"scoop-proj-by-paperdolls","name":"Scoop Proj by Paperdolls","offer_ids":["ph-metrobank-e63a55e246"],"official_domain":null,"verified":false},
     {"aliases":["SCOOTERZ MALAYSIA"],"categories":["automotive","travel"],"countries":["MY"],"id":"scooterz","name":"Scooterz Malaysia","offer_ids":["my-rhb-42f1b8a0a4"],"official_domain":"scooterzmalaysia.com","verified":true},
     {"aliases":[],"categories":["dining"],"countries":["PH"],"id":"scorched-smokehouse","name":"Scorched Smokehouse","offer_ids":["ph-rcbc-1d815028ae"],"official_domain":null,"verified":false},
