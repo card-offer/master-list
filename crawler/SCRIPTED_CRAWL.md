@@ -14,20 +14,20 @@ Hosted scraping APIs work in the same way: the client sends extraction rules (CS
 | Next pages | `pagination.next` (a selector) or `pagination.url_template` with `{n}` |
 | Do not fetch the same thing again for nothing | `diff` and `carry`: an unchanged offer is copied from the last hand-in after a script check |
 
-What is not copied, because `crawler/HARD_SITES.md` section 3 forbids it: rotating or residential proxies, a change of IP or country, stealth browser plugins, captcha solving, and parallel requests to one host. Every request of a recipe goes through `pipeline/fetcher.py`, so `robots.txt`, the 1.5 second gap, the official hosts, the real-Chrome list and the private log all apply.
+What is not copied, because `crawler/HARD_SITES.md` section 3 forbids it: rotating or residential proxies, a change of IP or country, stealth browser plugins, captcha solving, and parallel requests to one host. Every request of a recipe goes through `pipeline/crawl/fetcher.py`, so `robots.txt`, the 1.5 second gap, the official hosts, the real-Chrome list and the private log all apply.
 
 ## 2. The weekly cycle for one listing
 
 ```bash
-python pipeline/recipe.py run config/recipes/<id>.json
+python pipeline/crawl/recipe.py run config/recipes/<id>.json
 ```
 
 ```bash
-python pipeline/recipe.py diff raw/extract/<id>/<run_id>.json
+python pipeline/crawl/recipe.py diff raw/extract/<id>/<run_id>.json
 ```
 
 ```bash
-python pipeline/recipe.py carry raw/extract/<id>/<run_id>.json raw/observations/<cc>/<issuer>/<last_run>.json
+python pipeline/crawl/recipe.py carry raw/extract/<id>/<run_id>.json raw/observations/<cc>/<issuer>/<last_run>.json
 ```
 
 1. `run` fetches the listing, the next pages and the detail pages, and writes `raw/extract/<id>/<run_id>.json`. It keeps the text of each page under `raw/pages/`.
@@ -42,7 +42,7 @@ Items in `gone` were in the last run and are not on the listing now. Do not hand
 
 Write the recipe at the first run of a listing, and commit it under `config/recipes/<id>.json` in the same pull request. Use the id `<owner id>-<purpose>`, for example `sg-dbs-offers` or `network-mastercard-my-offers`. The file must match `schema/recipe.schema.json`.
 
-1. Probe the listing with `pipeline/fetcher.py probe` (see `crawler/HARD_SITES.md`). Keep the page that the probe saves under `raw/probes/`.
+1. Probe the listing with `pipeline/crawl/fetcher.py probe` (see `crawler/HARD_SITES.md`). Keep the page that the probe saves under `raw/probes/`.
 2. In that saved page, find the element that holds one offer tile. That is `list.item`.
 3. Inside the tile, find the merchant name, the link to the offer page, the benefit text and the date text. Each is a field rule.
 4. If the listing has more pages, give `pagination`. If it has a "load more" control, use `mode: browser` and `actions.expand_selector`.
@@ -51,7 +51,7 @@ Write the recipe at the first run of a listing, and commit it under `config/reci
 7. Test the recipe on the saved page. No fetch is made:
 
 ```bash
-python pipeline/recipe.py check config/recipes/<id>.json raw/probes/<saved page>.html
+python pipeline/crawl/recipe.py check config/recipes/<id>.json raw/probes/<saved page>.html
 ```
 
 The check prints the item count and the first items, and warns about a field that is empty on every item. Correct the selectors until the count is the same as the number of tiles you see on the page.
@@ -105,7 +105,7 @@ The script reads every tile. The model reads at most 300 offers in one run. A lo
 2. Part 2 and later: `run`, `diff`, then `carry` with every earlier part file of the same listing:
 
 ```bash
-python pipeline/recipe.py carry raw/extract/<id>/<run_id>.json raw/observations/<cc>/<issuer>/<part1>.json raw/observations/<cc>/<issuer>/<part2>.json
+python pipeline/crawl/recipe.py carry raw/extract/<id>/<run_id>.json raw/observations/<cc>/<issuer>/<part1>.json raw/observations/<cc>/<issuer>/<part2>.json
 ```
 
    `carry` copies each unchanged offer from any part. The todo file lists the items that no part handed in yet, together with the new and changed items. Read at most 300 of them.

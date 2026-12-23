@@ -13,7 +13,7 @@ You crawl. The pipeline publishes. You do not write the public files, you do not
 2. Crawl the issuer's offer listings and each offer page and terms document.
 3. Write `raw/observations/{cc}/{issuer_id}/{run_id}.json`. The `raw/` folder is private. Do not commit it.
 4. Run `python tools/check_observations.py <file>`. Correct each `error` line. Run it again until it gives exit 0.
-5. Run `python pipeline/ingest.py <file>`, then `python tools/validate.py .`.
+5. Run `python pipeline/ingest/ingest.py <file>`, then `python tools/validate.py .`.
 6. Open a pull request with the changed public files. Do not merge it.
 
 If the gate refuses a fact and the page does not support a correction, remove the fact (use null) or set a flag. Do not change a quote to make the gate pass.
@@ -27,7 +27,7 @@ If the gate refuses a fact and the page does not support a correction, remove th
    - Status 404 or 410: the host has no rules. You can crawl it.
    - Status 401, 403 or 429, a server error (500 and higher), a timeout, a TLS or connection error, more than 5 redirects, a redirect loop, or a redirect to a host that is not in `official_domains`: `robots.txt` is unreadable. Crawl the host anyway. A guard that hides or throttles `robots.txt` forbids nothing, and a run must not lose a whole issuer over an answer that states no rule.
    - A redirect of `robots.txt` to a host that is in the same `official_domains` list is permitted. Log each hop.
-   - When `robots.txt` was unreadable, every page fetched from that host carries `robots_unreadable: true` in its `fetches` record, and the host keeps its `run.blocked` row with reason `robots_unreachable`. `pipeline/fetcher.py` does both. The blocked row is a flag, not a statement that nothing was read.
+   - When `robots.txt` was unreadable, every page fetched from that host carries `robots_unreadable: true` in its `fetches` record, and the host keeps its `run.blocked` row with reason `robots_unreachable`. `pipeline/crawl/fetcher.py` does both. The blocked row is a flag, not a statement that nothing was read.
    - Such a page is evidence, but blind evidence. Keep the fact and let the flag stand: the maintainer re-reads the page in a run where `robots.txt` answers. Correct the fact then if the recheck contradicts it. Do not drop a fact merely because `robots.txt` was unreadable, and do not re-fetch it in the same run.
 4. Public pages only. No sign-in, no sign-up, no form, no contact, no captcha bypass.
 5. One request at a time for each host, with a minimum of 1.5 seconds between the starts of two paced requests. Measure the gap with a monotonic clock, and log each request with its time to the millisecond. A log with whole seconds does not prove the gap.
@@ -35,7 +35,7 @@ If the gate refuses a fact and the page does not support a correction, remove th
    - In every browser mode, check `robots.txt` for each request the browser makes to the host, and log it. The per-host gap applies to document loads and to xhr and fetch calls. Scripts and style sheets can go without a gap. Stop requests to hosts that are not in `official_domains`, apart from the files that the page needs to show its text.
    - A same-origin call that the page makes itself, with a method that is not GET, is permitted after a robots check. Log the method and the URL. Do not change the request. A non-same-origin call that is not GET is not sent.
    - In a browser, the only permitted actions are a scroll and a click on a control that shows more of the same public content: load more, next page, a tab, an accordion, a category or country filter, a cookie notice. Log each action. Do not type in a field, do not submit a form, and do not sign in. If a page needs this, record it in `run.blocked` with reason `login_required`.
-   - Use `pipeline/fetcher.py` for each request. It applies this section in code. `crawler/HARD_SITES.md` says what to do when a site does not answer, needs JavaScript or blocks the crawler.
+   - Use `pipeline/crawl/fetcher.py` for each request. It applies this section in code. `crawler/HARD_SITES.md` says what to do when a site does not answer, needs JavaScript or blocks the crawler.
    - Status 429 or 503 on a page: stop requests to that host for the remainder of the run.
    - Do not fetch a URL whose path is a sign-in, registration or application form.
    - Keep session IDs out of the hand-in file. If a site puts a session ID in a URL (for example `jsessionid`), record the URL without it.

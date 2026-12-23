@@ -35,7 +35,7 @@ To propose a new official site for the crawl list, open a GitHub issue with the 
 A maintainer then triages the issue:
 
 1. Confirm that the host is the organisation's own official domain, and that the page is not an aggregator or comparison site. Suggestions that are not official are declined.
-2. Probe the page with `pipeline/fetcher.py`, following `crawler/RULES.md` v3 and `crawler/HARD_SITES.md`.
+2. Probe the page with `pipeline/crawl/fetcher.py`, following `crawler/RULES.md` v3 and `crawler/HARD_SITES.md`.
 3. If the site belongs on the list, open a pull request that adds it to `crawler/sources.json` (see `crawler/SOURCES.md`). The new row uses status `untested`, or the probe class (`ok`, `js_shell`, `bot_wall`, or `network_unreachable`) when the probe recorded one. Link the issue in the `suggested_by` field.
 4. The change needs a review from the CODEOWNERS maintainer before it is merged.
 

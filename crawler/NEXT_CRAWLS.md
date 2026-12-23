@@ -10,14 +10,14 @@ You are the crawler for https://github.com/card-offer/master-list. Finish one ma
 
 ## 0. Before each run
 
-1. Pull `main`. Read `crawler/RULES.md`, `crawler/HARD_SITES.md`, `crawler/SCRIPTED_CRAWL.md` and this file again. They change.
-2. The user agent is desktop Chrome. `pipeline/fetcher.py` sends it by default. Do not set `CRAWLER_USER_AGENT`.
+1. Pull `main`. Read `crawler/RULES.md`, `crawler/HARD_SITES.md`, `crawler/SCRIPTED_CRAWL.md` and this file again. They change. The scripts moved on 23 Dec 2026: use `pipeline/crawl/` and `pipeline/ingest/`.
+2. The user agent is desktop Chrome. `pipeline/crawl/fetcher.py` sends it by default. Do not set `CRAWLER_USER_AGENT`.
 3. Real-Chrome mode is permitted only for the hosts in `config/real_chrome_hosts.json`. Use it only after plain and browser mode fail, one attempt per host, with `--min-gap 30`.
 4. Use only hosts in the issuer's or the network's `official_domains`. If an official page links to a host that is not on that list, report the host. Do not crawl it.
 5. Use a recipe for every listing (`crawler/SCRIPTED_CRAWL.md`). If the issuer has no recipe, write it in this run and commit it with the run. From the second run on, read only the items that `diff` and `carry` give you.
 6. The model reads at most 300 offers in one run. Offers that `carry` copies do not count. A longer listing is finished in part runs (`crawler/SCRIPTED_CRAWL.md` section 6).
 7. Set the issuer's `crawl.status` in `{cc}/issuers.json` in every run: `ok` when the cards and every offer listing were read completely, `partial` when a part could not be read, with the reason in `crawl.note`.
-8. After each run: `python tools/check_observations.py <file>` until exit 0, then `python pipeline/ingest.py <file>`, then `python tools/validate.py .`, then the pull request. Give the report in section 11 of `crawler/COMPLETE_INSTRUCTION.md`, with the counts of `run`, `diff` and `carry`.
+8. After each run: `python tools/check_observations.py <file>` until exit 0, then `python pipeline/ingest/ingest.py <file>`, then `python tools/validate.py .`, then the pull request. Give the report in section 11 of `crawler/COMPLETE_INSTRUCTION.md`, with the counts of `run`, `diff` and `carry`.
 9. A run that only finds what was already published is still a run. Hand it in, so `last_seen` and `checked_at` move forward.
 
 ## 1. When a market is complete
@@ -30,7 +30,7 @@ A market is complete when all of these are true. Then open one pull request name
 4. Every card name in the market's "missing cards" list is either in the card file, or reported with the pages you checked.
 5. Every crawler flag in the market's list was re-read once against the offer's own terms.
 6. No offer in the market has `merchant_name_source: legacy_title_parse`, and no merchant name is an offer heading.
-7. The network rows of the market in `crawler/FULL_CRAWL.md` (Track C) are done, or reported with the reason.
+7. The network rows of the market in `crawler/CRAWL_ORDER.md` (Track C) are done, or reported with the reason.
 
 Inside a market, do the tasks in the order listed. Small flags (1 to 4 offers) are re-read in the next normal run of that issuer; do not make a run for them alone.
 
@@ -115,7 +115,7 @@ Blocked, do not try again until the maintainer answers: C2 Mastercard Priceless,
 5. `end_date_past_horizon`: an end date more than 24 months ahead. Check that the date is the end of the offer, and not a card fee date, a programme date or a rate change date. If the terms state it as the end of the offer, keep the date and the flag.
 6. `amount_unclear`: give the amount and the currency only when the quote states them. Otherwise give null with the reason.
 7. Merchant names: the brand only (`crawler/RULES.md` section 3). No offer words, no campaign names, no bracket at the end. `name_checked` does not permit a place in a bracket: when `carry` copies an old hand-in with such a name, move the place to `outlet`.
-8. A crawl pull request changes data, recipes and issuer records only. Do not change `pipeline/`, `tools/`, `config/merchant_rules.json`, `crawler/RULES.md` or `tests/`. If a rule or a test is wrong, say so in the report.
+8. A crawl pull request changes data, recipes and issuer records only. The ingest also writes the counts in `README.md`: commit that change, and if it conflicts with `main`, run `python tools/build_readme.py`. Do not change `pipeline/`, `tools/`, `config/merchant_rules.json`, `crawler/RULES.md` or `tests/`. If a rule or a test is wrong, say so in the report.
 9. A crawl run changes the files of its own issuer only. PR 187 (`sg-ocbc`) also changed `sg-cimb`.
 
 ## 9. After all six markets

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The reference fetcher for the crawler. It applies section 2 of crawler/RULES.md in code.
 
-    python pipeline/fetcher.py probe <issuer_id> <url>       one page, with a report of what the site did
-    python pipeline/fetcher.py probe <issuer_id> <url> --browser
-    python pipeline/fetcher.py probe <issuer_id> <url> --real-chrome --min-gap 30
-    python pipeline/fetcher.py probe --url <url> --country <cc> --real-chrome --min-gap 30
+    python pipeline/crawl/fetcher.py probe <issuer_id> <url>       one page, with a report of what the site did
+    python pipeline/crawl/fetcher.py probe <issuer_id> <url> --browser
+    python pipeline/crawl/fetcher.py probe <issuer_id> <url> --real-chrome --min-gap 30
+    python pipeline/crawl/fetcher.py probe --url <url> --country <cc> --real-chrome --min-gap 30
 
 Use this module for every request of a crawl. Do not make a request to a crawl host by any other path.
 
@@ -449,7 +449,7 @@ def find_chrome():
 def load_real_chrome_hosts(root=None):
     """Hosts the maintainer approved for real-Chrome mode, from config/real_chrome_hosts.json."""
     if root is None:
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     path = os.path.join(root, "config", "real_chrome_hosts.json")
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
@@ -492,7 +492,7 @@ def chrome_profile_dir():
     chosen = os.environ.get("CRAWLER_CHROME_PROFILE")
     if chosen:
         return chosen
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     return os.path.join(root, ".cache", "chrome-profile")
 
 
@@ -1306,7 +1306,7 @@ def main(argv):
     if len(argv) < 2 or argv[1] != "probe":
         print(__doc__)
         return 2
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     agent = os.environ.get("CRAWLER_USER_AGENT") or CHROME_USER_AGENT
     try:
         label, url, domains = resolve_probe(root, argv)

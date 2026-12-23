@@ -1,5 +1,5 @@
 {
-  "description": "Official hosts of census banks that are not issuers in the repository yet. pipeline/fetcher.py accepts them for a census probe with --url and --country. They are not sources for card or offer facts. The maintainer accepted these hosts on 20 Nov 2026, including krungthai.com for Krung Thai Bank (ktb.co.th redirects to it). A bank that becomes an issuer moves to {cc}/issuers.json.",
+  "description": "Official hosts of census banks that are not issuers in the repository yet. pipeline/crawl/fetcher.py accepts them for a census probe with --url and --country. They are not sources for card or offer facts. The maintainer accepted these hosts on 20 Nov 2026, including krungthai.com for Krung Thai Bank (ktb.co.th redirects to it). A bank that becomes an issuer moves to {cc}/issuers.json.",
   "items": [
     {
       "country": "PH",

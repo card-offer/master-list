@@ -7,24 +7,24 @@ An unreadable `robots.txt` is not a no: it states no rule, so the host is crawle
 
 ## 1. The tool
 
-Make every request with `pipeline/fetcher.py`. It reads `robots.txt` first, keeps 1.5 seconds between paced requests to one host (raise it with `--min-gap` or `CRAWLER_MIN_GAP`; do not go under 1.5), stops at hosts that are not official, and writes each request to a private log with its start time to the millisecond. Every log line includes `mode` (`plain`, `browser` or `real_chrome`) and `min_gap_s`. The per-host gap applies to document loads and to xhr and fetch calls, in every browser mode. Scripts and style sheets can go without a gap. A probe also keeps the page text in a private file under `raw/`.
+Make every request with `pipeline/crawl/fetcher.py`. It reads `robots.txt` first, keeps 1.5 seconds between paced requests to one host (raise it with `--min-gap` or `CRAWLER_MIN_GAP`; do not go under 1.5), stops at hosts that are not official, and writes each request to a private log with its start time to the millisecond. Every log line includes `mode` (`plain`, `browser` or `real_chrome`) and `min_gap_s`. The per-host gap applies to document loads and to xhr and fetch calls, in every browser mode. Scripts and style sheets can go without a gap. A probe also keeps the page text in a private file under `raw/`.
 
-The user agent is desktop Chrome. The maintainer chose it on 19 Nov 2026. Plain and headless-browser requests send `CHROME_USER_AGENT` from `pipeline/fetcher.py`. You do not need to set anything. `CRAWLER_USER_AGENT` overrides it only when the maintainer gives you a different value. In real-Chrome mode the tool does not set a user agent; Chrome sends its own.
+The user agent is desktop Chrome. The maintainer chose it on 19 Nov 2026. Plain and headless-browser requests send `CHROME_USER_AGENT` from `pipeline/crawl/fetcher.py`. You do not need to set anything. `CRAWLER_USER_AGENT` overrides it only when the maintainer gives you a different value. In real-Chrome mode the tool does not set a user agent; Chrome sends its own.
 
 The user agent does not change the robots rule. `robots.txt` is read for the group `card-offer-crawler` first, and for `*` when that group is not there.
 
 Look at one page before you crawl a site:
 
 ```bash
-python pipeline/fetcher.py probe my-maybank https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/cards/credit_cards_listing.page
+python pipeline/crawl/fetcher.py probe my-maybank https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/cards/credit_cards_listing.page
 ```
 
 ```bash
-python pipeline/fetcher.py probe my-maybank https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/cards/credit_cards_listing.page --browser
+python pipeline/crawl/fetcher.py probe my-maybank https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/cards/credit_cards_listing.page --browser
 ```
 
 ```bash
-python pipeline/fetcher.py probe my-maybank https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/cards/credit_cards_listing.page --real-chrome --min-gap 30
+python pipeline/crawl/fetcher.py probe my-maybank https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/cards/credit_cards_listing.page --real-chrome --min-gap 30
 ```
 
 The report gives the status, the page class, the blocked list and the measured gaps. The page classes are:
@@ -51,7 +51,7 @@ Go down one step at a time. Stop at the first step that gives the text. Write th
 4. **Plain requests and the headless browser were refused.** One real Chrome attempt is allowed, and only for a host in `config/real_chrome_hosts.json`. This step gets past a block page. The maintainer approved real-Chrome mode on 12 Nov 2026, added `specials.priceless.com` and `www.maybank2u.com.my` to the list on 19 Nov 2026, and added 15 census bank homepages in the Philippines, Thailand and Indonesia on 20 Nov 2026. It is a real browser; Chrome sends its own user agent, with no fingerprint change. If the host is not on the approved list, do not run real-Chrome mode.
 
    ```bash
-   python pipeline/fetcher.py probe <issuer_id> <url> --real-chrome --min-gap 30
+   python pipeline/crawl/fetcher.py probe <issuer_id> <url> --real-chrome --min-gap 30
    ```
 
    `--real-chrome` (or `BrowserFetcher(fetcher, real_chrome=True)`) launches installed Google Chrome through Playwright with `channel="chrome"` and `headless=False`, using `launch_persistent_context`. On a server, run it under a virtual display such as Xvfb. The profile directory is `CRAWLER_CHROME_PROFILE`, or `.cache/chrome-profile` when that is unset. That directory is gitignored. Do not commit it, and do not point it at a person's signed-in profile.
@@ -69,7 +69,7 @@ Go down one step at a time. Stop at the first step that gives the text. Write th
    A network portal (Mastercard, Visa and the other rows in `networks.json`) is probed with the country, not an issuer id:
 
    ```bash
-   python pipeline/fetcher.py probe --url https://specials.priceless.com/en-my/homepage --country MY --real-chrome --min-gap 30
+   python pipeline/crawl/fetcher.py probe --url https://specials.priceless.com/en-my/homepage --country MY --real-chrome --min-gap 30
    ```
 
    If this attempt is also a block page or a captcha, stop. Section 4.
@@ -131,7 +131,7 @@ The maintainer decided on 19 Nov 2026: crawl Maybank with the Chrome user agent.
 3. If the plain and browser probes fail, run one real-Chrome probe. `www.maybank2u.com.my` is on the approved list.
 
    ```bash
-   python pipeline/fetcher.py probe my-maybank https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/cards/credit_cards_listing.page --real-chrome --min-gap 30
+   python pipeline/crawl/fetcher.py probe my-maybank https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/cards/credit_cards_listing.page --real-chrome --min-gap 30
    ```
 
 4. If a probe gives `ok` or `js_shell`, continue with the ladder for the cards, then for the offers at `https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/promotions/maybank_cards.page`. Use the mode that worked for every page of the run, and keep the gap of that probe.

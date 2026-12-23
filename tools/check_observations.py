@@ -3,7 +3,7 @@
 
     python tools/check_observations.py raw/observations/sg/dbs/<run_id>.json
 
-Exit 0: the file can go to pipeline/ingest.py. Exit 1: fix every error line and run again.
+Exit 0: the file can go to pipeline/ingest/ingest.py. Exit 1: fix every error line and run again.
 The gate does not fetch. It proves each published fact from the quote the crawler gives:
 the merchant name, each amount and each date must be inside its quote.
 """

@@ -1,17 +1,19 @@
 # Pipeline
 
-These scripts crawl official issuer, network and merchant pages and publish schema 0.3.
+These scripts crawl official issuer, network and merchant pages and publish schema 0.3. Run them from the repository root.
 
-Run them from the repository root. They read `config/rules.json` for the end-date horizon, the evergreen `review_by` interval, archive retention, and the merchant minimum. They do not embed those numbers, and they do not use a fixed "today" date. `generated_at` is the clock at build time. `checked_at` comes from `pipeline/fetch_metadata.json` or from the fetch that just ran.
+| Folder | What it does |
+|---|---|
+| `crawl/` | `fetcher.py` makes every request to a crawl host. `recipe.py` runs the saved selectors in `config/recipes/`. |
+| `ingest/` | `ingest.py` publishes one checked crawler hand-in. `expire_offers.py` moves ended offers to the archive. |
+| `lib/` | Shared code: dates, file layout, merchants, rules, README counts, and the record rules in `transform.py`. |
 
-`python pipeline/publish.py` writes `{cc}/offers/{issuer}.json` and `{cc}/cards/{issuer}.json` when `raw/offers_built.json` and `raw/cards_built.json` exist. It keeps an offer id when the issuer and `source_url` already match a published offer. Offers with no end date stay, with status `evergreen`. Expired offers move to `{cc}/archive/offers/`.
+The scripts read `config/rules.json` for the end-date horizon, the evergreen `review_by` interval, archive retention, and the merchant minimum. They do not embed those numbers, and they do not use a fixed "today" date. `generated_at` is the clock at build time. `checked_at` comes from `pipeline/fetch_metadata.json` or from the fetch that just ran.
 
-`python pipeline/migrate_0_3.py` is the one-time offline migration from schema 0.2.0. It does not fetch any page.
+## Crawl and ingest
+
+`crawler/RULES.md` is the rule for the crawler. The crawler writes one private file for each issuer and run under `raw/observations/`. `python tools/check_observations.py <file>` is the gate. `python pipeline/ingest/ingest.py <file>` publishes a file that passes: it keeps or makes ids, links merchants to the registry, sets lifecycle dates, moves expired offers to the archive, adds the fetches to `pipeline/fetch_metadata.json` and updates the counts in `README.md`.
+
+`python pipeline/ingest/expire_offers.py` shows how many offers have ended. Add `--write` to move them to the archive.
 
 Derived indexes are built by `python tools/build_indexes.py` and are not committed.
-
-## Crawler hand-in
-
-`crawler/RULES.md` is the rule for the crawler. The crawler writes one private file for each issuer and run under `raw/observations/`. `python tools/check_observations.py <file>` is the gate. `python pipeline/ingest.py <file>` publishes a file that passes: it keeps or makes ids, links merchants to the registry, sets lifecycle dates, moves expired offers to the archive and adds the fetches to `pipeline/fetch_metadata.json`.
-
-`python pipeline/migrate_merchants.py` is the one-time offline step that gave the published offers their merchant fields. Run it after `migrate_0_3.py`.

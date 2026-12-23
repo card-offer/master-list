@@ -15,12 +15,12 @@ Issuer rows are built by `tools/build_sources.py` from `{cc}/issuers.json` offic
 | `purpose` | `cards` or `offers` for crawl pages, and `census` for the regulator lists. |
 | `entry_urls` | Known listing or start URLs from the repository. An empty list means the host is official but no start URL is recorded yet. |
 | `status` | Fetcher class from repository evidence only: `ok`, `js_shell`, `bot_wall`, `network_unreachable`, or `untested` when the repository has no such evidence. Do not invent a status. |
-| `full_crawl_order` | The order in `crawler/FULL_CRAWL.md`: an integer for an issuer in that table, `after-34` for a phase 1 issuer not yet given a number, `C1` and following for network offer sites, and `phase-1` for regulators. |
+| `full_crawl_order` | The order in `crawler/CRAWL_ORDER.md`: an integer for an issuer in that table, `after-34` for a phase 1 issuer not yet given a number, `C1` and following for network offer sites, and `phase-1` for regulators. |
 | `suggested_by` | The GitHub issue that proposed the site, or `null` when the row came from the repository itself. |
 
 ## Suggesting a site
 
-Contributors can propose a site with the "Suggest a site to crawl" issue form. The triage is in `CONTRIBUTING.md`. A maintainer checks that the site is official, probes it with `pipeline/fetcher.py`, and opens a pull request that adds a row here. Suggestions that are not official bank, network, merchant or regulator pages are declined.
+Contributors can propose a site with the "Suggest a site to crawl" issue form. The triage is in `CONTRIBUTING.md`. A maintainer checks that the site is official, probes it with `pipeline/crawl/fetcher.py`, and opens a pull request that adds a row here. Suggestions that are not official bank, network, merchant or regulator pages are declined.
 
 ## The list
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn one checked crawler hand-in into published records.
 
-    python pipeline/ingest.py raw/observations/sg/dbs/<run_id>.json
+    python pipeline/ingest/ingest.py raw/observations/sg/dbs/<run_id>.json
 
 The crawler states facts with quotes. This step does the bookkeeping that must not be left
 to a language model: ids, merchant registry, lifecycle dates, archive and the fetch log.
@@ -13,10 +13,11 @@ import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from pipeline.lib.calendar import add_months, local_date, parse_instant, stamp
 from pipeline.lib.layout import write_collection, write_json
 from pipeline.lib.merchants import Registry, card_core, clean_name, load_merchant_rules, match_card, match_cards, name_key
+from pipeline.lib.readme import update_readme
 from pipeline.lib.rules import load_rules, repo_root
 from pipeline.lib.transform import cap_view, new_card_id, new_offer_id, placement
 from tools.check_observations import check
@@ -417,6 +418,7 @@ def ingest(obs, root=None, now=None):
                 row["card_ids"] = sorted(card["id"] for card in cards)
         issuer_header = {key: value for key, value in issuers.items() if key not in ("items", "count")}
         write_collection(issuers_path, issuer_header, issuers["items"])
+    update_readme(root)
     report.update({"provider": provider["id"], "live": len(live), "archived": len(to_archive), "dropped_after_retention": dropped,
                    "not_seen_in_this_run": len(not_seen), "warnings": warnings})
     return report
