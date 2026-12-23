@@ -7,7 +7,7 @@
 One request per host, 1.5 seconds apart, no page fetched. Hosts that answer 401, 403, 429, 5xx or
 nothing are the hosts a conclusion in that file rests on blind: RULES.md section 2 step 3 says read
 them anyway and flag the pages, and this tool says which ones that costs. Every probe goes through
-`pipeline/fetcher.py`, so the log is the same private JSONL a crawl writes.
+`pipeline/crawl/fetcher.py`, so the log is the same private JSONL a crawl writes.
 
 The host list is every https URL in the file. Pass `--json` to print machine-readable rows.
 """
@@ -17,7 +17,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from pipeline.fetcher import PoliteFetcher, wall_now  # noqa: E402
+from pipeline.crawl.fetcher import PoliteFetcher, wall_now  # noqa: E402
 
 UA = os.environ.get("CRAWLER_USER_AGENT") or (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36")

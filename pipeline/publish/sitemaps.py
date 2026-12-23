@@ -1,5 +1,5 @@
 import sys,re,json
-sys.path.insert(0,'pipeline'); from fetch import fetch
+sys.path.insert(0,'pipeline/publish'); from fetch import fetch
 from concurrent.futures import ThreadPoolExecutor
 def locs(u,depth=0):
     m,b=fetch(u)

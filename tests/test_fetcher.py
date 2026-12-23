@@ -13,7 +13,7 @@ from contextlib import redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from pipeline.fetcher import (
+from pipeline.crawl.fetcher import (
     BrowserFetcher, PoliteFetcher, RealChromeError, Robots, _sleep_child, chrome_profile_dir, classify, clean_url,
     configured_min_gap, load_real_chrome_hosts, main, origin_of, real_chrome_host_allowed, resolve_probe,
     spacing_report, write_probe_page,
@@ -401,9 +401,9 @@ class PacingAndModeTests(unittest.TestCase):
 class RealChromeTests(unittest.TestCase):
     def test_missing_display_raises(self):
         fetcher, _net, _log = make({})
-        with patch("pipeline.fetcher.sys.platform", "linux"):
+        with patch("pipeline.crawl.fetcher.sys.platform", "linux"):
             with patch.dict(os.environ, {"DISPLAY": "", "WAYLAND_DISPLAY": ""}):
-                with patch("pipeline.fetcher.find_chrome", return_value="/usr/bin/google-chrome"):
+                with patch("pipeline.crawl.fetcher.find_chrome", return_value="/usr/bin/google-chrome"):
                     with self.assertRaises(RealChromeError) as caught:
                         BrowserFetcher(fetcher, real_chrome=True, approved_hosts=["bank.example"]).render(
                             "https://www.bank.example/cards")
@@ -411,9 +411,9 @@ class RealChromeTests(unittest.TestCase):
 
     def test_missing_chrome_raises(self):
         fetcher, _net, _log = make({})
-        with patch("pipeline.fetcher.sys.platform", "linux"):
+        with patch("pipeline.crawl.fetcher.sys.platform", "linux"):
             with patch.dict(os.environ, {"DISPLAY": ":99"}):
-                with patch("pipeline.fetcher.find_chrome", return_value=None):
+                with patch("pipeline.crawl.fetcher.find_chrome", return_value=None):
                     with self.assertRaises(RealChromeError) as caught:
                         BrowserFetcher(fetcher, real_chrome=True, approved_hosts=["bank.example"]).render(
                             "https://www.bank.example/cards")
@@ -444,9 +444,9 @@ class RealChromeTests(unittest.TestCase):
             chromium = Chromium()
 
         browser = BrowserFetcher(fetcher, launch_args=["--disable-http2"], real_chrome=True, user_data_dir=profile)
-        with patch("pipeline.fetcher.sys.platform", "linux"):
+        with patch("pipeline.crawl.fetcher.sys.platform", "linux"):
             with patch.dict(os.environ, {"DISPLAY": ":99"}):
-                with patch("pipeline.fetcher.find_chrome", return_value="/usr/bin/google-chrome"):
+                with patch("pipeline.crawl.fetcher.find_chrome", return_value="/usr/bin/google-chrome"):
                     browser._launch(Play())
         self.assertEqual(captured["user_data_dir"], profile)
         kwargs = captured["kwargs"]
@@ -469,9 +469,9 @@ class RealChromeTests(unittest.TestCase):
             chromium = Chromium()
 
         browser = BrowserFetcher(fetcher, real_chrome=True, user_data_dir=tempfile.mkdtemp(prefix="chrome-profile-"))
-        with patch("pipeline.fetcher.sys.platform", "linux"):
+        with patch("pipeline.crawl.fetcher.sys.platform", "linux"):
             with patch.dict(os.environ, {"DISPLAY": ":99"}):
-                with patch("pipeline.fetcher.find_chrome", return_value="/usr/bin/google-chrome"):
+                with patch("pipeline.crawl.fetcher.find_chrome", return_value="/usr/bin/google-chrome"):
                     with self.assertRaises(RealChromeError) as caught:
                         browser._launch(Play())
         self.assertIn("display", str(caught.exception).lower())
@@ -615,7 +615,7 @@ class RealChromeTests(unittest.TestCase):
                 return {"url": page, "status": 200, "text": "offer words " * 10, "class": "ok"}
 
         with patch.dict(os.environ, {"CRAWLER_USER_AGENT": AGENT}):
-            with patch("pipeline.fetcher.PoliteFetcher", FakeFetcher):
+            with patch("pipeline.crawl.fetcher.PoliteFetcher", FakeFetcher):
                 with redirect_stdout(io.StringIO()):
                     code = main([
                         "fetcher.py", "probe", "--url", "https://specials.priceless.com/en-my/homepage",
@@ -629,7 +629,7 @@ class RealChromeTests(unittest.TestCase):
 
 class FetcherGuardTests(unittest.TestCase):
     def test_fetcher_does_not_import_a_stealth_plugin_or_set_a_proxy(self):
-        path = os.path.join(ROOT, "pipeline", "fetcher.py")
+        path = os.path.join(ROOT, "pipeline", "crawl", "fetcher.py")
         with open(path, encoding="utf-8") as fh:
             source = fh.read()
         self.assertNotIn("\u2014", source)
@@ -716,13 +716,13 @@ class MergeConditionTests(unittest.TestCase):
         self.assertFalse(real_chrome_host_allowed("https://www.bank.example/cards", hosts))
 
     def test_default_user_agent_is_chrome(self):
-        from pipeline.fetcher import CHROME_USER_AGENT
+        from pipeline.crawl.fetcher import CHROME_USER_AGENT
         self.assertIn("Chrome/", CHROME_USER_AGENT)
         self.assertNotIn("Headless", CHROME_USER_AGENT)
         PoliteFetcher("/dev/null", ["bank.example"], CHROME_USER_AGENT)
 
     def test_probe_sends_the_chrome_user_agent_when_none_is_set(self):
-        from pipeline.fetcher import CHROME_USER_AGENT
+        from pipeline.crawl.fetcher import CHROME_USER_AGENT
         seen = {}
 
         def capture(log, domains, agent, min_gap=1.5):
@@ -731,7 +731,7 @@ class MergeConditionTests(unittest.TestCase):
 
         env = {k: v for k, v in os.environ.items() if k != "CRAWLER_USER_AGENT"}
         with patch.dict(os.environ, env, clear=True):
-            with patch("pipeline.fetcher.PoliteFetcher", capture):
+            with patch("pipeline.crawl.fetcher.PoliteFetcher", capture):
                 with redirect_stdout(io.StringIO()):
                     main(["fetcher.py", "probe", "--url", "https://specials.priceless.com/en-my/homepage", "--country", "MY"])
         self.assertEqual(seen["agent"], CHROME_USER_AGENT)
@@ -901,8 +901,8 @@ class MergeConditionTests(unittest.TestCase):
                         "body": b"<html>kept page text</html>", "class": "ok"}
 
         with patch.dict(os.environ, {"CRAWLER_USER_AGENT": AGENT}):
-            with patch("pipeline.fetcher.PoliteFetcher", FakeFetcher):
-                with patch("pipeline.fetcher.write_probe_page") as writer:
+            with patch("pipeline.crawl.fetcher.PoliteFetcher", FakeFetcher):
+                with patch("pipeline.crawl.fetcher.write_probe_page") as writer:
                     writer.return_value = ("raw/probes/fake.txt", "raw/probes/fake.html")
                     buf = io.StringIO()
                     with redirect_stdout(buf):
@@ -925,7 +925,7 @@ class MergeConditionTests(unittest.TestCase):
 
 class SkipUrlTests(unittest.TestCase):
     def test_private_banking_card_page_is_not_a_login_page(self):
-        from pipeline.fetcher import SKIP_URL
+        from pipeline.crawl.fetcher import SKIP_URL
         self.assertIsNone(SKIP_URL.search("https://www.ktc.co.th/en/credit-card/invitation-card/ktc-krungthai-private-banking-visa-infinite"))
         self.assertIsNone(SKIP_URL.search("https://www.example.com/cards/priority-banking-visa-infinite"))
         for url in ("https://www.example.com/e-banking", "https://www.example.com/ebanking/home",

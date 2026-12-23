@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://card-offer.github.io/master-list/schema/recipe.schema.json",
   "title": "Crawl recipe",
-  "description": "A saved recipe of selectors for one listing of one issuer or network. pipeline/recipe.py runs it. See crawler/SCRIPTED_CRAWL.md.",
+  "description": "A saved recipe of selectors for one listing of one issuer or network. pipeline/crawl/recipe.py runs it. See crawler/SCRIPTED_CRAWL.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [

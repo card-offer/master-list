@@ -3,7 +3,7 @@ Only dates written in the document are returned. Nothing is inferred beyond fill
 month or year inside one written range (for example '1 - 31 Dec 2026')."""
 import json,os,re,datetime,hashlib
 def _max_promotion_days():
-    path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','config','rules.json')
+    path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','config','rules.json')
     with open(path,encoding='utf-8') as fh:
         return json.load(fh)['max_promotion_days']
 MONTHS={'january':1,'february':2,'march':3,'april':4,'may':5,'june':6,'july':7,'august':8,'september':9,'october':10,'november':11,'december':12,

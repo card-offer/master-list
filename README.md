@@ -1,6 +1,20 @@
 # card-offer / master-list
 
-An open, machine-readable list of credit cards and card offers. Malaysia (MY) and Singapore (SG) are the countries published today. The layout is one folder per country, so another country is another folder, not a schema change.
+An open, machine-readable list of credit cards and card offers. The layout is one folder per country, so another country is another folder, not a schema change.
+
+<!-- generated:coverage -->
+| Country and issuer list | Folder | Issuers | Cards | Live offers | Offers that need review |
+|---|---|---:|---:|---:|---:|
+| [Malaysia](https://raw.githubusercontent.com/card-offer/master-list/main/my/issuers.json) | `my` | 19 | 257 | 2,541 | 130 |
+| [Singapore](https://raw.githubusercontent.com/card-offer/master-list/main/sg/issuers.json) | `sg` | 16 | 131 | 2,471 | 99 |
+| [Indonesia](https://raw.githubusercontent.com/card-offer/master-list/main/id/issuers.json) | `id` | 11 | 80 | 1,363 | 423 |
+| [Philippines](https://raw.githubusercontent.com/card-offer/master-list/main/ph/issuers.json) | `ph` | 7 | 49 | 699 | 459 |
+| [Thailand](https://raw.githubusercontent.com/card-offer/master-list/main/th/issuers.json) | `th` | 12 | 176 | 867 | 381 |
+| [Hong Kong SAR](https://raw.githubusercontent.com/card-offer/master-list/main/hk/issuers.json) | `hk` | 17 | 219 | 1,611 | 60 |
+| All |  | 82 | 912 | 9,552 | 1,552 |
+<!-- /generated:coverage -->
+
+A live offer is not always a current offer. See [Coverage, freshness and reuse](#coverage-freshness-and-reuse).
 
 Every value comes from an official issuer, card network or merchant page. If a value is not stated there, it is null. Nothing is estimated.
 
@@ -11,7 +25,7 @@ Schema version: 0.3.0.
 This repository publishes static JSON for developers building card comparisons, offer searches and other tools. Reading it requires no account, API key, package installation or crawler run. Browse a linked JSON file to inspect it, or fetch it from your application. This repository does not include a consumer card-search website or a query API; your application provides the search and display.
 
 1. Open the [entry point](https://raw.githubusercontent.com/card-offer/master-list/main/index.json) to see the countries, schema version and file layout.
-2. Choose a country and read its issuers: [Malaysia](https://raw.githubusercontent.com/card-offer/master-list/main/my/issuers.json) or [Singapore](https://raw.githubusercontent.com/card-offer/master-list/main/sg/issuers.json). Records are in `items`.
+2. Choose a country in the table above and read its issuer list, `{cc}/issuers.json`. Records are in `items`.
 3. Choose an issuer ID, for example `my-cimb`. Remove the country prefix to get the filename: `my/cards/cimb.json` and `my/offers/cimb.json`. For `sg-dbs`, use `sg/cards/dbs.json` and `sg/offers/dbs.json`.
 4. Read the records from each file's `items` array. Check coverage, dates and eligibility before displaying an offer as usable.
 
@@ -83,6 +97,8 @@ GitHub Pages publishes generated lookup indexes:
 - [MY by merchant](https://card-offer.github.io/master-list/indexes/my/by_merchant.json)
 - [SG by card](https://card-offer.github.io/master-list/indexes/sg/by_card.json)
 
+Each published country has the same files under `indexes/{cc}/`.
+
 Look up `entries[cardId].offer_ids` in a `by_card` file, or `entries[merchantId].offer_ids` in `by_merchant`, then join those IDs to the offer records fetched from GitHub Raw. Card indexes omit inferred eligibility rules, so they are not a complete list of offers that might apply. Apply the date/status and terms checks after joining; indexes can also reference archived offers. An absent `offer_ids` array can be treated as empty for that lookup.
 
 Pages currently serves schemas, metadata, the merchant registry and generated indexes. Issuer card/offer files are served from GitHub Raw; a Pages URL such as `/master-list/my/offers/cimb.json` is not a supported endpoint. Pages builds can lag `main`. For indexes matching a pinned repository snapshot, clone that commit and build them locally with Python 3.12 or later:
@@ -120,14 +136,20 @@ Card names and trademarks belong to their issuers, networks and merchants.
 | `countries.json` | Currency and IANA time zone per country. |
 | `config/rules.json` | Horizon, review interval, archive retention, merchant rule. Read at run time. |
 | `schema/` | JSON Schema (draft 2020-12). `$id` URLs point at GitHub Pages. |
-| `pipeline/` | The crawl and publish code. |
+| `pipeline/crawl/` | The fetcher and the recipe runner. |
+| `pipeline/ingest/` | Publishes a checked crawler hand-in, and moves ended offers to the archive. |
+| `pipeline/publish/` | The older route that builds the tree from raw build files. See `pipeline/README.md`. |
+| `pipeline/lib/` | Code that the steps above and the tools share. |
 | `crawler/RULES.md` | The rule for the crawler: sources, merchant name, facts and quotes. |
-| `crawler/COMPLETE_INSTRUCTION.md` | The steps for the crawler: issuer census, cards and offers of each issuer, and the offer sites of the card networks. |
+| `crawler/COMPLETE_INSTRUCTION.md` | The runbook for the crawler: issuer census, cards and offers of each issuer, and the offer sites of the card networks. |
 | `crawler/NEXT_CRAWLS.md` | The current work order for the crawler: the crawls that are still open. |
-| `crawler/SCRIPTED_CRAWL.md` | Recipes: saved selectors for a listing, run by `pipeline/recipe.py`, so a weekly crawl reads only new or changed offers. |
-| `crawler/sources.json` | The canonical list of sites to crawl for Malaysia and Singapore. See `crawler/SOURCES.md`. |
+| `crawler/CRAWL_ORDER.md` | The order number and the official hosts of each issuer, regulator and network offer site. |
+| `crawler/SCRIPTED_CRAWL.md` | Recipes: saved selectors for a listing, run by `pipeline/crawl/recipe.py`, so a weekly crawl reads only new or changed offers. |
+| `crawler/sources.json` | The canonical list of sites to crawl. See `crawler/SOURCES.md`. |
 | `{cc}/offers/network-{id}.json` | Offers from a card network's own offer site for cards issued in that country. `provider.type` is `network`. |
-| `schema/observation.schema.json` | The crawler hand-in file. Private, never committed. `tools/check_observations.py` is its gate and `pipeline/ingest.py` publishes it. |
+| `schema/observation.schema.json` | The crawler hand-in file. Private, never committed. `tools/check_observations.py` is its gate and `pipeline/ingest/ingest.py` publishes it. |
+| `docs/history/` | Records of finished work. Not instructions. |
+| `tools/build_readme.py` | Writes the counts in this file from the data. |
 | `tools/validate.py` | The check that runs on every pull request and on every push to `main`. |
 
 Derived indexes (`by_card`, `by_merchant`, and the rest) are not stored on `main`. CI builds them and the Pages workflow publishes them. Fetching one issuer's file does not download every offer in the country.
@@ -153,8 +175,9 @@ Resolve a schema 0.2.0 id by scanning `id` and `aliases`.
 ## Known issues
 
 - Offers from a card network's site are stored by country. A network site that lists offers by the place of use (JCB) is stored under that place. A cardholder from a different country who travels there must read that country's network file. No single file lists the offers of one network for all countries.
-- 441 offers have `merchant_kind` `unknown`, and 1,094 merchant names are `legacy_title_parse`. The next crawl under `crawler/RULES.md` replaces them.
-- The 300 published cards came from the older scripts. The next crawl under `crawler/RULES.md` replaces them, with one benefit entry for each stated sentence.
+<!-- generated:merchant-gaps -->
+- 76 live offers have `merchant_kind` `unknown`, and 103 merchant names are `legacy_title_parse`. The next crawl under `crawler/RULES.md` replaces them.
+<!-- /generated:merchant-gaps -->
 - Short weekday names such as `every Tue` are not parsed. That misses 8 DBS and POSB offers. A full name such as `every Tuesday` is parsed.
 - `per stay`, `per receipt` and `per plan` are not parsed.
 - `limits.per` can list a time period and a who-dimension together. The legacy `cap.per` keeps the time period.

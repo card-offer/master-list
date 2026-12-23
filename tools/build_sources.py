@@ -8,7 +8,7 @@ Issuer rows come from each {cc}/issuers.json file: one cards row and one
 offers row for each official domain. Card entry URLs come from crawl.card_sources.
 Offer entry URLs come from crawl.offer_sources, then from pipeline/offers_config.json
 seeds for that issuer, when the URL host matches the row. full_crawl_order comes
-from the issuer tables in crawler/FULL_CRAWL.md. An issuer that is in issuers.json
+from the issuer tables in crawler/CRAWL_ORDER.md. An issuer that is in issuers.json
 but not yet in a table is marked after-34, as the file says for Malaysia and Singapore.
 
 Network and regulator rows are kept as they are in crawler/sources.json. Status
@@ -28,7 +28,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "crawler" / "sources.json"
 SOURCES_MD = ROOT / "crawler" / "SOURCES.md"
-FULL_CRAWL = ROOT / "crawler" / "FULL_CRAWL.md"
+CRAWL_ORDER = ROOT / "crawler" / "CRAWL_ORDER.md"
 OFFERS_CONFIG = ROOT / "pipeline" / "offers_config.json"
 
 ISSUER_ORDER_RE = re.compile(r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|", re.M)
@@ -74,13 +74,13 @@ def load_issuers(root):
 
 
 def issuer_orders(root):
-    """Map issuer id to the integer order in crawler/FULL_CRAWL.md."""
-    text = (root / "crawler" / "FULL_CRAWL.md").read_text(encoding="utf-8")
+    """Map issuer id to the integer order in crawler/CRAWL_ORDER.md."""
+    text = (root / "crawler" / "CRAWL_ORDER.md").read_text(encoding="utf-8")
     found = {}
     for match in ISSUER_ORDER_RE.finditer(text):
         order, issuer_id = int(match.group(1)), match.group(2)
         if issuer_id in found and found[issuer_id] != order:
-            raise ValueError(f"issuer {issuer_id} has two orders in FULL_CRAWL.md")
+            raise ValueError(f"issuer {issuer_id} has two orders in CRAWL_ORDER.md")
         found[issuer_id] = order
     return found
 
@@ -226,12 +226,12 @@ Issuer rows are built by `tools/build_sources.py` from `{cc}/issuers.json` offic
 | `purpose` | `cards` or `offers` for crawl pages, and `census` for the regulator lists. |
 | `entry_urls` | Known listing or start URLs from the repository. An empty list means the host is official but no start URL is recorded yet. |
 | `status` | Fetcher class from repository evidence only: `ok`, `js_shell`, `bot_wall`, `network_unreachable`, or `untested` when the repository has no such evidence. Do not invent a status. |
-| `full_crawl_order` | The order in `crawler/FULL_CRAWL.md`: an integer for an issuer in that table, `after-34` for a phase 1 issuer not yet given a number, `C1` and following for network offer sites, and `phase-1` for regulators. |
+| `full_crawl_order` | The order in `crawler/CRAWL_ORDER.md`: an integer for an issuer in that table, `after-34` for a phase 1 issuer not yet given a number, `C1` and following for network offer sites, and `phase-1` for regulators. |
 | `suggested_by` | The GitHub issue that proposed the site, or `null` when the row came from the repository itself. |
 
 ## Suggesting a site
 
-Contributors can propose a site with the "Suggest a site to crawl" issue form. The triage is in `CONTRIBUTING.md`. A maintainer checks that the site is official, probes it with `pipeline/fetcher.py`, and opens a pull request that adds a row here. Suggestions that are not official bank, network, merchant or regulator pages are declined.
+Contributors can propose a site with the "Suggest a site to crawl" issue form. The triage is in `CONTRIBUTING.md`. A maintainer checks that the site is official, probes it with `pipeline/crawl/fetcher.py`, and opens a pull request that adds a row here. Suggestions that are not official bank, network, merchant or regulator pages are declined.
 
 ## The list
 

@@ -1,4 +1,4 @@
-import sys,re,json; sys.path.insert(0,'pipeline'); from fetch import fetch; from links import links
+import sys,re,json; sys.path.insert(0,'pipeline/publish'); from fetch import fetch; from links import links
 from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 cfg=json.load(open('pipeline/issuers_config.json'))

@@ -1,1 +1,1 @@
-# Shared library for the publisher, the migrator and the validator.
+# Shared library for ingest, publish and the validator.

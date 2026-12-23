@@ -1,4 +1,4 @@
-import sys,re,json,unicodedata; sys.path.insert(0,'pipeline')
+import sys,re,json,unicodedata; sys.path.insert(0,'pipeline/publish')
 from fetch import fetch; from extract import visible_text,title as ptitle,h1,meta,NET,networks_in; from links import links; from offer_extract import *
 cards=json.load(open('raw/cards_built.json'))
 iss_cfg={c['id']:c for c in json.load(open('pipeline/issuers_config.json'))}

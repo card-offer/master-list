@@ -1,8 +1,8 @@
 # Issuer census (phase 1)
 
-Phase 1 of `crawler/FULL_CRAWL.md`. Every entry on the Malaysia and Singapore regulator lists was checked against the institution's own official site on 2026-11-11. Every entry on the Hong Kong Monetary Authority authorized-institution and digital-bank lists was checked against the institution's own official site on 2026-11-13, where an official website was stated. Sources are the regulator sites and the institutions' own sites only. `null` means not known or not applicable.
+Phase 1 of `docs/history/FULL_CRAWL.md`. Every entry on the Malaysia and Singapore regulator lists was checked against the institution's own official site on 2026-11-11. Every entry on the Hong Kong Monetary Authority authorized-institution and digital-bank lists was checked against the institution's own official site on 2026-11-13, where an official website was stated. Sources are the regulator sites and the institutions' own sites only. `null` means not known or not applicable.
 
-Results: `in_repository`, `same_group`, `new_issuer`, `no_consumer_card`, `out_of_scope_wholesale`, `not_reached` (see FULL_CRAWL.md, Phase 1, step 3). `out_of_scope_wholesale` is a Singapore scope exclusion for a MAS FID Wholesale Bank, by maintainer decision; it is not a confirmed product exclusion. An `off_domain_redirect` was recorded and not followed.
+Results: `in_repository`, `same_group`, `new_issuer`, `no_consumer_card`, `out_of_scope_wholesale`, `not_reached` (see `crawler/COMPLETE_INSTRUCTION.md` section 5). `out_of_scope_wholesale` is a Singapore scope exclusion for a MAS FID Wholesale Bank, by maintainer decision; it is not a confirmed product exclusion. An `off_domain_redirect` was recorded and not followed.
 
 ## Malaysia (MY)
 
@@ -53,7 +53,7 @@ Regulator lists read on bnm.gov.my, FSP directory, tags `credit-card-issuer` (27
 
 ### Malaysia: names to check that are not on the BNM credit or charge card lists
 
-FULL_CRAWL.md Phase 1 step 4 names these. None of them is on the BNM credit card or charge card lists; the BNM entry column shows what bnm.gov.my has for them. They are not counted in the totals above.
+`docs/history/FULL_CRAWL.md` Phase 1 step 4 names these. None of them is on the BNM credit card or charge card lists; the BNM entry column shows what bnm.gov.my has for them. They are not counted in the totals above.
 
 | name | BNM entry | result | issuer ID | official URL that proves the result | date checked | note |
 |---|---|---|---|---|---|---|
@@ -233,7 +233,7 @@ Retries that stayed not_reached: Agrobank (timeout after the earlier TLS failure
 
 ## Evidence follow-up, recheck 2 (Grok Bot, 2026-11-11)
 
-This pass follows crawler/PHASE1_REVIEW.md on top of the follow-up above. It keeps every earlier edit and adds a "Recheck 2" sentence to each row it touched. It did not add a result label. Sign-in URLs were excluded before any request.
+This pass follows docs/history/PHASE1_REVIEW.md on top of the follow-up above. It keeps every earlier edit and adds a "Recheck 2" sentence to each row it touched. It did not add a result label. Sign-in URLs were excluded before any request.
 
 Classification changes:
 
@@ -279,7 +279,7 @@ Still unconfirmed as product exclusions: Bank of America and PT Bank Negara Indo
 
 ## Evidence follow-up, recheck 5 (Grok Bot, 2026-11-12)
 
-This pass is the maintainer's go for the robots rechecks in `crawler/RECHECK_ROBOTS_20261112.md`. Every request used `pipeline/fetcher.py` from main at 751c3f0 or later, with RULES.md version 3. No card or offer records were started for a census issuer. Historical logs were not rewritten.
+This pass is the maintainer's go for the robots rechecks in `docs/history/RECHECK_ROBOTS_20261112.md`. Every request used `pipeline/fetcher.py` from main at 751c3f0 or later, with RULES.md version 3. No card or offer records were started for a census issuer. Historical logs were not rewritten.
 
 Recheck order:
 

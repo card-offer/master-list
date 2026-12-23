@@ -12,14 +12,13 @@ import os
 import sys
 import tempfile
 
-sys.path.insert(0, "pipeline")
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from card_finish import finish as card_finish
+from pipeline.publish.card_finish import finish as card_finish
 from pipeline.lib.calendar import stamp
 from pipeline.lib.rules import repo_root
 from pipeline.lib.transform import build_tree, load_existing
-from pipeline.migrate_0_3 import write_tree
+from pipeline.lib.tree import write_tree
 
 
 def noem(value):

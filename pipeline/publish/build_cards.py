@@ -1,4 +1,4 @@
-import sys,re,json,unicodedata; sys.path.insert(0,'pipeline'); from fetch import fetch,meta as fmeta; from extract import *
+import sys,re,json,unicodedata; sys.path.insert(0,'pipeline/publish'); from fetch import fetch,meta as fmeta; from extract import *
 cfg={c['id']:c for c in json.load(open('pipeline/issuers_config.json'))}
 cands=json.load(open('raw/card_candidates.json'))
 allc=[u for v in cands.values() for u in v]

@@ -4,7 +4,7 @@ import shutil
 import tempfile
 import unittest
 
-from pipeline.expire_offers import expire
+from pipeline.ingest.expire_offers import expire
 from pipeline.lib.calendar import parse_instant
 from tests.test_model import ROOT
 from tools.validate import validate

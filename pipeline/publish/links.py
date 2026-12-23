@@ -1,4 +1,4 @@
-import sys,re,html,urllib.parse; sys.path.insert(0,'pipeline'); from fetch import fetch
+import sys,re,html,urllib.parse; sys.path.insert(0,'pipeline/publish'); from fetch import fetch
 def links(u):
     m,b=fetch(u); base=m['final_url']; out={}
     for mm in re.finditer(r'<a\b[^>]*?href\s*=\s*["\']([^"\'#]+)["\'][^>]*>(.*?)</a>',b,flags=re.S|re.I):

@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from pipeline.ingest import ingest, match_existing
+from pipeline.ingest.ingest import ingest, match_existing
 from pipeline.lib.calendar import local_date, parse_instant
 from pipeline.lib.rules import load_rules
 from pipeline.lib.transform import placement

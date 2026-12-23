@@ -3,8 +3,8 @@ import os
 import tempfile
 import unittest
 
-from pipeline import recipe as R
-from pipeline.fetcher import _domains_for_url, load_real_chrome_hosts
+from pipeline.crawl import recipe as R
+from pipeline.crawl.fetcher import _domains_for_url, load_real_chrome_hosts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Move ended offers to the archive without a crawl.
 
-    python pipeline/expire_offers.py            show how many offers would move
-    python pipeline/expire_offers.py --write    move them
+    python pipeline/ingest/expire_offers.py            show how many offers would move
+    python pipeline/ingest/expire_offers.py --write    move them
 
 Ingest archives an offer only when its own issuer or network is run again. An issuer whose site does not
 answer would keep ended offers as active. This step applies the same rule (placement in
@@ -15,12 +15,13 @@ import json
 import os
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
 from pipeline.lib.calendar import local_date, stamp
 from pipeline.lib.layout import write_collection, write_json
 from pipeline.lib.merchants import Registry, load_merchant_rules
+from pipeline.lib.readme import update_readme
 from pipeline.lib.rules import load_rules
 from pipeline.lib.transform import placement
 
@@ -87,6 +88,7 @@ def rebuild_counts(root, generated, moved):
         entry["offers"] = sum(len(load(path)["items"]) for path in glob.glob(os.path.join(root, code.lower(), "offers", "*.json")))
     index.update(merchants=len(merchants), generated_at=generated)
     write_json(index_path, index)
+    update_readme(root)
 
 
 def main(argv):

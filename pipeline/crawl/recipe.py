@@ -2,13 +2,13 @@
 """Scripted crawl: a saved recipe of selectors does the fetch and the extraction, so the crawler
 model reads only the offers that are new or changed.
 
-    python pipeline/recipe.py check config/recipes/<id>.json [saved_page.html]
-    python pipeline/recipe.py run config/recipes/<id>.json
-    python pipeline/recipe.py diff raw/extract/<id>/<run_id>.json
-    python pipeline/recipe.py carry raw/extract/<id>/<run_id>.json <previous observation file> [more part files]
+    python pipeline/crawl/recipe.py check config/recipes/<id>.json [saved_page.html]
+    python pipeline/crawl/recipe.py run config/recipes/<id>.json
+    python pipeline/crawl/recipe.py diff raw/extract/<id>/<run_id>.json
+    python pipeline/crawl/recipe.py carry raw/extract/<id>/<run_id>.json <previous observation file> [more part files]
 
 check  Validate a recipe. With a saved page, print what the recipe extracts from it. No fetch.
-run    Fetch the start pages, the next pages and the detail pages with pipeline/fetcher.py (robots,
+run    Fetch the start pages, the next pages and the detail pages with pipeline/crawl/fetcher.py (robots,
        per-host gap, official hosts and the private log all apply), extract the fields and write
        raw/extract/<id>/<run_id>.json. Page texts go to raw/pages/. Nothing under raw/ is committed.
 diff   Compare a run with the last run of the same recipe and with the published offers. Write
@@ -32,7 +32,7 @@ import re
 import sys
 from urllib.parse import urljoin, urlsplit
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
 CONTRACT = "recipe/1"
@@ -97,7 +97,7 @@ def recipe_problems(recipe):
     if lst.get("key") and lst["key"] not in (lst.get("fields") or {}):
         out.append("list.key must name one of list.fields")
     if recipe.get("mode") == "real_chrome":
-        from pipeline.fetcher import load_real_chrome_hosts, real_chrome_host_allowed
+        from pipeline.crawl.fetcher import load_real_chrome_hosts, real_chrome_host_allowed
         approved = load_real_chrome_hosts(ROOT)
         for url in recipe.get("start_urls") or []:
             if not real_chrome_host_allowed(url, approved):
@@ -291,7 +291,7 @@ class Runner:
 
 
 def make_fetch(recipe, log_path):
-    from pipeline.fetcher import (CHROME_USER_AGENT, BrowserFetcher, PoliteFetcher, load_real_chrome_hosts,
+    from pipeline.crawl.fetcher import (CHROME_USER_AGENT, BrowserFetcher, PoliteFetcher, load_real_chrome_hosts,
                                   resolve_probe)
     owner = recipe["owner"]
     if owner["type"] == "issuer":

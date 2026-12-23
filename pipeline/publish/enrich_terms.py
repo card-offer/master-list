@@ -1,6 +1,6 @@
 """Fill offer start/end dates, min spend, cap and own T&C clauses from each offer's T&C document or page.
 Writes raw/terms_enriched.json keyed by offer source_url. Sequential: one host at a time, cached."""
-import sys,re,json,html as H,urllib.parse,os; sys.path.insert(0,'pipeline')
+import sys,re,json,html as H,urllib.parse,os; sys.path.insert(0,'pipeline/publish')
 from fetch import fetch; from hfetch import render,doc,close; from extract import visible_text,h1; import terms as TM
 OUT='raw/terms_enriched.json'
 GENERIC=re.compile(r'website-terms|general-terms|terms-of-use|terms-of-service|termsofuse|/terms/default|privacy|footer|electronic-services|governing|stc-governing|lost-card|faq|personal-loan|debit-card-renewal|cardmember-agreement|card-?member-agreement|client-terms|customer-terms|standard-terms|universal-terms|e-?banking|/terms-and-conditions/?$|/terms-conditions/?$|terms-conditions\.page$|/tnc/?$|/terms/?$|announcement|security|cookie|disclaimer|pdpa|personal-data|bonusaver|deposit|mortgage|home-loan|ttc|thankyou-rewards-tncs|sms-redemption|accounts-services|terms-of-access|products_tncs|/save/|/deposits/',re.I)

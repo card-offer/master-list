@@ -25,7 +25,7 @@ Not read in December: `my-affin`, `my-alliance`, `my-bank-islam`, `my-public-ban
    - `my-rhb` (17 legacy merchant names): all 17 resolved in #168.
    - `my-uob` (20 legacy merchant names): all 20 resolved in #172.
    - `my-hong-leong` (4 legacy merchant names): still open, blocked by the captcha.
-7. **Network rows of the market in `crawler/FULL_CRAWL.md` (Track C) are done or reported with reason:**
+7. **Network rows of the market in `crawler/CRAWL_ORDER.md` (Track C) are done or reported with reason:**
    - Visa, JCB, UnionPay, American Express, and Diners Club: already done on `main`.
    - C1 Mastercard Priceless MY (`specials.priceless.com`): blocked; real-Chrome attempt with `--min-gap 30` hit 60s XHR timeout leaving "0 Offers" (set aside per section 10, awaiting maintainer decision).
 
@@ -55,7 +55,7 @@ Not read in December: `sg-amex` (54 offers from November), and the merchant deal
 6. **No offer in the market has `merchant_name_source: legacy_title_parse`, and no merchant name is an offer heading:**
    - `sg-icbc` (2 legacy merchant names): 2/2 resolved in #183.
    - `sg-ocbc` (74 legacy merchant names): 74/74 resolved in #187.
-7. **Network rows of the market in `crawler/FULL_CRAWL.md` (Track C) are done or reported with reason:**
+7. **Network rows of the market in `crawler/CRAWL_ORDER.md` (Track C) are done or reported with reason:**
    - Visa, JCB, UnionPay, American Express, and Diners Club: already done on `main`.
    - C2 Mastercard Priceless SG (`specials.priceless.com/en-sg/homepage`): blocked. HTTP 403 `bot_wall` on plain and headless. A single real-Chrome attempt with `--min-gap 30` hit a 150s timeout (set aside per section 10, awaiting maintainer decision).
 

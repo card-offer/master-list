@@ -1,4 +1,4 @@
-import sys,re,json,urllib.parse,os; sys.path.insert(0,'pipeline'); from fetch import fetch; from links import links
+import sys,re,json,urllib.parse,os; sys.path.insert(0,'pipeline/publish'); from fetch import fetch; from links import links
 from concurrent.futures import ThreadPoolExecutor
 cfg=json.load(open('pipeline/offers_config.json')); CAP=150
 BAD=re.compile(r'\.pdf$|/bm/|/ms/|/zh|/cn/|winner|faq|form|application-leads|/business',re.I)

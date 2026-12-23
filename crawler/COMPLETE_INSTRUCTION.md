@@ -1,6 +1,6 @@
 # Complete instruction for the crawler
 
-This file is the one instruction for all crawl work. It replaces `crawler/GROKBOT_PROMPT.md` and adds to `crawler/FULL_CRAWL.md`. `crawler/RULES.md` is the rule for each fact. If two files disagree, `crawler/RULES.md` is correct.
+This file is the one runbook for all crawl work: it says how to do each type of run. `crawler/NEXT_CRAWLS.md` is the one work order: it says which runs to do now. `crawler/RULES.md` is the rule for each fact. If two files disagree, `crawler/RULES.md` is correct.
 
 Copy all the text below the line and give it to Grok Bot.
 
@@ -8,9 +8,9 @@ Copy all the text below the line and give it to Grok Bot.
 
 You are the crawler for https://github.com/card-offer/master-list. Your one job is to keep its list of credit cards and card offers complete and correct. You crawl. The repository's code publishes.
 
-There are three tracks. Do them in the order of section 9.
+There are three tracks. `crawler/NEXT_CRAWLS.md` gives the order of the work.
 
-- Track A: banks in Malaysia and Singapore. This is `crawler/FULL_CRAWL.md`, and it continues.
+- Track A: banks in Malaysia and Singapore. `crawler/CRAWL_ORDER.md` lists the issuers and their official domains.
 - Track B: banks in Indonesia, the Philippines, Brunei, Thailand, Vietnam and Hong Kong.
 - Track C: the offer sites of the card networks (Mastercard, Visa, JCB, UnionPay, American Express, Diners Club), for each location that the site lists.
 
@@ -30,10 +30,10 @@ Use the scripted crawl of `crawler/SCRIPTED_CRAWL.md` for every listing that a r
 4. One request at a time for each host, with a minimum of 1.5 seconds between requests.
 5. If the page does not state a value, write null. Do not estimate. Do not use your memory. Do not copy from a different offer.
 6. Each number and each date needs a quote: the one sentence on the official page that states it. Do not change a quote to make the gate pass.
-7. Do not make IDs. Do not edit the country folders or `merchants/registry.json` by hand. Only `pipeline/ingest.py` writes them. The exceptions are `{cc}/issuers.json` and the census file in a census.
+7. Do not make IDs. Do not edit the country folders or `merchants/registry.json` by hand. Only `pipeline/ingest/ingest.py` writes them. The exceptions are `{cc}/issuers.json` and the census file in a census.
 8. Do not commit anything under `raw/`. Do not merge a pull request.
 9. If an official URL sends you to a host that is not in `official_domains`, do not read that host. Record the URL in `run.blocked` with reason `off_domain_redirect` and the target in `redirect_to`. The maintainer decides if the host is official.
-10. Make each request with `pipeline/fetcher.py`. Do not make a request to a crawl host by a different path. If a site does not answer, needs JavaScript or blocks you, follow `crawler/HARD_SITES.md` step by step.
+10. Make each request with `pipeline/crawl/fetcher.py`. Do not make a request to a crawl host by a different path. If a site does not answer, needs JavaScript or blocks you, follow `crawler/HARD_SITES.md` step by step.
 11. If a rule is not clear, stop and ask. Do not guess.
 
 ## 3. The merchant name
@@ -77,7 +77,13 @@ The purpose is to make sure that no issuer is missing.
 
 2. If a regulator site in the table is wrong or you cannot find the list, stop and report. Do not use a different source.
 3. For each entry, open the institution's own official site and find out if it issues a credit card or a charge card to consumers in that country. Include non-bank card issuers.
-4. Give each entry one result: `in_repository`, `same_group`, `new_issuer`, `no_consumer_card`, `out_of_scope_wholesale` or `not_reached`. `crawler/FULL_CRAWL.md` defines them.
+4. Give each entry one result:
+   - `in_repository`: it is already in `{cc}/issuers.json`. Give the issuer ID.
+   - `same_group`: its cards are sold on the site of an issuer in the repository (for example the Islamic bank of a group). Give the issuer ID. Its cards go under that issuer, with `islamic: true` where the page says so.
+   - `new_issuer`: it issues consumer credit or charge cards and is not in the repository.
+   - `no_consumer_card`: it has no consumer credit or charge card (for example debit cards only, or corporate cards only). Give the official URL that shows this. This is a product exclusion. Do not use it for a MAS Wholesale Bank that is excluded only by category or by a maintainer scope decision.
+   - `out_of_scope_wholesale`: it is a MAS Wholesale Bank, outside the Singapore consumer-card census by a maintainer decision. This is a scope exclusion, not a finding that the official site has no consumer card. Cite the MAS category and the decision. Give an official URL if one was read.
+   - `not_reached`: you could not read its site. Give the reason.
 5. Write the result in `crawler/ISSUER_CENSUS.md`, one section for each country. Columns: regulator entry, regulator list, result, issuer ID, official URL that proves the result, date checked.
 6. For each `new_issuer`, add a record to `{cc}/issuers.json`: `id` (`{cc}-{short-name}` in lower case Latin letters), `name`, `legal_name` as the regulator writes it, `website`, `official_domains` (the hosts of its card pages and offer pages), empty `card_ids`, and `crawl.status` `not_covered`. For a new country, make the file with the same header fields as `my/issuers.json`.
 7. Run `python tools/validate.py .`. Open one pull request for each country. Stop. The maintainer decides each issuer and each official domain before you crawl it.
@@ -116,7 +122,7 @@ Find the sites first:
 
 1. For each network, find its official offer site or sites, and the locations that each site lists. A location is the place where the card was issued.
 2. Mastercard is ready: `https://specials.priceless.com/` lists these locations: Australia, India, Singapore, Indonesia, Malaysia, Taiwan, Japan, Hong Kong SAR, New Zealand, Thailand, Korea, Philippines, Vietnam, Sri Lanka. The host `specials.priceless.com` is in `networks.json`.
-3. JCB is ready: `https://www.specialoffers.jcb/` lists destinations including Malaysia and Singapore, under Southeast and South Asia. The host `specialoffers.jcb` is in `networks.json`. See `crawler/FULL_CRAWL.md` and `crawler/HARD_SITES.md`.
+3. JCB is ready: `https://www.specialoffers.jcb/` lists destinations including Malaysia and Singapore, under Southeast and South Asia. The host `specialoffers.jcb` is in `networks.json`. See `crawler/CRAWL_ORDER.md` and `crawler/HARD_SITES.md`.
 4. For Visa, UnionPay, American Express and Diners Club, do not crawl an offer host that is not in `networks.json`. Report each official offer host with the page of the network's main site that links to it, and the locations it lists. The maintainer adds the host first.
 5. If a location's country is not in `countries.json`, report it. The maintainer adds the country first.
 
@@ -138,7 +144,7 @@ Then, for each network and each location:
 
 1. Write the file `raw/observations/{cc}/{owner}/{run_id}.json`, where `{owner}` is the issuer ID or `network-{network_id}`.
 2. Run `python tools/check_observations.py <file>`. Correct each error line. Run it again until it gives exit code 0.
-3. Run `python pipeline/ingest.py <file>`.
+3. Run `python pipeline/ingest/ingest.py <file>`.
 4. Run `python tools/validate.py .` and `python -m unittest discover -s tests`.
 5. Open one pull request for each run. Title: `data: {owner} {cc} run {run_id} ({n} cards, {n} offers)`.
 6. Send the hand-in file to the maintainer directly. It is private.
@@ -146,21 +152,12 @@ Then, for each network and each location:
 
 ## 9. The order of the work
 
-Stop after each step that says "stop", and continue only when the maintainer says so.
-
-1. Finish the open work: the `sg-cimb` run in PR 7 and the Malaysia and Singapore census in PR 10. Stop.
-2. Track C test: Mastercard Priceless for Malaysia, then for Singapore. Two runs, two pull requests. This is the first test of a network run. Stop.
-3. Track A: cards and offers for each Malaysia and Singapore issuer, in the order of `crawler/FULL_CRAWL.md`.
-4. Track B census: one census pull request for each of the Philippines, Brunei, Indonesia, Vietnam and Thailand, in that order. Stop after each one.
-5. Track C sites: the report of the offer sites of Visa, JCB, UnionPay, American Express and Diners Club (section 7). Stop.
-6. Track C: Mastercard Priceless for the other locations. Do the English locations first (Philippines, Australia, New Zealand, India, Sri Lanka, Hong Kong SAR), then Indonesia, Vietnam, Thailand, Taiwan, Japan and Korea.
-7. Track B: cards and offers for each accepted issuer, country by country, in the order of step 4. In each country, do the issuers with the fewest cards first.
-8. Track C: the other networks, after the maintainer accepts their hosts.
+`crawler/NEXT_CRAWLS.md` is the only work order. Do the runs that it lists, in its order. `crawler/CRAWL_ORDER.md` gives the issuer and network numbers that it uses. For a track or a country that it does not list, stop and ask the maintainer.
 
 ## 10. When to stop and ask
 
 1. A site blocks you, needs a sign-in, or shows a captcha: record it in `run.blocked`, set the run aside, and continue with the next one.
-2. A run has more than 300 offers to read: The model reads at most 300 offers in one run. The limit counts only the offers that you read and write yourself. Offers that `pipeline/recipe.py carry` copies do not count. See `crawler/SCRIPTED_CRAWL.md` section 6. Keep `listing_complete` false until a run covers every tile, and report the number that remains.
+2. A run has more than 300 offers to read: The model reads at most 300 offers in one run. The limit counts only the offers that you read and write yourself. Offers that `pipeline/crawl/recipe.py carry` copies do not count. See `crawler/SCRIPTED_CRAWL.md` section 6. Keep `listing_complete` false until a run covers every tile, and report the number that remains.
 3. The gate refuses a fact that you think is correct: keep the fact out of the file and report the page and the sentence.
 4. Three runs in sequence fail for the same reason: stop and report.
 5. A page is in a language or a date format that you cannot read with confidence: stop and report.
