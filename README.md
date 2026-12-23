@@ -138,7 +138,6 @@ Card names and trademarks belong to their issuers, networks and merchants.
 | `schema/` | JSON Schema (draft 2020-12). `$id` URLs point at GitHub Pages. |
 | `pipeline/crawl/` | The fetcher and the recipe runner. |
 | `pipeline/ingest/` | Publishes a checked crawler hand-in, and moves ended offers to the archive. |
-| `pipeline/publish/` | The older route that builds the tree from raw build files. See `pipeline/README.md`. |
 | `pipeline/lib/` | Code that the steps above and the tools share. |
 | `crawler/RULES.md` | The rule for the crawler: sources, merchant name, facts and quotes. |
 | `crawler/COMPLETE_INSTRUCTION.md` | The runbook for the crawler: issuer census, cards and offers of each issuer, and the offer sites of the card networks. |
